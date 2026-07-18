@@ -1218,14 +1218,51 @@
 
     viewProjectsBtn.addEventListener('click', (e) => {
       e.preventDefault();
+      unlockScroll();
       if ((airplaneState === 'hidden' || airplaneState === 'hover') && isAirplaneReady && airplaneModel) {
-        // Launch position is read from the button's real on-screen position, not a guess.
-        beginFlight(0, { fromPos: getButtonWorldPos() });
+        airplaneState = 'scroll-track';
+        planeMode = 'scroll-track';
+        
+        buildScrollPath(); // Generates the full path from the button downwards
+        
+        // Takeoff animation
+        airplaneModel.scale.set(0, 0, 0);
+        gsap.to(airplaneModel.scale, { x: 1, y: 1, z: 1, duration: 2.5, ease: 'power2.out' });
+        
+        airplaneModel.traverse((child) => {
+          if (child.isMesh && child.material) {
+            const materials = Array.isArray(child.material) ? child.material : [child.material];
+            materials.forEach(mat => {
+              mat.transparent = true;
+              mat.opacity = 0;
+            });
+          }
+        });
+
+        // Immediately position plane on the new path at scrollY = 0
+        updatePlaneOnScroll();
+
         // Bring Project 1 into view after a delay so the takeoff animation is completely visible first
         const p1Section = document.getElementById('p1');
         if (p1Section) {
           setTimeout(() => {
-            p1Section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const targetY = p1Section.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.1;
+            const startY = window.scrollY;
+            const distance = targetY - startY;
+            const duration = 4000; // 4 seconds for a majestic, slow flight to Project 1
+            let start;
+            
+            window.requestAnimationFrame(function step(timestamp) {
+              if (!start) start = timestamp;
+              const time = timestamp - start;
+              let percent = Math.min(time / duration, 1);
+              // easeInOutQuad
+              percent = percent < 0.5 ? 2 * percent * percent : -1 + (4 - 2 * percent) * percent;
+              window.scrollTo(0, startY + distance * percent);
+              if (time < duration) {
+                window.requestAnimationFrame(step);
+              }
+            });
           }, 2500);
         }
       }
@@ -1585,128 +1622,7 @@
       });
     }
 
-    // Starts (or redirects) a flight to projectDestinations[destIndex]. If the plane is already
-    // flying or landed somewhere else, it takes off from wherever it currently is - no teleporting.
-    function beginFlight(destIndex, opts = {}) {
-      if (!isAirplaneReady || !airplaneModel) return;
-      const dest = projectDestinations[destIndex];
-      if (!dest) return;
-
-      const wasHidden = airplaneState === 'hidden' || airplaneState === 'hover';
-      const startPos = opts.fromPos ? opts.fromPos.clone() : airplaneModel.position.clone();
-      const endPos = getDestinationWorldPos(destIndex);
-
-      currentDestIndex = destIndex;
-      updateTrackerPlane(destIndex);
-
-      airplaneState = 'flight';
-      landingTime = null;
-
-      if (navLightLeft) navLightLeft.intensity = 1.0;
-      if (navLightRight) navLightRight.intensity = 1.0;
-
-      if (wasHidden) {
-        airplaneModel.position.copy(startPos);
-        airplaneModel.scale.set(0, 0, 0);
-        
-        // Slower scale for dramatic takeoff
-        gsap.to(airplaneModel.scale, { x: 1, y: 1, z: 1, duration: 2.5, ease: 'power2.out' });
-        
-        // Fade in opacity
-        airplaneModel.traverse((child) => {
-          if (child.isMesh && child.material) {
-            const materials = Array.isArray(child.material) ? child.material : [child.material];
-            materials.forEach(mat => {
-              mat.transparent = true;
-              mat.opacity = 0;
-              gsap.to(mat, { opacity: 1, duration: 2.0, ease: 'power1.inOut' });
-            });
-          }
-        });
-      }
-
-      airplanePath = buildArcPath(startPos, endPos);
-      flightProgress = 0;
-
-      const hudDest = document.getElementById('hud-destination');
-      const hudStatus = document.getElementById('hud-status-text');
-      const hudPulse = document.getElementById('hud-pulse');
-      if (hudDest) hudDest.textContent = dest.title;
-      if (hudStatus) hudStatus.textContent = 'In Flight';
-      if (hudPulse) hudPulse.classList.add('animate-pulse');
-
-      const dist = startPos.distanceTo(endPos);
-      // Increased multiplier and max clamp to slow down the overall flight speed
-      const duration = THREE.MathUtils.clamp(dist * 0.9, 2.5, 6.0);
-
-      if (flightTween) flightTween.kill();
-      flightProxy.t = 0;
-      
-      // If the plane is just materializing (wasHidden), let it scale up in place for 1.5s before flying
-      const startDelay = wasHidden ? 1.5 : 0;
-      
-      flightTween = gsap.to(flightProxy, {
-        t: 1,
-        duration,
-        delay: startDelay,
-        ease: 'power2.inOut',
-        onUpdate: () => { flightProgress = flightProxy.t; },
-        onComplete: () => completeLanding(destIndex)
-      });
-    }
-
-    function completeLanding(destIndex) {
-      airplaneState = 'landed';
-      flightProgress = 1;
-      landingTime = clock.getElapsedTime();
-
-      const dest = projectDestinations[destIndex];
-      if (dest) {
-        gsap.to(airplaneModel.rotation, {
-          x: dest.rot.x, y: dest.rot.y, z: dest.rot.z, duration: 1.3, ease: 'power2.out'
-        });
-      }
-
-      const hudStatus = document.getElementById('hud-status-text');
-      const hudPulse = document.getElementById('hud-pulse');
-      if (hudStatus) hudStatus.textContent = 'Landed';
-      if (hudPulse) hudPulse.classList.remove('animate-pulse');
-
-      if (dest && dest.id === 'contact-destination') {
-        gsap.to(landingLight, { intensity: 0, duration: 1 });
-        gsap.to(navLightLeft, { intensity: 0, duration: 1 });
-        gsap.to(navLightRight, { intensity: 0, duration: 1 });
-
-        let finalScreen = document.getElementById('final-laptop-screen');
-        if (!finalScreen) {
-          finalScreen = document.createElement('div');
-          finalScreen.id = 'final-laptop-screen';
-          finalScreen.className = 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-[15%] z-20 pointer-events-none opacity-0';
-          finalScreen.innerHTML = '<p class="text-xs text-primary font-mono bg-surface/90 border border-primary/30 px-4 py-2 rounded-lg shadow-[0_0_15px_rgba(16,185,129,0.2)]">Ready for the Next Journey.</p>';
-          document.body.appendChild(finalScreen);
-        }
-        gsap.to(finalScreen, { opacity: 1, duration: 2, delay: 1 });
-      } else {
-        gsap.to(landingLight, { intensity: 0, duration: 2 });
-      }
-
-      gsap.to(navLightLeft, { intensity: 0, duration: 2 });
-      gsap.to(navLightRight, { intensity: 0, duration: 2 });
-
-      // After the plane lands on P1 (dest index 0), wait for the bounce to settle
-      // then switch from GSAP-driven flight to continuous scroll-tracking mode.
-      if (destIndex === 0) {
-        setTimeout(() => {
-          if (!isAirplaneReady || !airplaneModel) return;
-          buildScrollPath();
-          planeMode = 'scroll-track';
-          airplaneState = 'scroll-track';
-          if (hudStatus) hudStatus.textContent = 'Cruising';
-          // Immediately position the plane at wherever the user currently is
-          updatePlaneOnScroll();
-        }, 2200);
-      }
-    }
+      // Legacy flight logic (beginFlight, completeLanding) removed in favor of Unified Scroll Path
 
 
     function setupScrollTriggers() {
@@ -1754,101 +1670,144 @@
     // viewport) for each project section, then writes a smooth cubic bezier
     // path into the two SVG <path> elements.
     function buildScrollPath() {
+      const btn = document.getElementById('view-projects-btn');
+      if (!btn) return;
+      const btnRect = btn.getBoundingClientRect();
+      const startX = btnRect.left + btnRect.width / 2;
+      const startY = btnRect.top + window.scrollY + btnRect.height / 2;
+
       const projectIds = ['p1', 'p2', 'p3', 'p4', 'p5'];
-      const margin = 36; // px from screen edge – keeps plane off the content
+      const margin = 50; // pixels from the edge for the wide swing
+      
+      let d = `M ${startX.toFixed(1)} ${startY.toFixed(1)}`;
+      let currentX = startX;
+      let currentY = startY;
 
-      // Horizontal position for each project (0-indexed: P1=0 is center-start,
-      // P2=1 is left, P3=2 is right, alternating)
-      function anchorX(i) {
-        if (i === 0) return window.innerWidth * 0.5; // P1: land from center
-        return i % 2 === 0 ? window.innerWidth - margin : margin;
-      }
-
-      // Document-absolute Y at the vertical centre of each section
-      function anchorDocY(el) {
-        const rect = el.getBoundingClientRect();
-        return rect.top + window.scrollY + rect.height * 0.45;
-      }
-
-      const anchors = projectIds.map((id, i) => {
+      projectIds.forEach((id, i) => {
         const el = document.getElementById(id);
-        return el ? { x: anchorX(i), y: anchorDocY(el) } : null;
-      }).filter(Boolean);
+        if (!el) return;
+        
+        const rect = el.getBoundingClientRect();
+        
+        // Landing node: top center of project heading
+        const h2 = el.querySelector('h2');
+        const h2Rect = h2 ? h2.getBoundingClientRect() : rect;
+        const landX = h2Rect.left + h2Rect.width / 2;
+        const landY = h2Rect.top + window.scrollY - 30; // slightly above heading
+        
+        // Swing node: loop wide right (even) or left (odd)
+        const swingX = i % 2 === 0 ? window.innerWidth - margin : margin;
 
-      if (anchors.length < 2) return;
+        // Cubic Bezier to swing out and come back in to land
+        d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
+           + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
+           + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
+           
+        currentX = landX;
+        currentY = landY;
+      });
 
-      // Build a smooth cubic bezier path connecting all anchors
-      let d = `M ${anchors[0].x.toFixed(1)} ${anchors[0].y.toFixed(1)}`;
-      for (let i = 1; i < anchors.length; i++) {
-        const prev = anchors[i - 1];
-        const curr = anchors[i];
-        // Control points: pull horizontally – creates nice S-curves
-        const midY = (prev.y + curr.y) / 2;
-        d += ` C ${prev.x.toFixed(1)} ${midY.toFixed(1)},`
-           + ` ${curr.x.toFixed(1)} ${midY.toFixed(1)},`
-           + ` ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+      // Add a final swing down to contact section
+      const contactEl = document.getElementById('contact-destination');
+      if (contactEl) {
+        const cRect = contactEl.getBoundingClientRect();
+        const landX = window.innerWidth / 2;
+        const landY = cRect.top + window.scrollY + cRect.height / 2;
+        const swingX = projectIds.length % 2 === 0 ? window.innerWidth - margin : margin;
+        
+        d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
+           + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
+           + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
       }
 
-      // Write path to both SVG elements
       const dasheEl = document.getElementById('flight-path-dashes');
       const travEl  = document.getElementById('flight-path-traveled');
       if (!dasheEl || !travEl) return;
       dasheEl.setAttribute('d', d);
       travEl.setAttribute('d', d);
 
-      // Size the SVG to span from top of page to bottom of last project
       const svgEl = document.getElementById('flight-path-svg');
-      const lastAnchor = anchors[anchors.length - 1];
-      svgEl.setAttribute('height', (lastAnchor.y + 300).toFixed(0));
+      svgEl.setAttribute('height', Math.max(document.body.scrollHeight, window.innerHeight).toFixed(0));
 
-      // Cache references for use in every scroll tick
       scrollFlightPathEl = dasheEl;
       scrollFlightLength = dasheEl.getTotalLength();
-
-      // Setup traveled-path clip via stroke-dashoffset
-      travEl.style.strokeDasharray = scrollFlightLength;
-      travEl.style.strokeDashoffset = scrollFlightLength; // fully hidden to start
-
-      // Scroll range: from P1 top to P5 bottom (corrected for viewport height so
-      // the plane starts moving as soon as P1 is fully centred on screen).
-      const p1El = document.getElementById('p1');
-      const p5El = document.getElementById('p5');
-      if (p1El && p5El) {
-        projectsScrollStart = p1El.getBoundingClientRect().top  + window.scrollY - window.innerHeight * 0.35;
-        projectsScrollEnd   = p5El.getBoundingClientRect().bottom + window.scrollY - window.innerHeight * 0.35;
+      
+      window.scrollPathLookup = [];
+      const steps = 1500; // high resolution for smooth tracking
+      for (let i = 0; i <= steps; i++) {
+        const len = (i / steps) * scrollFlightLength;
+        const pt = dasheEl.getPointAtLength(len);
+        window.scrollPathLookup.push({ y: pt.y, len: len, pt: pt });
       }
 
-      // Reveal the dashed path with a fade-in
+      travEl.style.strokeDasharray = scrollFlightLength;
+      travEl.style.strokeDashoffset = scrollFlightLength;
+
       requestAnimationFrame(() => { dasheEl.style.opacity = '1'; });
     }
 
-    // ─── Updates the airplane position every time the user scrolls (scroll-track mode) ─
     function updatePlaneOnScroll() {
-      if (planeMode !== 'scroll-track' || !scrollFlightPathEl || !airplaneModel) return;
+      if (airplaneState !== 'scroll-track' || !scrollFlightPathEl || !airplaneModel) return;
 
       const scrollY = window.scrollY;
-      const rawFrac = (scrollY - projectsScrollStart) / (projectsScrollEnd - projectsScrollStart);
-      const frac = Math.min(1, Math.max(0, rawFrac));
+      
+      // Target document Y for the plane: perfectly centered vertically in the viewport
+      const targetY = scrollY + window.innerHeight * 0.45;
+      
+      let bestMatch = window.scrollPathLookup ? window.scrollPathLookup[0] : null;
+      if (bestMatch) {
+        let minDist = Infinity;
+        // Optimized linear search since table is small enough (1500 items)
+        for (let i = 0; i < window.scrollPathLookup.length; i++) {
+          const entry = window.scrollPathLookup[i];
+          const dist = Math.abs(entry.y - targetY);
+          if (dist < minDist) {
+            minDist = dist;
+            bestMatch = entry;
+          }
+        }
+      }
 
-      const pathLen = frac * scrollFlightLength;
-      const svgPt = scrollFlightPathEl.getPointAtLength(pathLen);
+      if (!bestMatch) return;
 
-      // svgPt is in document coordinates → convert to viewport for screenToWorldAtDepth
+      const pathLen = bestMatch.len;
+      const svgPt = bestMatch.pt;
+
       const viewX = svgPt.x;
       const viewY = svgPt.y - scrollY;
+
+      // Dynamic opacity when passing over content (roughly middle 50% of screen)
+      const normalizedX = viewX / window.innerWidth;
+      const targetOpacity = (normalizedX > 0.25 && normalizedX < 0.75) ? 0.35 : 1.0;
+      
+      airplaneModel.traverse((child) => {
+        if (child.isMesh && child.material) {
+          const materials = Array.isArray(child.material) ? child.material : [child.material];
+          materials.forEach(mat => {
+            if (!mat.transparent) mat.transparent = true;
+            // Smoothly interpolate opacity
+            mat.opacity += (targetOpacity - mat.opacity) * 0.1;
+          });
+        }
+      });
 
       const worldPos = screenToWorldAtDepth(viewX, viewY, SCROLL_PLANE_DEPTH);
       airplaneModel.position.copy(worldPos);
 
       // Orientation – look slightly ahead along the path
-      const aheadLen = Math.min(pathLen + scrollFlightLength * 0.025, scrollFlightLength);
+      const aheadLen = Math.min(pathLen + scrollFlightLength * 0.02, scrollFlightLength);
       const aheadPt  = scrollFlightPathEl.getPointAtLength(aheadLen);
       const aheadWorld = screenToWorldAtDepth(aheadPt.x, aheadPt.y - scrollY, SCROLL_PLANE_DEPTH);
       dummyObj.position.copy(worldPos);
       dummyObj.lookAt(aheadWorld);
+      
+      // Add bank angle based on curve direction
+      const dx = aheadPt.x - svgPt.x;
+      const bankAngle = THREE.MathUtils.clamp(dx * -0.015, -Math.PI / 4, Math.PI / 4);
+      dummyObj.rotateZ(bankAngle);
+
       airplaneModel.quaternion.slerp(dummyObj.quaternion, 0.12);
 
-      // Update the "traveled" overlay (bright portion of the path)
       const travEl = document.getElementById('flight-path-traveled');
       if (travEl) travEl.style.strokeDashoffset = scrollFlightLength - pathLen;
 
