@@ -1,6 +1,6 @@
 <div align="center">
   
-# 🚀 Mohit Ingale — 3D Interactive Portfolio
+# Mohit Ingale — 3D Interactive Portfolio
 
 <p align="center">
   <img src="https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />

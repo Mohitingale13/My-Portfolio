@@ -2310,7 +2310,7 @@
         // Phase 2: Moves to top right corner (or top center/right for mobile), becomes small again
         const isMobile = window.innerWidth < 768;
         const targetX = isMobile ? 0.8 : 3.5;
-        const targetY = isMobile ? 2.8 : 2.0;
+        const targetY = isMobile ? 1.6 : 2.0;
         const targetScale = isMobile ? 0.35 : 0.5;
 
         intro.to(laptopWrapper.position, { x: targetX, y: targetY, z: 0.0, duration: 2.0, ease: 'power3.inOut' })
