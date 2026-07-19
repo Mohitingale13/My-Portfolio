@@ -2307,11 +2307,15 @@
         .to(dustMaterial, { opacity: 0.3, duration: 1.4, ease: 'power2.out' }, 0.5)
         .to(starMaterial, { opacity: 0.4, duration: 1.2, ease: 'power2.out' }, 0.7)
 
-        // Phase 2: Moves to top right corner, becomes small again
-        .to(laptopWrapper.position, { x: 3.5, y: 2.0, z: 0.0, duration: 2.0, ease: 'power3.inOut' })
-        .to(laptopWrapper.scale, { x: 0.5, y: 0.5, z: 0.5, duration: 2.0, ease: 'power3.inOut' }, '<')
-        .to(laptopWrapper.rotation, { x: 0.1, y: Math.PI * 2 - 0.2, z: -0.1, duration: 2.0, ease: 'power3.inOut' }, '<')
+        // Phase 2: Moves to top right corner (or top center/right for mobile), becomes small again
+        const isMobile = window.innerWidth < 768;
+        const targetX = isMobile ? 0.8 : 3.5;
+        const targetY = isMobile ? 2.8 : 2.0;
+        const targetScale = isMobile ? 0.35 : 0.5;
 
+        intro.to(laptopWrapper.position, { x: targetX, y: targetY, z: 0.0, duration: 2.0, ease: 'power3.inOut' })
+        .to(laptopWrapper.scale, { x: targetScale, y: targetScale, z: targetScale, duration: 2.0, ease: 'power3.inOut' }, '<')
+        .to(laptopWrapper.rotation, { x: 0.1, y: Math.PI * 2 - 0.2, z: -0.1, duration: 2.0, ease: 'power3.inOut' }, '<')
         // Reveal text starts when laptop is moving to the corner
         .to('.reveal-text', { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, ease: 'power4.out', onComplete: () => { isIntroComplete = true; } }, '-=1.5')
         ;
