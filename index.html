@@ -124,12 +124,12 @@
       inset: 0;
       pointer-events: none;
       z-index: 2;
-      background: linear-gradient(90deg, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.85) 32%, rgba(9, 9, 11, 0.12) 100%);
+      background: linear-gradient(90deg, rgba(9, 9, 11, 0.4) 0%, rgba(9, 9, 11, 0.1) 32%, transparent 100%);
     }
 
     @media (max-width: 767px) {
       .text-overlay {
-        background: linear-gradient(180deg, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.78) 40%, rgba(9, 9, 11, 0.15) 100%);
+        background: linear-gradient(180deg, rgba(9, 9, 11, 0.4) 0%, rgba(9, 9, 11, 0.1) 40%, transparent 100%);
       }
     }
 
@@ -338,10 +338,16 @@
       }
     }
 
+    .project-destination {
+      position: relative;
+      z-index: 10;
+    }
+
     /* ─── Scroll-synced dashed flight path ──────────────────── */
     #flight-path-svg {
       position: absolute;
-      top: 0; left: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       pointer-events: none;
       z-index: 5;
@@ -390,15 +396,18 @@
         box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
         transform: scale(1);
       }
+
       50% {
         box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
         transform: scale(1.05);
       }
+
       100% {
         box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
         transform: scale(1);
       }
     }
+
     .pulse-attention {
       animation: pulse-glow 2s infinite cubic-bezier(0.66, 0, 0, 1);
     }
@@ -406,11 +415,10 @@
 </head>
 
 <body>
-  <div id="loader" class="fixed inset-0 z-[60] flex items-center justify-center bg-bg text-textMuted">
-    <div class="text-center flex flex-col items-center">
-      <dotlottie-wc src="https://lottie.host/7b5a0d97-5763-476e-b06b-1d151277c496/Y29VwdaXvv.lottie"
-        style="width: 300px; height: 300px" autoplay loop></dotlottie-wc>
-      <p class="eyebrow mt-4 tracking-[0.32em]">Preparing the journey</p>
+  <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] transition-opacity duration-1000">
+    <div class="text-xl md:text-2xl font-bold mb-6 tracking-widest uppercase text-white font-mono" id="loading-text">Initializing Engine...</div>
+    <div class="w-64 h-1 bg-zinc-800 rounded-full overflow-hidden">
+      <div id="loading-bar" class="h-full bg-emerald-400 w-0 transition-all duration-100"></div>
     </div>
   </div>
 
@@ -448,6 +456,17 @@
       <div class="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:px-16">
         <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
           <div class="max-w-3xl">
+            <!-- Full Screen Lightbox -->
+            <div id="photo-lightbox" class="fixed inset-0 z-[100] hidden opacity-0 flex items-center justify-center bg-bg/90 backdrop-blur-xl transition-all duration-500 pointer-events-auto cursor-pointer" onclick="this.classList.add('opacity-0'); setTimeout(() => this.classList.add('hidden'), 500);">
+              <img src="assets/Mohit_img.png" alt="Mohit Ingale" class="w-64 h-64 sm:w-96 sm:h-96 object-cover rounded-full border-2 border-primary/50 shadow-[0_0_80px_rgba(16,185,129,0.5)] transform transition-transform duration-500 scale-95" id="lightbox-img" />
+            </div>
+
+            <div class="reveal-text mb-8 relative z-50 pointer-events-auto">
+              <div class="relative inline-block cursor-pointer pointer-events-auto" onclick="const lb = document.getElementById('photo-lightbox'); lb.classList.remove('hidden'); requestAnimationFrame(() => { lb.classList.remove('opacity-0'); document.getElementById('lightbox-img').classList.remove('scale-95'); document.getElementById('lightbox-img').classList.add('scale-100'); });">
+                <div class="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-pulse"></div>
+                <img src="assets/Mohit_img.png" alt="Mohit Ingale" class="relative w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full border-2 border-primary/40 shadow-[0_0_20px_rgba(16,185,129,0.3)] bg-surface/80 backdrop-blur-sm z-10 pointer-events-auto" />
+              </div>
+            </div>
             <p class="eyebrow reveal-text">Hello, I'm</p>
             <h1
               class="hero-title reveal-text mt-6 text-5xl font-semibold leading-[0.95] text-textMain sm:text-6xl lg:text-8xl flex items-center">
@@ -1032,34 +1051,41 @@
             class="premium-btn interactive-element rounded-full bg-primary px-8 py-3 text-sm font-bold text-bg transition-opacity duration-500">
             Start a Conversation
           </button>
-          
+
           <!-- In-place Form -->
-          <div id="contact-form-container" class="absolute top-0 opacity-0 pointer-events-none transition-all duration-500 transform translate-y-4 max-w-md w-full glass-surface rounded-3xl p-8 border border-primary/30 text-left shadow-[0_0_30px_rgba(16,185,129,0.05)]">
+          <div id="contact-form-container"
+            class="absolute top-0 opacity-0 pointer-events-none transition-all duration-500 transform translate-y-4 max-w-md w-full glass-surface rounded-3xl p-8 border border-primary/30 text-left shadow-[0_0_30px_rgba(16,185,129,0.05)]">
             <h3 class="text-xl font-medium text-textMain mb-4">Send a Message</h3>
             <form id="contact-form">
               <div class="space-y-4">
                 <div>
                   <label for="name" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Name</label>
-                  <input type="text" id="name" name="name" required class="contact-input interactive-element" placeholder="Your Name">
+                  <input type="text" id="name" name="name" required class="contact-input interactive-element"
+                    placeholder="Your Name">
                 </div>
                 <div>
                   <label for="email" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Email</label>
-                  <input type="email" id="email" name="email" required class="contact-input interactive-element" placeholder="you@example.com">
+                  <input type="email" id="email" name="email" required class="contact-input interactive-element"
+                    placeholder="you@example.com">
                 </div>
                 <div>
-                  <label for="message" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Message</label>
-                  <textarea id="message" name="message" required rows="3" class="contact-input interactive-element resize-none" placeholder="What's on your mind?"></textarea>
+                  <label for="message"
+                    class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Message</label>
+                  <textarea id="message" name="message" required rows="3"
+                    class="contact-input interactive-element resize-none" placeholder="What's on your mind?"></textarea>
                 </div>
               </div>
-              
+
               <!-- FormSubmit config -->
               <input type="hidden" name="_subject" value="New Portfolio Message!">
               <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="_template" value="box">
-              
+
               <div class="mt-6 flex justify-end gap-3">
-                <button type="button" id="cancel-contact-btn" class="interactive-element px-4 py-2 text-sm font-medium text-textMuted hover:text-textMain transition-colors">Cancel</button>
-                <button type="submit" id="submit-contact-btn" class="premium-btn interactive-element rounded-full bg-primary px-6 py-2 text-sm font-bold text-bg min-w-[100px] flex justify-center items-center">
+                <button type="button" id="cancel-contact-btn"
+                  class="interactive-element px-4 py-2 text-sm font-medium text-textMuted hover:text-textMain transition-colors">Cancel</button>
+                <button type="submit" id="submit-contact-btn"
+                  class="premium-btn interactive-element rounded-full bg-primary px-6 py-2 text-sm font-bold text-bg min-w-[100px] flex justify-center items-center">
                   <span>Send</span>
                 </button>
               </div>
@@ -1107,6 +1133,27 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script>
+    THREE.DefaultLoadingManager.onProgress = function (url, itemsLoaded, itemsTotal) {
+      const percent = (itemsLoaded / itemsTotal) * 100;
+      const loadingBar = document.getElementById('loading-bar');
+      if (loadingBar) loadingBar.style.width = percent + '%';
+    };
+
+    THREE.DefaultLoadingManager.onLoad = function () {
+      const loadingScreen = document.getElementById('loading-screen');
+      if (loadingScreen) {
+        loadingScreen.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => loadingScreen.remove(), 1000);
+      }
+      if (typeof renderer !== 'undefined' && typeof scene !== 'undefined' && typeof camera !== 'undefined') {
+        renderer.compile(scene, camera);
+        if (typeof overlayScene !== 'undefined') renderer.compile(overlayScene, camera);
+      }
+      if (typeof startIntro === 'function') {
+        startIntro();
+      }
+    };
+
     const heroSection = document.getElementById('hero-section');
     // scrollIndicator replaced by journey tracker
     const viewProjectsBtn = document.getElementById('view-projects-btn');
@@ -1190,7 +1237,7 @@
         connectMenu.classList.toggle('pointer-events-none');
         connectMenu.classList.toggle('translate-y-2');
         connectMenu.classList.toggle('translate-y-0');
-        
+
         if (!connectMenu.classList.contains('opacity-0')) {
           setTimeout(() => {
             connectMenu.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1209,62 +1256,83 @@
     downloadResumeBtn.addEventListener('click', (event) => {
       event.preventDefault();
       const link = document.createElement('a');
-      link.href = 'Mohit_Resume.pdf';
+      link.href = 'assets/Mohit_Resume.pdf';
       link.download = 'Mohit_Resume.pdf';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     });
 
+    let hasLaunchedAirplane = false;
+    function launchAirplaneTracking() {
+      if (hasLaunchedAirplane) return;
+      if (!isAirplaneReady || !airplaneModel) return;
+      if (airplaneState !== 'hidden' && airplaneState !== 'hover') return;
+      hasLaunchedAirplane = true;
+      
+      airplaneState = 'scroll-track';
+      planeMode = 'scroll-track';
+
+      buildScrollPath(); // Generates the full path from the top downwards
+
+      // Takeoff animation
+      airplaneModel.scale.set(0, 0, 0);
+      gsap.to(airplaneModel.scale, { x: 1, y: 1, z: 1, duration: 2.5, ease: 'power2.out' });
+
+      airplaneModel.traverse((child) => {
+        if (child.isMesh && child.material) {
+          const materials = Array.isArray(child.material) ? child.material : [child.material];
+          materials.forEach(mat => {
+            mat.transparent = true;
+            mat.opacity = 0;
+          });
+        }
+      });
+
+      // Immediately position plane on the new path
+      updatePlaneOnScroll();
+    }
+
     viewProjectsBtn.addEventListener('click', (e) => {
       e.preventDefault();
       unlockScroll();
-      if ((airplaneState === 'hidden' || airplaneState === 'hover') && isAirplaneReady && airplaneModel) {
-        airplaneState = 'scroll-track';
-        planeMode = 'scroll-track';
-        
-        buildScrollPath(); // Generates the full path from the button downwards
-        
-        // Takeoff animation
-        airplaneModel.scale.set(0, 0, 0);
-        gsap.to(airplaneModel.scale, { x: 1, y: 1, z: 1, duration: 2.5, ease: 'power2.out' });
-        
-        airplaneModel.traverse((child) => {
-          if (child.isMesh && child.material) {
-            const materials = Array.isArray(child.material) ? child.material : [child.material];
-            materials.forEach(mat => {
-              mat.transparent = true;
-              mat.opacity = 0;
-            });
-          }
-        });
+      launchAirplaneTracking();
 
-        // Immediately position plane on the new path at scrollY = 0
-        updatePlaneOnScroll();
+      // Bring Project 1 into view after a delay so the takeoff animation is completely visible first
+      const p1Section = document.getElementById('p1');
+      if (p1Section) {
+        setTimeout(() => {
+          const targetY = p1Section.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.1;
+          const startY = window.scrollY;
+          const distance = targetY - startY;
+          const duration = 4000; // 4 seconds for a majestic, slow flight to Project 1
+          let start;
+          let abortScroll = false;
+          
+          const abortFn = () => abortScroll = true;
+          window.addEventListener('wheel', abortFn, { once: true });
+          window.addEventListener('touchstart', abortFn, { once: true });
 
-        // Bring Project 1 into view after a delay so the takeoff animation is completely visible first
-        const p1Section = document.getElementById('p1');
-        if (p1Section) {
-          setTimeout(() => {
-            const targetY = p1Section.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.1;
-            const startY = window.scrollY;
-            const distance = targetY - startY;
-            const duration = 4000; // 4 seconds for a majestic, slow flight to Project 1
-            let start;
-            
-            window.requestAnimationFrame(function step(timestamp) {
-              if (!start) start = timestamp;
-              const time = timestamp - start;
-              let percent = Math.min(time / duration, 1);
-              // easeInOutQuad
-              percent = percent < 0.5 ? 2 * percent * percent : -1 + (4 - 2 * percent) * percent;
-              window.scrollTo(0, startY + distance * percent);
-              if (time < duration) {
-                window.requestAnimationFrame(step);
-              }
-            });
-          }, 2500);
-        }
+          window.requestAnimationFrame(function step(timestamp) {
+            if (abortScroll) {
+              window.removeEventListener('wheel', abortFn);
+              window.removeEventListener('touchstart', abortFn);
+              return;
+            }
+            if (!start) start = timestamp;
+            const time = timestamp - start;
+            let percent = Math.min(time / duration, 1);
+            // easeInOutQuad
+            percent = percent < 0.5 ? 2 * percent * percent : -1 + (4 - 2 * percent) * percent;
+            window.scrollTo(0, startY + distance * percent);
+            if (time < duration) {
+              window.requestAnimationFrame(step);
+            } else {
+              window.removeEventListener('wheel', abortFn);
+              window.removeEventListener('touchstart', abortFn);
+            }
+          });
+        }, 2500);
       }
     });
 
@@ -1276,8 +1344,6 @@
     updateStatusCard();
 
 
-
-    const loaderEl = document.getElementById('loader');
 
     const scene = new THREE.Scene();
 
@@ -1313,7 +1379,7 @@
     overlayRenderer.toneMappingExposure = 1.6;
     overlayRenderer.domElement.style.position = 'fixed';
     overlayRenderer.domElement.style.inset = '0';
-    overlayRenderer.domElement.style.zIndex = '50';
+    overlayRenderer.domElement.style.zIndex = '3'; // Below projects (z=10), above canvas (z=1) and text-overlay (z=2)
     overlayRenderer.domElement.style.pointerEvents = 'none';
     document.body.appendChild(overlayRenderer.domElement);
 
@@ -1418,30 +1484,125 @@
 
     scene.add(stars);
 
+    // --- Clouds ---
+    const cloudsGroup = new THREE.Group();
+    scene.add(cloudsGroup);
+    const textureLoader = new THREE.TextureLoader();
+    const cloudTextures = [
+      textureLoader.load('assets/cloud.png'),
+      textureLoader.load('assets/cloud%202.png')
+    ];
+    const cloudSprites = [];
+    for (let i = 0; i < 12; i++) {
+      const tex = cloudTextures[i % 2];
+      const mat = new THREE.SpriteMaterial({ map: tex, color: 0xe4e4e7, transparent: true, opacity: 0.8, depthWrite: false, fog: false });
+      const sprite = new THREE.Sprite(mat);
 
+      const scale = 12 + Math.random() * 10;
+      sprite.scale.set(scale, scale * 0.5, 1);
 
-    const connectionPositions = [];
+      sprite.position.x = (Math.random() - 0.5) * 60;
+      sprite.position.y = 2.5 + Math.random() * 3.5; // Lowered to avoid getting cropped
+      sprite.position.z = -15 - Math.random() * 20; // Deep in background
 
-    for (let i = 0; i < 80; i += 1) {
+      sprite.userData.speed = 0.005 + Math.random() * 0.01;
 
-      const a = new THREE.Vector3((Math.random() - 0.5) * 20, (Math.random() - 0.5) * 16, (Math.random() - 0.5) * 18 - 8);
-
-      const b = a.clone().add(new THREE.Vector3((Math.random() - 0.5) * 2.4, (Math.random() - 0.5) * 2.4, (Math.random() - 0.5) * 2.4));
-
-      connectionPositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
-
+      cloudsGroup.add(sprite);
+      cloudSprites.push(sprite);
     }
 
-    const connectionGeometry = new THREE.BufferGeometry();
+    // --- Lively Auroras ---
+    const auroraVert = `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `;
 
-    connectionGeometry.setAttribute('position', new THREE.Float32BufferAttribute(connectionPositions, 3));
+    const auroraFrag = `
+      uniform float time;
+      uniform vec3 color;
+      uniform float globalOpacity;
+      varying vec2 vUv;
 
-    const connectionMaterial = new THREE.LineBasicMaterial({ color: 0x1f2937, transparent: true, opacity: 0.28 });
+      float hash(float n) { return fract(sin(n) * 1e4); }
+      float noise(float x) {
+        float i = floor(x);
+        float f = fract(x);
+        float u = f * f * (3.0 - 2.0 * f);
+        return mix(hash(i), hash(i + 1.0), u);
+      }
 
-    const connectionLines = new THREE.LineSegments(connectionGeometry, connectionMaterial);
+      void main() {
+        float x = vUv.x * 10.0;
+        
+        float ray1 = noise(x * 2.0 + time * 1.5);
+        float ray2 = noise(x * 5.0 - time * 2.0);
+        float ray3 = noise(x * 10.0 + time * 3.0);
+        
+        float rays = (ray1 * 0.5 + ray2 * 0.3 + ray3 * 0.2);
+        
+        float bottomWave = noise(vUv.x * 3.0 + time * 0.5) * 0.2 + 0.1;
+        
+        float alpha = 0.0;
+        if (vUv.y > bottomWave) {
+          float bottomFade = smoothstep(bottomWave, bottomWave + 0.25, vUv.y);
+          float topFade = 1.0 - smoothstep(bottomWave + 0.1, 1.0, vUv.y);
+          alpha = bottomFade * topFade;
+        }
+        
+        float finalAlpha = alpha * rays * 2.0;
+        float edgeFade = smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
 
-    scene.add(connectionLines);
+        gl_FragColor = vec4(color, finalAlpha * edgeFade * 0.55 * globalOpacity);
+      }
+    `;
 
+    const auroraGroup = new THREE.Group();
+    scene.add(auroraGroup);
+
+    const auroraColors = [
+      new THREE.Color(0x10B981),
+      new THREE.Color(0x06B6D4),
+      new THREE.Color(0x10B981),
+      new THREE.Color(0x3B82F6)
+    ];
+
+    const auroras = [];
+    const auroraGeo = new THREE.PlaneGeometry(95, 30)
+
+    auroraColors.forEach((color, i) => {
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: auroraVert,
+        fragmentShader: auroraFrag,
+        uniforms: {
+          time: { value: 0 },
+          color: { value: color },
+          globalOpacity: { value: 1.0 }
+        },
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        fog: false,
+        side: THREE.DoubleSide
+      });
+
+      const mesh = new THREE.Mesh(auroraGeo, mat);
+
+      // Position: Left, Center, Right
+      const auroraPositions = [-52, -18, 18, 52];
+      mesh.position.x = auroraPositions[i];
+      const horizonY = [-5.5, -4.8, -5.3];
+      mesh.position.y = -5.2 + Math.sin(mesh.position.x * 0.025) * 0.8; // Lowered significantly to stay below the clouds
+      mesh.position.z = -46;
+
+      mesh.rotation.z = [-0.08, 0.02, 0.07][i];
+      mesh.rotation.y = (Math.random() - 0.5) * 0.2;
+
+      auroraGroup.add(mesh);
+      auroras.push(mesh);
+    });
 
 
 
@@ -1475,6 +1636,7 @@
 
     // Scroll-track mode globals
     let planeMode = 'gsap';          // 'gsap' | 'scroll-track'
+    let currentPlaneScrollY = 0;     // smoothed target for anti-jitter
     let scrollFlightPathEl = null;   // SVGPathElement for position queries
     let scrollFlightLength = 0;      // total path length in px
     let projectsScrollStart = 0;     // document Y where scroll-track begins
@@ -1622,7 +1784,7 @@
       });
     }
 
-      // Legacy flight logic (beginFlight, completeLanding) removed in favor of Unified Scroll Path
+    // Legacy flight logic (beginFlight, completeLanding) removed in favor of Unified Scroll Path
 
 
     function setupScrollTriggers() {
@@ -1665,10 +1827,9 @@
     }
 
     // ─── Builds the SVG dashed flight path for scroll-tracking mode ───────────
-    // Called once after the plane has landed on P1.
     // Computes document-absolute anchor points (alternating left/right of the
     // viewport) for each project section, then writes a smooth cubic bezier
-    // path into the two SVG <path> elements.
+    // path into the two SVG <path> elements AND a mathematical THREE.CurvePath.
     function buildScrollPath() {
       const btn = document.getElementById('view-projects-btn');
       if (!btn) return;
@@ -1678,31 +1839,40 @@
 
       const projectIds = ['p1', 'p2', 'p3', 'p4', 'p5'];
       const margin = 50; // pixels from the edge for the wide swing
-      
+
       let d = `M ${startX.toFixed(1)} ${startY.toFixed(1)}`;
       let currentX = startX;
       let currentY = startY;
 
+      window.flightCurve = new THREE.CurvePath();
+
       projectIds.forEach((id, i) => {
         const el = document.getElementById(id);
         if (!el) return;
-        
+
         const rect = el.getBoundingClientRect();
-        
+
         // Landing node: top center of project heading
         const h2 = el.querySelector('h2');
         const h2Rect = h2 ? h2.getBoundingClientRect() : rect;
         const landX = h2Rect.left + h2Rect.width / 2;
         const landY = h2Rect.top + window.scrollY - 30; // slightly above heading
-        
+
         // Swing node: loop wide right (even) or left (odd)
         const swingX = i % 2 === 0 ? window.innerWidth - margin : margin;
 
-        // Cubic Bezier to swing out and come back in to land
         d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
-           + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
-           + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
-           
+          + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
+          + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
+
+        const curve = new THREE.CubicBezierCurve3(
+          new THREE.Vector3(currentX, currentY, 0),
+          new THREE.Vector3(swingX, currentY, 0),
+          new THREE.Vector3(swingX, landY, 0),
+          new THREE.Vector3(landX, landY, 0)
+        );
+        window.flightCurve.add(curve);
+
         currentX = landX;
         currentY = landY;
       });
@@ -1714,14 +1884,22 @@
         const landX = window.innerWidth / 2;
         const landY = cRect.top + window.scrollY + cRect.height / 2;
         const swingX = projectIds.length % 2 === 0 ? window.innerWidth - margin : margin;
-        
+
         d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
-           + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
-           + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
+          + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
+          + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
+
+        const curve = new THREE.CubicBezierCurve3(
+          new THREE.Vector3(currentX, currentY, 0),
+          new THREE.Vector3(swingX, currentY, 0),
+          new THREE.Vector3(swingX, landY, 0),
+          new THREE.Vector3(landX, landY, 0)
+        );
+        window.flightCurve.add(curve);
       }
 
       const dasheEl = document.getElementById('flight-path-dashes');
-      const travEl  = document.getElementById('flight-path-traveled');
+      const travEl = document.getElementById('flight-path-traveled');
       if (!dasheEl || !travEl) return;
       dasheEl.setAttribute('d', d);
       travEl.setAttribute('d', d);
@@ -1730,14 +1908,14 @@
       svgEl.setAttribute('height', Math.max(document.body.scrollHeight, window.innerHeight).toFixed(0));
 
       scrollFlightPathEl = dasheEl;
-      scrollFlightLength = dasheEl.getTotalLength();
-      
+      scrollFlightLength = window.flightCurve.getLength(); // mathematical length
+
       window.scrollPathLookup = [];
-      const steps = 1500; // high resolution for smooth tracking
+      const steps = 1500; // purely mathematical now, so 1500 steps takes 0.5ms instead of 3000ms!
+      const points = window.flightCurve.getSpacedPoints(steps);
       for (let i = 0; i <= steps; i++) {
-        const len = (i / steps) * scrollFlightLength;
-        const pt = dasheEl.getPointAtLength(len);
-        window.scrollPathLookup.push({ y: pt.y, len: len, pt: pt });
+        const pt = points[i];
+        window.scrollPathLookup.push({ y: pt.y, t: i / steps, pt: pt });
       }
 
       travEl.style.strokeDasharray = scrollFlightLength;
@@ -1746,14 +1924,16 @@
       requestAnimationFrame(() => { dasheEl.style.opacity = '1'; });
     }
 
-    function updatePlaneOnScroll() {
-      if (airplaneState !== 'scroll-track' || !scrollFlightPathEl || !airplaneModel) return;
+    function updatePlaneAnimation() {
+      if (airplaneState !== 'scroll-track' || !window.flightCurve || !airplaneModel) return;
 
-      const scrollY = window.scrollY;
-      
+      // Smooth out the scroll input to act as a physical "target" for the plane
+      // This completely eliminates trackpad micro-jitter!
+      currentPlaneScrollY += (window.scrollY - currentPlaneScrollY) * 0.08;
+
       // Target document Y for the plane: perfectly centered vertically in the viewport
-      const targetY = scrollY + window.innerHeight * 0.45;
-      
+      const targetY = currentPlaneScrollY + window.innerHeight * 0.45;
+
       let bestMatch = window.scrollPathLookup ? window.scrollPathLookup[0] : null;
       if (bestMatch) {
         let minDist = Infinity;
@@ -1770,21 +1950,21 @@
 
       if (!bestMatch) return;
 
-      const pathLen = bestMatch.len;
+      const t = bestMatch.t;
       const svgPt = bestMatch.pt;
 
       const viewX = svgPt.x;
-      const viewY = svgPt.y - scrollY;
+      // Subtract the ACTUAL window.scrollY to get its true screen position, so it smoothly flies down the screen
+      const viewY = svgPt.y - window.scrollY;
 
       // Dynamic opacity when passing over content (roughly middle 50% of screen)
       const normalizedX = viewX / window.innerWidth;
       const targetOpacity = (normalizedX > 0.25 && normalizedX < 0.75) ? 0.35 : 1.0;
-      
+
       airplaneModel.traverse((child) => {
         if (child.isMesh && child.material) {
           const materials = Array.isArray(child.material) ? child.material : [child.material];
           materials.forEach(mat => {
-            if (!mat.transparent) mat.transparent = true;
             // Smoothly interpolate opacity
             mat.opacity += (targetOpacity - mat.opacity) * 0.1;
           });
@@ -1794,13 +1974,13 @@
       const worldPos = screenToWorldAtDepth(viewX, viewY, SCROLL_PLANE_DEPTH);
       airplaneModel.position.copy(worldPos);
 
-      // Orientation – look slightly ahead along the path
-      const aheadLen = Math.min(pathLen + scrollFlightLength * 0.02, scrollFlightLength);
-      const aheadPt  = scrollFlightPathEl.getPointAtLength(aheadLen);
-      const aheadWorld = screenToWorldAtDepth(aheadPt.x, aheadPt.y - scrollY, SCROLL_PLANE_DEPTH);
+      // Orientation – look slightly ahead along the mathematical curve
+      const aheadT = Math.min(t + 0.02, 1.0);
+      const aheadPt = window.flightCurve.getPoint(aheadT);
+      const aheadWorld = screenToWorldAtDepth(aheadPt.x, aheadPt.y - window.scrollY, SCROLL_PLANE_DEPTH);
       dummyObj.position.copy(worldPos);
       dummyObj.lookAt(aheadWorld);
-      
+
       // Add bank angle based on curve direction
       const dx = aheadPt.x - svgPt.x;
       const bankAngle = THREE.MathUtils.clamp(dx * -0.015, -Math.PI / 4, Math.PI / 4);
@@ -1809,10 +1989,10 @@
       airplaneModel.quaternion.slerp(dummyObj.quaternion, 0.12);
 
       const travEl = document.getElementById('flight-path-traveled');
-      if (travEl) travEl.style.strokeDashoffset = scrollFlightLength - pathLen;
+      if (travEl) travEl.style.strokeDashoffset = scrollFlightLength - (t * scrollFlightLength);
 
       // Sync journey-tracker dots
-      const projectIds = ['p1','p2','p3','p4','p5'];
+      const projectIds = ['p1', 'p2', 'p3', 'p4', 'p5', 'contact-destination'];
       let nearestIdx = 0;
       let nearestDist = Infinity;
       projectIds.forEach((id, i) => {
@@ -1850,23 +2030,8 @@
     function initScene() {
       const gltfLoader = new THREE.GLTFLoader();
 
-      let modelLoaded = false;
-      let minTimeElapsed = false;
-
-      const tryStartIntro = () => {
-        if (modelLoaded && minTimeElapsed) {
-          startIntro();
-        }
-      };
-
-      // Force a minimum loading time of 3.5 seconds
-      setTimeout(() => {
-        minTimeElapsed = true;
-        tryStartIntro();
-      }, 3000);
-
       // Load Laptop
-      gltfLoader.load('laptop.glb', (gltf) => {
+      gltfLoader.load('assets/laptop.glb', (gltf) => {
         const raw = gltf.scene;
         const box = new THREE.Box3().setFromObject(raw);
         const size = box.getSize(new THREE.Vector3());
@@ -1887,16 +2052,70 @@
         laptopWrapper.add(laptopModel);
         scene.add(laptopWrapper);
         initAirplane(gltfLoader);
-        modelLoaded = true;
-        tryStartIntro();
+        initBackgroundPlane(gltfLoader);
       }, undefined, () => {
         laptopModel = createFallbackLaptop();
         laptopWrapper = new THREE.Group();
         laptopWrapper.add(laptopModel);
         scene.add(laptopWrapper);
         initAirplane(gltfLoader);
-        modelLoaded = true;
-        tryStartIntro();
+        initBackgroundPlane(gltfLoader);
+      });
+    }
+
+    function initBackgroundPlane(loader) {
+      loader.load('assets/airplane_1.glb', (gltf) => {
+        const raw = gltf.scene;
+
+        const box = new THREE.Box3().setFromObject(raw);
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z);
+        // INCREASED SCALE
+        const scale = 3.5 / (maxDim || 1);
+        raw.scale.set(scale, scale, scale);
+
+        const centered = new THREE.Box3().setFromObject(raw).getCenter(new THREE.Vector3());
+        raw.position.sub(centered);
+        // Reset native orientation: nose points +X (Right), right wing points +Z (Camera)
+        // This makes it point top right when flying right, showing the right side.
+        raw.rotation.y = 0;
+
+        const bgPlaneGroup = new THREE.Group();
+        bgPlaneGroup.add(raw);
+        // Hide the plane far off-screen before the first animation starts
+        bgPlaneGroup.position.set(-50, -50, -50); 
+        scene.add(bgPlaneGroup);
+
+        function animateBgPlane() {
+          // Reset position to bottom of main screen (much lower)
+          bgPlaneGroup.position.set(-10, -3.0, 0);
+          bgPlaneGroup.rotation.set(0, 0, 0); // Flat on the ground
+
+          const tl = gsap.timeline({
+            onComplete: () => {
+              // Wait 1 second after the timeline finishes before restarting
+              setTimeout(animateBgPlane, 1000);
+            }
+          });
+
+          // Small run across the bottom (slowed down)
+          tl.to(bgPlaneGroup.position, {
+            x: -2, y: -2.8, z: -1, duration: 3.0, ease: "power1.in"
+          }, 0)
+
+            // Pitch up for takeoff (nose points +X, so positive Z pitches up)
+            .to(bgPlaneGroup.rotation, {
+              z: 0.35, duration: 1.5, ease: "power2.inOut"
+            }, 2.0)
+
+            // Fly away to top right
+            .to(bgPlaneGroup.position, {
+              x: 11, y: 5.5, z: -4, duration: 4.5, ease: "power1.out"
+            }, 2.5);
+        }
+
+        // Start after a small delay
+        setTimeout(animateBgPlane, 2000);
       });
     }
 
@@ -1904,7 +2123,7 @@
     let frameLogCounter = 0;
 
     function initAirplane(loader) {
-      loader.load('airplane_2.glb', (gltf) => {
+      loader.load('assets/airplane_2.glb', (gltf) => {
         const raw = gltf.scene;
 
         // FIX: The model has a giant invisible bounding box!
@@ -1914,7 +2133,15 @@
           if (child.isMesh) {
             child.castShadow = true;
             child.receiveShadow = true;
-            // Just to ensure visibility, though original materials are better, we will leave them intact.
+            if (child.material) {
+              const materials = Array.isArray(child.material) ? child.material : [child.material];
+              materials.forEach(mat => {
+                mat.transparent = true;
+                mat.opacity = 0.15; // Very low opacity to never block content
+                mat.depthWrite = false;
+                mat.needsUpdate = true; // REQUIRED for transparent flag to take effect
+              });
+            }
           }
         });
 
@@ -2065,23 +2292,20 @@
       gsap.set('.reveal-item', { opacity: 0, y: 28 });
       gsap.set(dustMaterial, { opacity: 0 });
       gsap.set(starMaterial, { opacity: 0 });
-      gsap.set(connectionMaterial, { opacity: 0 });
       // Initialize wrapper very small and centered using original hero coordinates
       gsap.set(laptopWrapper.scale, { x: 0.01, y: 0.01, z: 0.01 });
       gsap.set(laptopWrapper.position, { x: -0.4, y: 0.5, z: -0.8 });
       gsap.set(laptopWrapper.rotation, { x: -0.08, y: 0, z: 0 });
 
       const intro = gsap.timeline();
-      intro.to(loaderEl, { opacity: 0, duration: 0.5, ease: 'power2.out', onComplete: () => { loaderEl.style.display = 'none'; } })
 
-        // Phase 1: Increases in size slowly and spins (starts at 0.1s, immediately after loader begins fading)
-        .to(laptopWrapper.scale, { x: 1.8, y: 1.8, z: 1.8, duration: 3.0, ease: 'power2.inOut' }, 0.1)
+      // Phase 1: Increases in size slowly and spins (starts at 0.1s)
+      intro.to(laptopWrapper.scale, { x: 1.8, y: 1.8, z: 1.8, duration: 3.0, ease: 'power2.inOut' }, 0.1)
         .to(laptopWrapper.rotation, { y: Math.PI * 2, duration: 3.0, ease: 'power2.inOut' }, '<')
 
         // Background effects happen concurrently
         .to(dustMaterial, { opacity: 0.3, duration: 1.4, ease: 'power2.out' }, 0.5)
         .to(starMaterial, { opacity: 0.4, duration: 1.2, ease: 'power2.out' }, 0.7)
-        .to(connectionMaterial, { opacity: 0.28, duration: 1.3, ease: 'power2.out' }, 0.9)
 
         // Phase 2: Moves to top right corner, becomes small again
         .to(laptopWrapper.position, { x: 3.5, y: 2.0, z: 0.0, duration: 2.0, ease: 'power3.inOut' })
@@ -2118,12 +2342,33 @@
       dustPoints.rotation.y += 0.00012;
       dustPoints.rotation.x += 0.00005;
       stars.rotation.y += 0.00005;
-      connectionLines.rotation.z = Math.sin(elapsed * 0.08) * 0.01;
+
+      // Calculate background fade based on scroll position to prevent overshadowing projects
+      const scrollY = window.scrollY || 0;
+      const maxScrollFade = 800; // pixels to full fade
+      const fadeFactor = Math.max(0.1, 1.0 - (scrollY / maxScrollFade)); 
+
+      cloudSprites.forEach(sprite => {
+        sprite.position.x += sprite.userData.speed;
+        if (sprite.position.x > 35) {
+          sprite.position.x = -35;
+        }
+        sprite.material.opacity = 0.8 * fadeFactor;
+      });
+
+      auroras.forEach(mesh => {
+        mesh.material.uniforms.time.value = elapsed;
+        mesh.material.uniforms.globalOpacity.value = fadeFactor;
+      });
 
       // Camera moves first so anything below that raycasts off the camera (the airplane's
       // screen-locked positions) uses this frame's transform, not a stale one from last frame.
       if (isSceneReady) {
         updateCamera();
+        
+        if (planeMode === 'scroll-track') {
+          updatePlaneAnimation();
+        }
       }
 
       if (isSceneReady && laptopModel) {
@@ -2230,24 +2475,26 @@
 
 
 
+    let pathRebuildTimeout;
     window.addEventListener('resize', () => {
       renderer.setSize(window.innerWidth, window.innerHeight);
       overlayRenderer.setSize(window.innerWidth, window.innerHeight);
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
-      // Rebuild path geometry on resize so anchors match new viewport width
-      if (planeMode === 'scroll-track') buildScrollPath();
+      
+      clearTimeout(pathRebuildTimeout);
+      pathRebuildTimeout = setTimeout(() => {
+        // Rebuild path geometry on resize so anchors match new viewport width
+        if (planeMode === 'scroll-track') buildScrollPath();
+      }, 300);
     });
 
     // Scroll event → drive the plane along the dashed path
     window.addEventListener('scroll', () => {
-      if (planeMode !== 'scroll-track') return;
-      if (scrollRafPending) return;
-      scrollRafPending = true;
-      requestAnimationFrame(() => {
-        updatePlaneOnScroll();
-        scrollRafPending = false;
-      });
+      // Unify logic: scrolling manually triggers the airplane exactly like the button!
+      if (window.scrollY > 50 && typeof isIntroComplete !== 'undefined' && isIntroComplete && airplaneState !== 'scroll-track') {
+        launchAirplaneTracking();
+      }
     });
 
     initScene();
@@ -2267,7 +2514,7 @@
       formContainer.classList.add('translate-y-0');
       form.reset();
       statusText.classList.add('hidden');
-      
+
       setTimeout(() => {
         formContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 50);
@@ -2283,9 +2530,9 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const formData = new FormData(form);
-      
+
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span class="animate-pulse">Sending...</span>';
       statusText.classList.add('hidden');
@@ -2298,14 +2545,14 @@
             'Accept': 'application/json'
           }
         });
-        
+
         if (response.ok) {
           form.reset();
           submitBtn.innerHTML = '<span>Sent!</span>';
           submitBtn.classList.replace('bg-primary', 'bg-secondary');
           statusText.textContent = "Your message was sent successfully.";
           statusText.className = "mt-4 text-xs text-center text-secondary block";
-          
+
           setTimeout(() => {
             cancelBtn.click();
             setTimeout(() => {
@@ -2329,7 +2576,7 @@
     let isScrollLocked = true;
     document.body.style.overflow = 'hidden';
     // viewProjectsBtn is already declared above
-    
+
     function unlockScroll() {
       if (!isScrollLocked) return;
       isScrollLocked = false;
@@ -2350,7 +2597,7 @@
         if (viewProjectsBtn) viewProjectsBtn.click();
       }
     }, { passive: true });
-    
+
     window.addEventListener('touchmove', (e) => {
       if (isScrollLocked) {
         unlockScroll();
