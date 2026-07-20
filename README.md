@@ -74,16 +74,3 @@ Since this is a static frontend site, no heavy backend dependencies are required
  ┣ 📜 index.html
  ┗ 📜 README.md
 ```
-
-## 🚀 Deployment Recommendations
-
-This portfolio is production-ready for any static hosting provider. We highly recommend deploying via:
-- **[Vercel](https://vercel.com)** *(Recommended for speed and global CDN edge routing)*
-- **[Netlify](https://netlify.com)** 
-- **[GitHub Pages](https://pages.github.com/)**
-
----
-
-<div align="center">
-  <i>Designed and Built for the Future of the Web</i>
-</div>
