@@ -100,7 +100,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
     }
 
     body {
@@ -371,7 +371,7 @@
       stroke-dasharray: 10 9;
       stroke-linecap: round;
       filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.55));
-      transition: stroke-dashoffset 0.05s linear;
+      /* transition REMOVED — JS throttle already smooths it; CSS transition was forcing continuous SVG repaints during scroll */
     }
 
     /* Contact Form Styles */
@@ -415,8 +415,10 @@
 </head>
 
 <body>
-  <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] transition-opacity duration-1000">
-    <div class="text-xl md:text-2xl font-bold mb-6 tracking-widest uppercase text-white font-mono" id="loading-text">Initializing Engine...</div>
+  <div id="loading-screen"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] transition-opacity duration-1000">
+    <div class="text-xl md:text-2xl font-bold mb-6 tracking-widest uppercase text-white font-mono" id="loading-text">
+      Initializing Engine...</div>
     <div class="w-64 h-1 bg-zinc-800 rounded-full overflow-hidden">
       <div id="loading-bar" class="h-full bg-emerald-400 w-0 transition-all duration-100"></div>
     </div>
@@ -457,14 +459,20 @@
         <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
           <div class="max-w-3xl">
             <!-- Full Screen Lightbox -->
-            <div id="photo-lightbox" class="fixed inset-0 z-[100] hidden opacity-0 flex items-center justify-center bg-bg/90 backdrop-blur-xl transition-all duration-500 pointer-events-auto cursor-pointer" onclick="this.classList.add('opacity-0'); setTimeout(() => this.classList.add('hidden'), 500);">
-              <img src="assets/Mohit_img.png" alt="Mohit Ingale" class="w-64 h-64 sm:w-96 sm:h-96 object-cover rounded-full border-2 border-primary/50 shadow-[0_0_80px_rgba(16,185,129,0.5)] transform transition-transform duration-500 scale-95" id="lightbox-img" />
+            <div id="photo-lightbox"
+              class="fixed inset-0 z-[100] hidden opacity-0 flex items-center justify-center bg-bg/90 backdrop-blur-xl transition-all duration-500 pointer-events-auto cursor-pointer"
+              onclick="this.classList.add('opacity-0'); setTimeout(() => this.classList.add('hidden'), 500);">
+              <img src="assets/Mohit_img.png" alt="Mohit Ingale"
+                class="w-64 h-64 sm:w-96 sm:h-96 object-cover rounded-full border-2 border-primary/50 shadow-[0_0_80px_rgba(16,185,129,0.5)] transform transition-transform duration-500 scale-95"
+                id="lightbox-img" />
             </div>
 
             <div class="reveal-text mb-8 relative z-50 pointer-events-auto">
-              <div class="relative inline-block cursor-pointer pointer-events-auto" onclick="const lb = document.getElementById('photo-lightbox'); lb.classList.remove('hidden'); requestAnimationFrame(() => { lb.classList.remove('opacity-0'); document.getElementById('lightbox-img').classList.remove('scale-95'); document.getElementById('lightbox-img').classList.add('scale-100'); });">
+              <div class="relative inline-block cursor-pointer pointer-events-auto"
+                onclick="const lb = document.getElementById('photo-lightbox'); lb.classList.remove('hidden'); requestAnimationFrame(() => { lb.classList.remove('opacity-0'); document.getElementById('lightbox-img').classList.remove('scale-95'); document.getElementById('lightbox-img').classList.add('scale-100'); });">
                 <div class="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-pulse"></div>
-                <img src="assets/Mohit_img.png" alt="Mohit Ingale" class="relative w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full border-2 border-primary/40 shadow-[0_0_20px_rgba(16,185,129,0.3)] bg-surface/80 backdrop-blur-sm z-10 pointer-events-auto" />
+                <img src="assets/Mohit_img.png" alt="Mohit Ingale"
+                  class="relative w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full border-2 border-primary/40 shadow-[0_0_20px_rgba(16,185,129,0.3)] bg-surface/80 backdrop-blur-sm z-10 pointer-events-auto" />
               </div>
             </div>
             <p class="eyebrow reveal-text">Hello, I'm</p>
@@ -1269,7 +1277,7 @@
       if (!isAirplaneReady || !airplaneModel) return;
       if (airplaneState !== 'hidden' && airplaneState !== 'hover') return;
       hasLaunchedAirplane = true;
-      
+
       airplaneState = 'scroll-track';
       planeMode = 'scroll-track';
 
@@ -1289,8 +1297,29 @@
         }
       });
 
-      // Immediately position plane on the new path
-      updatePlaneOnScroll();
+      // Plane is now positioned via updatePlaneAnimation in the main render loop.
+      // Cache the SVG element reference once at launch.
+      travElCached = document.getElementById('flight-path-traveled');
+
+      // IntersectionObserver: replaces the per-frame getBoundingClientRect() loop.
+      // Fires asynchronously only when a section crosses the viewport center — zero render-loop cost.
+      const trackerIds = ['p1', 'p2', 'p3', 'p4', 'p5', 'contact-destination'];
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const idx = trackerIds.indexOf(entry.target.id);
+          if (idx === -1 || idx === currentDestIndex) return;
+          currentDestIndex = idx;
+          updateTrackerPlane(idx);
+          const hudDest = document.getElementById('hud-destination');
+          const dest = projectDestinations[idx];
+          if (hudDest && dest) hudDest.textContent = dest.title;
+        });
+      }, { threshold: 0.3 });
+      trackerIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      });
     }
 
     viewProjectsBtn.addEventListener('click', (e) => {
@@ -1302,13 +1331,13 @@
       const p1Section = document.getElementById('p1');
       if (p1Section) {
         setTimeout(() => {
-          const targetY = p1Section.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.1;
-          const startY = window.scrollY;
+          const targetY = p1Section.getBoundingClientRect().top + cachedScrollY - cachedHeight * 0.1;
+          const startY = cachedScrollY;
           const distance = targetY - startY;
           const duration = 4000; // 4 seconds for a majestic, slow flight to Project 1
           let start;
           let abortScroll = false;
-          
+
           const abortFn = () => abortScroll = true;
           window.addEventListener('wheel', abortFn, { once: true });
           window.addEventListener('touchstart', abortFn, { once: true });
@@ -1361,7 +1390,9 @@
 
     renderer.setSize(window.innerWidth, window.innerHeight);
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // Cap pixel ratio at 1 to halve GPU pixel fill on HiDPI/Retina screens.
+    // The performance win on integrated laptop GPUs is enormous — 4x fewer pixels to shade.
+    renderer.setPixelRatio(1);
 
     renderer.outputEncoding = THREE.sRGBEncoding;
 
@@ -1369,19 +1400,12 @@
 
     renderer.toneMappingExposure = 1.6;
 
+    renderer.domElement.style.pointerEvents = 'none'; // bypass browser hit-testing on scroll
+    renderer.autoClear = false; // MERGED RENDERER: we manually clear between scene passes
+
     document.getElementById('canvas-container').appendChild(renderer.domElement);
 
-    const overlayRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-    overlayRenderer.setSize(window.innerWidth, window.innerHeight);
-    overlayRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    overlayRenderer.outputEncoding = THREE.sRGBEncoding;
-    overlayRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-    overlayRenderer.toneMappingExposure = 1.6;
-    overlayRenderer.domElement.style.position = 'fixed';
-    overlayRenderer.domElement.style.inset = '0';
-    overlayRenderer.domElement.style.zIndex = '3'; // Below projects (z=10), above canvas (z=1) and text-overlay (z=2)
-    overlayRenderer.domElement.style.pointerEvents = 'none';
-    document.body.appendChild(overlayRenderer.domElement);
+
 
     const overlayScene = new THREE.Scene();
     const overlayAmbient = new THREE.AmbientLight(0xffffff, 1.2);
@@ -1624,7 +1648,26 @@
 
     const clock = new THREE.Clock();
 
+    // Cached layout measurements — scrollHeight / innerHeight only change on resize.
+    // Reading them inside requestAnimationFrame forces a synchronous layout reflow every frame,
+    // which is the primary cause of touchpad scroll jank. Cache here, refresh in resize handler.
+    let cachedScrollHeight = document.documentElement.scrollHeight;
+    let cachedInnerHeight = window.innerHeight;
+    let cachedScrollY = 0;
+    let cachedWidth = window.innerWidth;
+    let cachedHeight = window.innerHeight;
 
+    // This listener's job is now just the one-time "user has started scrolling" launch
+    // trigger. cachedScrollY itself is kept current inside animateScene()'s rAF loop
+    // (reading window.scrollY fresh every frame) — that's the authoritative value the
+    // render loop uses, so it can never go stale relative to what's on screen even if
+    // this event is delayed under heavy scroll load.
+    window.addEventListener('scroll', () => {
+      cachedScrollY = window.scrollY;
+      if (cachedScrollY > 50 && typeof isIntroComplete !== 'undefined' && isIntroComplete && airplaneState !== 'scroll-track') {
+        launchAirplaneTracking();
+      }
+    }, { passive: true });
 
     // --- AIRPLANE GLOBALS ---
     let airplaneModel;
@@ -1633,16 +1676,22 @@
     let airplaneState = 'hidden'; // 'hidden', 'hover', 'taxi', 'flight', 'landed', 'scroll-track'
     let airplanePath;
     let flightProgress = 0;
+    let airplaneMaterials = []; // cached materials for performance
+
 
     // Scroll-track mode globals
     let planeMode = 'gsap';          // 'gsap' | 'scroll-track'
     let currentPlaneScrollY = 0;     // smoothed target for anti-jitter
+    let currentLookupIndex = 0;      // tracks the airplane's current position on the curve to prevent jumping
     let scrollFlightPathEl = null;   // SVGPathElement for position queries
     let scrollFlightLength = 0;      // total path length in px
     let projectsScrollStart = 0;     // document Y where scroll-track begins
     let projectsScrollEnd = 0;       // document Y where scroll-track ends
-    let scrollRafPending = false;
     const SCROLL_PLANE_DEPTH = 1.2;  // world-space Z where the plane sits while scroll-tracking
+    let scrollAheadSteps = 30;       // lookup-table offset used for the look-ahead orientation point
+    let lastPathT = -1;              // previous frame's path position, used to detect scroll direction
+    let scrollFlightDir = 1;         // 1 = flying "forward" down the path (scrolling down), -1 = reversed (scrolling up)
+    const _aheadWorldScratch = new THREE.Vector3(); // reused so the ahead lookup never aliases the current-position vector
 
     // Contrail
     let contrailSystem;
@@ -1672,6 +1721,7 @@
     ];
 
     let currentDestIndex = -1;
+    let travElCached = null; // cached reference — avoid getElementById every frame
 
     // --- Screen <-> World helpers ---------------------------------------------------
     // Casts a ray from the camera through a given screen pixel and intersects it with the
@@ -1679,14 +1729,23 @@
     // the resulting point always projects back to exactly (clientX, clientY) - at any worldZ,
     // any window size, any camera position. This is what lets the plane launch from the real
     // button and land on the real heading, instead of a hand-guessed constant.
+    // Pre-allocated vectors (top level)
+    const _v3a = new THREE.Vector3();
+    const _v3b = new THREE.Vector3();
+    const _v3c = new THREE.Vector3();
+    const _v3result = new THREE.Vector3();
+
     function screenToWorldAtDepth(clientX, clientY, worldZ) {
-      const ndcX = (clientX / window.innerWidth) * 2 - 1;
-      const ndcY = -(clientY / window.innerHeight) * 2 + 1;
-      const nearPoint = new THREE.Vector3(ndcX, ndcY, -1).unproject(camera);
-      const farPoint = new THREE.Vector3(ndcX, ndcY, 1).unproject(camera);
-      const dir = farPoint.sub(nearPoint).normalize();
-      const t = (worldZ - nearPoint.z) / dir.z;
-      return nearPoint.addScaledVector(dir, t);
+      const ndcX = (clientX / cachedWidth) * 2 - 1;
+      const ndcY = -(clientY / cachedHeight) * 2 + 1;
+
+      _v3a.set(ndcX, ndcY, -1).unproject(camera);
+      _v3b.set(ndcX, ndcY, 1).unproject(camera);
+
+      _v3c.copy(_v3b).sub(_v3a).normalize();
+      const t = (worldZ - _v3a.z) / _v3c.z;
+
+      return _v3result.copy(_v3a).addScaledVector(_v3c, t);
     }
 
     function elementCenterWorldPos(el, depth) {
@@ -1835,7 +1894,7 @@
       if (!btn) return;
       const btnRect = btn.getBoundingClientRect();
       const startX = btnRect.left + btnRect.width / 2;
-      const startY = btnRect.top + window.scrollY + btnRect.height / 2;
+      const startY = btnRect.top + cachedScrollY + btnRect.height / 2;
 
       const projectIds = ['p1', 'p2', 'p3', 'p4', 'p5'];
       const margin = 50; // pixels from the edge for the wide swing
@@ -1856,10 +1915,10 @@
         const h2 = el.querySelector('h2');
         const h2Rect = h2 ? h2.getBoundingClientRect() : rect;
         const landX = h2Rect.left + h2Rect.width / 2;
-        const landY = h2Rect.top + window.scrollY - 30; // slightly above heading
+        const landY = h2Rect.top + cachedScrollY - 30; // slightly above heading
 
         // Swing node: loop wide right (even) or left (odd)
-        const swingX = i % 2 === 0 ? window.innerWidth - margin : margin;
+        const swingX = i % 2 === 0 ? cachedWidth - margin : margin;
 
         d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
           + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
@@ -1881,9 +1940,9 @@
       const contactEl = document.getElementById('contact-destination');
       if (contactEl) {
         const cRect = contactEl.getBoundingClientRect();
-        const landX = window.innerWidth / 2;
-        const landY = cRect.top + window.scrollY + cRect.height / 2;
-        const swingX = projectIds.length % 2 === 0 ? window.innerWidth - margin : margin;
+        const landX = cachedWidth / 2;
+        const landY = cRect.top + cachedScrollY + cRect.height / 2;
+        const swingX = projectIds.length % 2 === 0 ? cachedWidth - margin : margin;
 
         d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
           + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
@@ -1911,12 +1970,20 @@
       scrollFlightLength = window.flightCurve.getLength(); // mathematical length
 
       window.scrollPathLookup = [];
-      const steps = 1500; // purely mathematical now, so 1500 steps takes 0.5ms instead of 3000ms!
+      const steps = 1500;
       const points = window.flightCurve.getSpacedPoints(steps);
       for (let i = 0; i <= steps; i++) {
-        const pt = points[i];
-        window.scrollPathLookup.push({ y: pt.y, t: i / steps, pt: pt });
+        window.scrollPathLookup.push({ y: points[i].y, t: i / steps, pt: points[i] });
       }
+      // Binary search is stateless — no index to reset
+
+      // How many lookup-table entries make up a "look-ahead" glance (~2% of the path,
+      // same magnitude as the old t+0.02). Cached here so the render loop never has to
+      // recompute it, and reused as a plain array offset instead of a curve evaluation.
+      scrollAheadSteps = Math.max(1, Math.round(window.scrollPathLookup.length * 0.02));
+      // Reset direction tracking so a rebuild (e.g. on resize) doesn't carry over a stale heading.
+      lastPathT = -1;
+      scrollFlightDir = 1;
 
       travEl.style.strokeDasharray = scrollFlightLength;
       travEl.style.strokeDashoffset = scrollFlightLength;
@@ -1924,92 +1991,100 @@
       requestAnimationFrame(() => { dasheEl.style.opacity = '1'; });
     }
 
-    function updatePlaneAnimation() {
-      if (airplaneState !== 'scroll-track' || !window.flightCurve || !airplaneModel) return;
+    let lastSvgUpdate = 0;
 
-      // Smooth out the scroll input to act as a physical "target" for the plane
-      // This completely eliminates trackpad micro-jitter!
-      currentPlaneScrollY += (window.scrollY - currentPlaneScrollY) * 0.08;
-
-      // Target document Y for the plane: perfectly centered vertically in the viewport
-      const targetY = currentPlaneScrollY + window.innerHeight * 0.45;
-
-      let bestMatch = window.scrollPathLookup ? window.scrollPathLookup[0] : null;
-      if (bestMatch) {
-        let minDist = Infinity;
-        // Optimized linear search since table is small enough (1500 items)
-        for (let i = 0; i < window.scrollPathLookup.length; i++) {
-          const entry = window.scrollPathLookup[i];
-          const dist = Math.abs(entry.y - targetY);
-          if (dist < minDist) {
-            minDist = dist;
-            bestMatch = entry;
-          }
-        }
+    // Binary search for the path point closest to target document-Y.
+    // O(log n) regardless of scroll jump distance — critical for touchpad momentum
+    // where scroll deltas can be hundreds of pixels in a single frame.
+    // Returns the array index too, so callers can grab nearby entries (e.g. a look-ahead
+    // point) with a plain O(1) offset instead of a second search or a curve evaluation.
+    function findPathPoint(targetY) {
+      const arr = window.scrollPathLookup;
+      if (!arr || arr.length === 0) return null;
+      let lo = 0, hi = arr.length - 1;
+      // Edge guards
+      if (targetY <= arr[0].y) return { entry: arr[0], index: 0 };
+      if (targetY >= arr[hi].y) return { entry: arr[hi], index: hi };
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (arr[mid].y < targetY) lo = mid + 1;
+        else hi = mid;
       }
+      return { entry: arr[lo], index: lo };
+    }
 
-      if (!bestMatch) return;
+    function updatePlaneAnimation(dt) {
+      if (airplaneState !== 'scroll-track' || !window.flightCurve || !airplaneModel) return;
+      const arr = window.scrollPathLookup;
+      if (!arr || arr.length === 0) return;
 
-      const t = bestMatch.t;
-      const svgPt = bestMatch.pt;
+      // Target: the curve point that sits at 45% from viewport top right now.
+      const targetY = cachedScrollY + cachedHeight * 0.45;
+
+      // Stateless binary search — no warm-start index to drift or get stuck
+      const match = findPathPoint(targetY);
+      if (!match) return;
+      const t = match.entry.t;
+      const svgPt = match.entry.pt;
 
       const viewX = svgPt.x;
-      // Subtract the ACTUAL window.scrollY to get its true screen position, so it smoothly flies down the screen
-      const viewY = svgPt.y - window.scrollY;
+      const viewY = svgPt.y - cachedScrollY;
 
-      // Dynamic opacity when passing over content (roughly middle 50% of screen)
-      const normalizedX = viewX / window.innerWidth;
+      // Dynamic opacity: fade when crossing text columns
+      const normalizedX = viewX / cachedWidth;
       const targetOpacity = (normalizedX > 0.25 && normalizedX < 0.75) ? 0.35 : 1.0;
 
-      airplaneModel.traverse((child) => {
-        if (child.isMesh && child.material) {
-          const materials = Array.isArray(child.material) ? child.material : [child.material];
-          materials.forEach(mat => {
-            // Smoothly interpolate opacity
-            mat.opacity += (targetOpacity - mat.opacity) * 0.1;
-          });
-        }
-      });
+      airplaneMaterials.forEach(mat => { mat.opacity += (targetOpacity - mat.opacity) * 0.1; });
 
+      // screenToWorldAtDepth() returns a single shared scratch vector (not a fresh object) to
+      // avoid per-frame GC pressure. That means it MUST be consumed before the function is
+      // called again — copy it into the plane's real position immediately.
       const worldPos = screenToWorldAtDepth(viewX, viewY, SCROLL_PLANE_DEPTH);
       airplaneModel.position.copy(worldPos);
 
-      // Orientation – look slightly ahead along the mathematical curve
-      const aheadT = Math.min(t + 0.02, 1.0);
-      const aheadPt = window.flightCurve.getPoint(aheadT);
-      const aheadWorld = screenToWorldAtDepth(aheadPt.x, aheadPt.y - window.scrollY, SCROLL_PLANE_DEPTH);
-      dummyObj.position.copy(worldPos);
-      dummyObj.lookAt(aheadWorld);
+      // Orientation look-ahead — direction-aware. Which way is "ahead" depends on which way
+      // the user is actually scrolling: forward along the path (nose down/forward) when
+      // scrolling down, backward along the path (nose up/back) when scrolling up. A small
+      // deadzone avoids the heading flip-flopping during tiny idle scroll jitter.
+      const deltaT = t - lastPathT;
+      if (lastPathT >= 0 && Math.abs(deltaT) > 0.0004) {
+        scrollFlightDir = deltaT > 0 ? 1 : -1;
+      }
+      lastPathT = t;
 
-      // Add bank angle based on curve direction
-      const dx = aheadPt.x - svgPt.x;
+      const aheadIndex = THREE.MathUtils.clamp(match.index + scrollFlightDir * scrollAheadSteps, 0, arr.length - 1);
+      const aheadPt = arr[aheadIndex].pt;
+
+      // Reuse a dedicated scratch vector for the ahead position so it can never alias
+      // `worldPos` (both would otherwise point at the same shared scratch vector from
+      // screenToWorldAtDepth, silently turning "look from current at ahead" into "look
+      // from ahead at ahead" — a zero-length, undefined direction. That was the root
+      // cause of the erratic/"unusual" orientation.
+      _aheadWorldScratch.copy(screenToWorldAtDepth(aheadPt.x, aheadPt.y - cachedScrollY, SCROLL_PLANE_DEPTH));
+      dummyObj.position.copy(airplaneModel.position);
+      dummyObj.lookAt(_aheadWorldScratch);
+
+      // Bank angle based on horizontal direction of travel (now correctly reversed when
+      // flying backward up the path).
+      const dx = (aheadPt.x - svgPt.x) * scrollFlightDir;
       const bankAngle = THREE.MathUtils.clamp(dx * -0.015, -Math.PI / 4, Math.PI / 4);
       dummyObj.rotateZ(bankAngle);
 
-      airplaneModel.quaternion.slerp(dummyObj.quaternion, 0.12);
+      // Frame-rate-independent smoothing: a fixed per-frame slerp factor lags more when
+      // frames drop (exactly what heavy touchpad scroll causes), making the plane visibly
+      // fall behind its correct heading. This converges at the same rate regardless of
+      // frame rate, so fast/dropped-frame scrolling can't desync the plane from the path.
+      const rotAlpha = 1 - Math.exp(-9 * (dt || 0.016));
+      airplaneModel.quaternion.slerp(dummyObj.quaternion, rotAlpha);
 
-      const travEl = document.getElementById('flight-path-traveled');
-      if (travEl) travEl.style.strokeDashoffset = scrollFlightLength - (t * scrollFlightLength);
-
-      // Sync journey-tracker dots
-      const projectIds = ['p1', 'p2', 'p3', 'p4', 'p5', 'contact-destination'];
-      let nearestIdx = 0;
-      let nearestDist = Infinity;
-      projectIds.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const sectionMid = rect.top + rect.height / 2;
-        const dist = Math.abs(sectionMid - window.innerHeight / 2);
-        if (dist < nearestDist) { nearestDist = dist; nearestIdx = i; }
-      });
-      if (nearestIdx !== currentDestIndex) {
-        currentDestIndex = nearestIdx;
-        updateTrackerPlane(nearestIdx);
-        const hudDest = document.getElementById('hud-destination');
-        const dest = projectDestinations[nearestIdx];
-        if (hudDest && dest) hudDest.textContent = dest.title;
+      // Throttle SVG dash sync to ~30Hz (every 33ms) to prevent excessive DOM repaints
+      const now = performance.now();
+      if (travElCached && now - lastSvgUpdate > 33) {
+        travElCached.style.strokeDashoffset = scrollFlightLength - (t * scrollFlightLength);
+        lastSvgUpdate = now;
       }
+
+      // Tracker dot sync is handled by IntersectionObserver — zero cost per frame.
     }
 
     function createFallbackLaptop() {
@@ -2083,7 +2158,7 @@
         const bgPlaneGroup = new THREE.Group();
         bgPlaneGroup.add(raw);
         // Hide the plane far off-screen before the first animation starts
-        bgPlaneGroup.position.set(-50, -50, -50); 
+        bgPlaneGroup.position.set(-50, -50, -50);
         scene.add(bgPlaneGroup);
 
         function animateBgPlane() {
@@ -2135,6 +2210,7 @@
             child.receiveShadow = true;
             if (child.material) {
               const materials = Array.isArray(child.material) ? child.material : [child.material];
+              airplaneMaterials.push(...materials);
               materials.forEach(mat => {
                 mat.transparent = true;
                 mat.opacity = 0.15; // Very low opacity to never block content
@@ -2307,13 +2383,13 @@
         .to(dustMaterial, { opacity: 0.3, duration: 1.4, ease: 'power2.out' }, 0.5)
         .to(starMaterial, { opacity: 0.4, duration: 1.2, ease: 'power2.out' }, 0.7)
 
-        // Phase 2: Moves to top right corner (or top center/right for mobile), becomes small again
-        const isMobile = window.innerWidth < 768;
-        const targetX = isMobile ? 0.8 : 3.5;
-        const targetY = isMobile ? 1.6 : 2.0;
-        const targetScale = isMobile ? 0.35 : 0.5;
+      // Phase 2: Moves to top right corner (or top center/right for mobile), becomes small again
+      const isMobile = window.innerWidth < 768;
+      const targetX = isMobile ? 0.8 : 3.5;
+      const targetY = isMobile ? 1.6 : 2.0;
+      const targetScale = isMobile ? 0.35 : 0.5;
 
-        intro.to(laptopWrapper.position, { x: targetX, y: targetY, z: 0.0, duration: 2.0, ease: 'power3.inOut' })
+      intro.to(laptopWrapper.position, { x: targetX, y: targetY, z: 0.0, duration: 2.0, ease: 'power3.inOut' })
         .to(laptopWrapper.scale, { x: targetScale, y: targetScale, z: targetScale, duration: 2.0, ease: 'power3.inOut' }, '<')
         .to(laptopWrapper.rotation, { x: 0.1, y: Math.PI * 2 - 0.2, z: -0.1, duration: 2.0, ease: 'power3.inOut' }, '<')
         // Reveal text starts when laptop is moving to the corner
@@ -2322,8 +2398,10 @@
     }
 
     function updateCamera() {
-      const scrollTop = window.scrollY;
-      currentScrollRatio = clamp(scrollTop / (document.documentElement.scrollHeight - window.innerHeight), 0, 1);
+      const scrollTop = cachedScrollY;
+      // Use cached scrollHeight — reading document.documentElement.scrollHeight every frame
+      // forces a full synchronous document reflow, causing severe jank on touchpad scrolling.
+      currentScrollRatio = clamp(scrollTop / (cachedScrollHeight - cachedInnerHeight), 0, 1);
       const targetX = 1.8 + Math.sin(currentScrollRatio * Math.PI) * 0.6;
       const targetY = 1.4 + Math.sin(currentScrollRatio * Math.PI * 0.8) * 0.15;
       const targetZ = 7.2 - currentScrollRatio * 0.8;
@@ -2343,14 +2421,24 @@
       const dt = elapsed - lastTime || 0.016;
       lastTime = elapsed;
 
+      // Read the real scroll position directly, every frame, instead of trusting the
+      // async 'scroll' event to have kept cachedScrollY current. window.scrollY is cheap —
+      // it's a compositor-tracked value, not a layout-forcing read like scrollHeight or
+      // getBoundingClientRect() — so this costs nothing. But it matters: under load, the
+      // 'scroll' event callback can be delayed on the main thread while the browser's
+      // compositor keeps scrolling the page (and the SVG path with it) in real time. That
+      // gap is exactly what shows up as the plane lagging behind the SVG line during fast
+      // touchpad scrolling — the SVG never lags because it needs zero JS to move.
+      cachedScrollY = window.scrollY;
+
       dustPoints.rotation.y += 0.00012;
       dustPoints.rotation.x += 0.00005;
       stars.rotation.y += 0.00005;
 
       // Calculate background fade based on scroll position to prevent overshadowing projects
-      const scrollY = window.scrollY || 0;
+      const scrollY = cachedScrollY;
       const maxScrollFade = 800; // pixels to full fade
-      const fadeFactor = Math.max(0.1, 1.0 - (scrollY / maxScrollFade)); 
+      const fadeFactor = Math.max(0.1, 1.0 - (scrollY / maxScrollFade));
 
       cloudSprites.forEach(sprite => {
         sprite.position.x += sprite.userData.speed;
@@ -2369,9 +2457,13 @@
       // screen-locked positions) uses this frame's transform, not a stale one from last frame.
       if (isSceneReady) {
         updateCamera();
-        
+        // Force camera matrix to update NOW so screenToWorldAtDepth() in updatePlaneAnimation()
+        // uses this frame's camera matrix, not last frame's stale one.
+        // Without this, touchpad scroll causes a 1-frame projection lag that accumulates into drift.
+        camera.updateMatrixWorld();
+
         if (planeMode === 'scroll-track') {
-          updatePlaneAnimation();
+          updatePlaneAnimation(dt);
         }
       }
 
@@ -2473,19 +2565,30 @@
         }
       }
 
+      // MERGED RENDERER: single WebGL context, two scene passes
+      // Pass 1 — background scene (laptop, auroras, dust, stars, clouds, bg plane)
+      renderer.clear(true, true, true);
       renderer.render(scene, camera);
-      overlayRenderer.render(overlayScene, camera);
+      // Pass 2 — overlay scene (airplane, runway, contrails)
+      // Clear depth only so overlay draws on top without z-fighting
+      renderer.clearDepth();
+      renderer.render(overlayScene, camera);
     }
 
 
 
     let pathRebuildTimeout;
     window.addEventListener('resize', () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      overlayRenderer.setSize(window.innerWidth, window.innerHeight);
-      camera.aspect = window.innerWidth / window.innerHeight;
+      // Refresh ALL cached layout values — these are read every frame
+      cachedWidth = window.innerWidth;
+      cachedHeight = window.innerHeight;
+      cachedScrollHeight = document.documentElement.scrollHeight;
+      cachedInnerHeight = window.innerHeight;
+
+      renderer.setSize(cachedWidth, cachedHeight);
+      camera.aspect = cachedWidth / cachedHeight;
       camera.updateProjectionMatrix();
-      
+
       clearTimeout(pathRebuildTimeout);
       pathRebuildTimeout = setTimeout(() => {
         // Rebuild path geometry on resize so anchors match new viewport width
@@ -2493,13 +2596,7 @@
       }, 300);
     });
 
-    // Scroll event → drive the plane along the dashed path
-    window.addEventListener('scroll', () => {
-      // Unify logic: scrolling manually triggers the airplane exactly like the button!
-      if (window.scrollY > 50 && typeof isIntroComplete !== 'undefined' && isIntroComplete && airplaneState !== 'scroll-track') {
-        launchAirplaneTracking();
-      }
-    });
+
 
     initScene();
     animateScene();
