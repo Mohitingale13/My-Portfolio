@@ -2,6 +2,8 @@
   
 # Mohit Ingale — 3D Interactive Portfolio
 
+**[🚀 View Live Portfolio](https://mohitingale13.github.io/My-Portfolio/)**
+
 <p align="center">
   <img src="https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
   <img src="https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP" />
