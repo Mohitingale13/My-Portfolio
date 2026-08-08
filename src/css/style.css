@@ -1,0 +1,135 @@
+:root {
+  --bg-color: #EAE1D0;
+  --surface-color: #EFE8DB;
+  --border-color: #CFC5B1;
+  --primary-color: #D45D3E;
+  --text-main: #111111;
+  --text-muted: #555555;
+  --font-sans: 'Cinzel', serif;
+  --font-mono: 'Geist Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  /* Lenis requires smooth scrolling to be disabled natively */
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg-color);
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Extracted Legacy Classes */
+.interactive-element { pointer-events: auto; }
+.glass-surface {
+  background: linear-gradient(145deg, rgba(239, 232, 219, 0.9), rgba(234, 225, 208, 0.75));
+  border: 1px solid rgba(207, 197, 177, 0.8);
+  box-shadow: 0 12px 40px rgba(17, 17, 17, 0.05);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.premium-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease, background 260ms ease;
+}
+.premium-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(212, 93, 62, 0.16);
+  border-color: rgba(212, 93, 62, 0.6);
+}
+.p-reveal {
+  opacity: 1; 
+}
+
+/* Marquee Animation */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 10s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Typography & Utilities */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary-color);
+  font-size: 0.875rem;
+}
+
+.glass-panel {
+  background: rgba(239, 232, 219, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(207, 197, 177, 0.6);
+  border-radius: 16px;
+}
+
+.contact-input {
+  width: 100%;
+  background: rgba(239, 232, 219, 0.5); /* matches surface color with lower opacity */
+  border: 1px solid rgba(207, 197, 177, 0.8);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--text-main);
+  outline: none;
+  transition: all 260ms ease;
+  font-size: 0.875rem;
+}
+
+.contact-input:focus {
+  background: rgba(239, 232, 219, 0.8);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(212, 93, 62, 0.1);
+}
+
+.contact-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+
+@keyframes scrollDrop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  35% { transform: scaleY(1); transform-origin: top; }
+  35.1% { transform: scaleY(1); transform-origin: bottom; }
+  70% { transform: scaleY(0); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.animate-scroll-drop {
+  animation: scrollDrop 1.8s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}

@@ -1,568 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mohit Ingale | Engineering Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['Geist Mono', 'monospace']
-          },
-          colors: {
-            bg: '#09090B',
-            surface: '#18181B',
-            border: '#27272A',
-            primary: '#10B981',
-            secondary: '#34D399',
-            textMain: '#FAFAFA',
-            textMuted: '#A1A1AA'
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohit Ingale | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Cinzel', 'serif'],
+              mono: ['Geist Mono', 'monospace'],
+            },
+            colors: {
+              bg: '#EAE1D0',
+              surface: '#EFE8DB',
+              border: '#CFC5B1',
+              primary: '#D45D3E',
+              secondary: '#439B9B',
+              textMain: '#111111',
+              textMuted: '#555555'
+            }
           }
         }
       }
-    }
-  </script>
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Russo+One&display=swap");
-
-    .name-svg {
-      font-family: "Russo One", sans-serif;
-      width: 100%;
-      height: 1.2em;
-      overflow: visible;
-    }
-
-    .name-svg text {
-      animation: stroke-anim 5s infinite;
-      stroke-width: 2;
-      stroke: #0EC73C;
-      font-size: 100px;
-    }
-
-    @keyframes stroke-anim {
-      0% {
-        fill: rgba(250, 250, 250, 0);
-        stroke: rgba(14, 199, 60, 1);
-        stroke-dashoffset: 25%;
-        stroke-dasharray: 0 50%;
-        stroke-width: 2;
-      }
-
-      28% {
-        fill: rgba(250, 250, 250, 0);
-        stroke: rgba(14, 199, 60, 1);
-      }
-
-      32% {
-        fill: rgba(250, 250, 250, 0);
-        stroke: rgba(14, 199, 60, 1);
-        stroke-width: 3;
-      }
-
-      40% {
-        fill: rgba(250, 250, 250, 1);
-        stroke: rgba(14, 199, 60, 0);
-        stroke-dashoffset: -25%;
-        stroke-dasharray: 50% 0;
-        stroke-width: 0;
-      }
-
-      90% {
-        fill: rgba(250, 250, 250, 1);
-        stroke: rgba(14, 199, 60, 0);
-        stroke-dashoffset: -25%;
-        stroke-dasharray: 50% 0;
-        stroke-width: 0;
-      }
-
-      100% {
-        fill: rgba(250, 250, 250, 0);
-        stroke: rgba(14, 199, 60, 0);
-        stroke-dashoffset: 25%;
-        stroke-dasharray: 0 50%;
-        stroke-width: 0;
-      }
-    }
-
-    :root {
-      color-scheme: dark;
-    }
-
-    html {
-      scroll-behavior: auto;
-    }
-
-    body {
-      margin: 0;
-      background: #09090B;
-      color: #FAFAFA;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    #canvas-container {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: radial-gradient(circle at top, rgba(16, 185, 129, 0.06), transparent 40%), #09090B;
-    }
-
-    .text-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      background: linear-gradient(90deg, rgba(9, 9, 11, 0.4) 0%, rgba(9, 9, 11, 0.1) 32%, transparent 100%);
-    }
-
-    @media (max-width: 767px) {
-      .text-overlay {
-        background: linear-gradient(180deg, rgba(9, 9, 11, 0.4) 0%, rgba(9, 9, 11, 0.1) 40%, transparent 100%);
-      }
-    }
-
-    #ui-shell {
-      position: relative;
-      z-index: 10;
-      pointer-events: none;
-    }
-
-    .interactive-element {
-      pointer-events: auto;
-    }
-
-    .eyebrow {
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      font-size: 0.72rem;
-      color: #34D399;
-    }
-
-    .hero-title {
-      text-wrap: balance;
-      letter-spacing: -0.035em;
-    }
-
-    .glass-surface {
-      background: linear-gradient(145deg, rgba(24, 24, 27, 0.9), rgba(9, 9, 11, 0.75));
-      border: 1px solid rgba(39, 39, 42, 0.95);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(22px);
-    }
-
-    /* 3. Core Glitch Wrapper */
-    .glitch-wrapper {
-      display: inline-block;
-      position: relative;
-    }
-
-    /* 4. Base Glitch Text */
-    .glitch-text {
-      position: relative;
-      color: #FAFAFA;
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-
-    /* 5. Pseudo-elements for the split-color layers */
-    .glitch-text::before,
-    .glitch-text::after {
-      content: attr(data-text);
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #18181B;
-      /* Match bg-surface */
-      opacity: 0;
-    }
-
-    /* Pink/Magenta Left Layer */
-    .glitch-text.is-glitching::before {
-      opacity: 1;
-      left: 2px;
-      text-shadow: -2px 0 #ff00c1;
-      clip: rect(44px, 450px, 56px, 0);
-      animation: glitch-slice-1 1.2s linear both;
-    }
-
-    /* Cyan/Aqua Right Layer */
-    .glitch-text.is-glitching::after {
-      opacity: 1;
-      left: -2px;
-      text-shadow: -2px 0 #00fff0, 0 2px #ff00c1;
-      clip: rect(85px, 450px, 140px, 0);
-      animation: glitch-slice-2 1.2s linear both;
-    }
-
-    @keyframes glitch-slice-1 {
-      0% {
-        clip: rect(31px, 9999px, 94px, 0);
-        transform: skew(0.5deg);
-      }
-
-      12% {
-        clip: rect(112px, 9999px, 76px, 0);
-        transform: skew(-0.3deg);
-      }
-
-      24% {
-        clip: rect(85px, 9999px, 5px, 0);
-        transform: skew(0.8deg);
-      }
-
-      36% {
-        clip: rect(2px, 9999px, 157px, 0);
-        transform: skew(-0.5deg);
-      }
-
-      48% {
-        clip: rect(60px, 9999px, 12px, 0);
-        transform: skew(0.2deg);
-      }
-
-      60% {
-        clip: rect(140px, 9999px, 144px, 0);
-        transform: skew(-0.8deg);
-      }
-
-      72% {
-        clip: rect(90px, 9999px, 30px, 0);
-        transform: skew(0.4deg);
-      }
-
-      84% {
-        clip: rect(10px, 9999px, 80px, 0);
-        transform: skew(-0.1deg);
-      }
-
-      100% {
-        clip: rect(123px, 9999px, 67px, 0);
-        transform: skew(0deg);
-      }
-    }
-
-    @keyframes glitch-slice-2 {
-      0% {
-        clip: rect(76px, 9999px, 116px, 0);
-        transform: skew(-0.2deg);
-      }
-
-      15% {
-        clip: rect(43px, 9999px, 98px, 0);
-        transform: skew(0.4deg);
-      }
-
-      30% {
-        clip: rect(13px, 9999px, 45px, 0);
-        transform: skew(-0.6deg);
-      }
-
-      45% {
-        clip: rect(110px, 9999px, 130px, 0);
-        transform: skew(0.1deg);
-      }
-
-      60% {
-        clip: rect(5px, 9999px, 60px, 0);
-        transform: skew(-0.3deg);
-      }
-
-      75% {
-        clip: rect(88px, 9999px, 120px, 0);
-        transform: skew(0.7deg);
-      }
-
-      90% {
-        clip: rect(25px, 9999px, 10px, 0);
-        transform: skew(-0.2deg);
-      }
-
-      100% {
-        clip: rect(67px, 9999px, 150px, 0);
-        transform: skew(0deg);
-      }
-    }
-
-    .premium-btn {
-      position: relative;
-      overflow: hidden;
-      transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease, background 260ms ease;
-      will-change: transform;
-    }
-
-    .premium-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-      transform: translateX(-120%);
-      transition: transform 420ms ease;
-    }
-
-    .premium-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(16, 185, 129, 0.16);
-      border-color: rgba(52, 211, 153, 0.6);
-    }
-
-    .premium-btn:hover::before {
-      transform: translateX(120%);
-    }
-
-    .scroll-line {
-      animation: scrollLine 2.1s cubic-bezier(0.77, 0, 0.175, 1) infinite;
-    }
-
-    @keyframes scrollLine {
-      0% {
-        transform: translateY(-120%);
-      }
-
-      100% {
-        transform: translateY(220%);
-      }
-    }
-
-    .project-destination {
-      position: relative;
-      z-index: 10;
-    }
-
-    /* ─── Scroll-synced dashed flight path ──────────────────── */
-    #flight-path-svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      pointer-events: none;
-      z-index: 5;
-      overflow: visible;
-    }
-
-    #flight-path-dashes {
-      fill: none;
-      stroke: rgba(16, 185, 129, 0.22);
-      stroke-width: 2.5;
-      stroke-dasharray: 10 9;
-      stroke-linecap: round;
-      opacity: 0;
-      transition: opacity 1.8s ease;
-    }
-
-    #flight-path-traveled {
-      fill: none;
-      stroke: rgba(52, 211, 153, 0.75);
-      stroke-width: 3;
-      stroke-dasharray: 10 9;
-      stroke-linecap: round;
-      filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.55));
-      /* transition REMOVED — JS throttle already smooths it; CSS transition was forcing continuous SVG repaints during scroll */
-    }
-
-    /* Contact Form Styles */
-    .contact-input {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 0.75rem;
-      padding: 0.75rem 1rem;
-      color: #ffffff;
-      transition: border-color 0.3s ease, background 0.3s ease;
-    }
-
-    .contact-input:focus {
-      outline: none;
-      border-color: rgba(16, 185, 129, 0.6);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    @keyframes pulse-glow {
-      0% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-        transform: scale(1);
-      }
-
-      50% {
-        box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
-        transform: scale(1.05);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-        transform: scale(1);
-      }
-    }
-
-    .pulse-attention {
-      animation: pulse-glow 2s infinite cubic-bezier(0.66, 0, 0, 1);
-    }
-  </style>
+    </script>
 </head>
+<body class="bg-bg text-textMain overflow-x-hidden antialiased">
+    <!-- Custom Cursor -->
+    <div id="cursor-dot" class="hidden md:block fixed top-0 left-0 w-2 h-2 bg-secondary rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 opacity-0"></div>
+    <div id="cursor-circle" class="hidden md:block fixed top-0 left-0 w-8 h-8 border-2 border-secondary rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 opacity-0"></div>
 
-<body>
-  <div id="loading-screen"
-    class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] transition-opacity duration-1000">
-    <div class="text-xl md:text-2xl font-bold mb-6 tracking-widest uppercase text-white font-mono" id="loading-text">
-      Initializing Engine...</div>
-    <div class="w-64 h-1 bg-zinc-800 rounded-full overflow-hidden">
-      <div id="loading-bar" class="h-full bg-emerald-400 w-0 transition-all duration-100"></div>
-    </div>
-  </div>
-
-  <div id="canvas-container"></div>
-  <div class="text-overlay"></div>
-
-
-  <div id="flight-hud"
-    class="fixed top-8 right-8 z-50 glass-surface rounded-2xl p-4 min-w-[200px] opacity-0 translate-x-8 transition-all duration-700 pointer-events-none">
-    <div class="flex justify-between items-center mb-3">
-      <span class="text-[10px] tracking-widest text-textMuted uppercase font-mono">FLIGHT</span>
-      <span class="text-xs font-bold text-primary font-mono tracking-wider">MH-001</span>
-    </div>
-    <div class="h-[1px] w-full bg-border/60 mb-3"></div>
-    <div class="mb-2">
-      <span class="block text-[9px] uppercase tracking-widest text-textMuted mb-1">Destination</span>
-      <span id="hud-destination" class="block text-sm font-semibold text-textMain truncate">Hero</span>
-    </div>
-    <div>
-      <span class="block text-[9px] uppercase tracking-widest text-textMuted mb-1">Status</span>
-      <span id="hud-status" class="inline-flex items-center gap-2 text-xs font-medium text-secondary">
-        <span id="hud-pulse" class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
-        <span id="hud-status-text">Ready</span>
-      </span>
-    </div>
-  </div>
-
-  <div id="ui-shell">
-    <!-- Dashed flight path SVG – coordinates set by buildScrollPath() -->
-    <svg id="flight-path-svg" xmlns="http://www.w3.org/2000/svg">
-      <path id="flight-path-dashes" />
-      <path id="flight-path-traveled" />
-    </svg>
-    <section id="hero-section" class="relative flex min-h-screen items-center">
-      <div class="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:px-16">
-        <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
-          <div class="max-w-3xl">
-            <!-- Full Screen Lightbox -->
-            <div id="photo-lightbox"
-              class="fixed inset-0 z-[100] hidden opacity-0 flex items-center justify-center bg-bg/90 backdrop-blur-xl transition-all duration-500 pointer-events-auto cursor-pointer"
-              onclick="this.classList.add('opacity-0'); setTimeout(() => this.classList.add('hidden'), 500);">
-              <img src="assets/Mohit_img.png" alt="Mohit Ingale"
-                class="w-64 h-64 sm:w-96 sm:h-96 object-cover rounded-full border-2 border-primary/50 shadow-[0_0_80px_rgba(16,185,129,0.5)] transform transition-transform duration-500 scale-95"
-                id="lightbox-img" />
-            </div>
-
-            <div class="reveal-text mb-8 relative z-50 pointer-events-auto">
-              <div class="relative inline-block cursor-pointer pointer-events-auto"
-                onclick="const lb = document.getElementById('photo-lightbox'); lb.classList.remove('hidden'); requestAnimationFrame(() => { lb.classList.remove('opacity-0'); document.getElementById('lightbox-img').classList.remove('scale-95'); document.getElementById('lightbox-img').classList.add('scale-100'); });">
-                <div class="absolute inset-0 rounded-full bg-primary/20 blur-xl animate-pulse"></div>
-                <img src="assets/Mohit_img.png" alt="Mohit Ingale"
-                  class="relative w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-full border-2 border-primary/40 shadow-[0_0_20px_rgba(16,185,129,0.3)] bg-surface/80 backdrop-blur-sm z-10 pointer-events-auto" />
-              </div>
-            </div>
-            <p class="eyebrow reveal-text">Hello, I'm</p>
-            <h1
-              class="hero-title reveal-text mt-6 text-5xl font-semibold leading-[0.95] text-textMain sm:text-6xl lg:text-8xl flex items-center">
-              <svg viewBox="0 0 650 120" class="name-svg">
-                <text x="0" y="90">Mohit Ingale</text>
-              </svg>
+    <!-- Intro Preloader -->
+    <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1C1C1C]">
+        <div class="relative flex flex-col items-center">
+            <h1 class="flex space-x-2 sm:space-x-3 text-xl sm:text-3xl md:text-5xl font-medium tracking-widest text-gray-100 uppercase" style="font-family: 'Cinzel', serif; letter-spacing: 0.15em;">
+                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Hi,</span></div>
+                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">I'm</span></div>
+                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Mohit</span></div>
+                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Ingale</span></div>
             </h1>
-            <div
-              class="reveal-text mt-6 inline-flex items-center gap-3 rounded-full border border-border/70 bg-surface/60 px-4 py-3 text-sm text-textMuted">
-              <span class="flex h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
-              <div class="glitch-wrapper text-textMain">
-                <span class="glitch-text" id="roles-target" data-text="Software Engineer">Software Engineer</span>
-              </div>
-            </div>
-            <p class="reveal-text mt-8 max-w-2xl text-lg leading-8 text-textMuted sm:text-xl">
-              Building products people use. <br>Engineering systems that scale.
-            </p>
-            <div class="reveal-text mt-10 flex flex-col gap-4 sm:flex-row">
-              <a id="view-projects-btn" href="#p1"
-                class="premium-btn interactive-element rounded-full border border-primary/40 bg-primary px-7 py-3.5 text-sm font-medium text-bg pulse-attention">View
-                Projects</a>
-              <a id="download-resume" href="#"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent px-7 py-3.5 text-sm font-medium text-textMain">Download
-                Resume</a>
-              <div class="relative inline-block interactive-element z-50">
-                <button id="lets-connect-btn"
-                  class="premium-btn rounded-full border border-border bg-transparent px-7 py-3.5 text-sm font-medium text-textMain">Let’s
-                  Connect</button>
-
-                <div id="connect-menu"
-                  class="absolute left-1/2 -translate-x-1/2 top-full mt-4 w-48 rounded-2xl border border-primary/20 bg-surface/90 backdrop-blur-xl p-2 shadow-[0_0_20px_rgba(16,185,129,0.15)] opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50 flex flex-col gap-1">
-
-                  <a href="https://www.linkedin.com/in/mohitpingale"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-textMain hover:bg-primary/10 hover:text-primary transition-colors">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path
-                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                    </svg>
-                    LinkedIn
-                  </a>
-
-                  <a href="https://github.com/Mohitingale13"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-textMain hover:bg-primary/10 hover:text-primary transition-colors">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path
-                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                    GitHub
-                  </a>
-
-                  <a href="mailto:mohitpraviningale13@gmail.com"
-                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-textMain hover:bg-primary/10 hover:text-primary transition-colors">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path
-                        d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z" />
-                    </svg>
-                    Email
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="reveal-text lg:pl-6">
-            <div id="engineering-status" class="glass-surface rounded-[32px] p-6 sm:p-8">
-              <div class="flex items-center justify-between gap-3">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-textMuted">Engineering Snapshot</p>
-                <span id="status-badge"
-                  class="rounded-full border border-primary/20 bg-primary/10 px-3 py-2 text-xs font-medium text-primary">Active
-                  Development</span>
-              </div>
-              <div id="status-card" class="mt-6 rounded-[24px] border border-border/80 bg-[#0f0f12] p-5 sm:p-6">
-                <p id="status-title" class="text-xs uppercase tracking-[0.35em] text-textMuted">Currently Building</p>
-                <p id="status-entity" class="mt-4 text-2xl font-semibold text-textMain">SHG Digital Record Platform</p>
-                <p id="status-copy" class="mt-3 text-sm leading-7 text-textMuted">AI-powered governance platform for
-                  rural communities.</p>
-              </div>
-            </div>
-          </div>
+            <div id="intro-line" class="mt-4 h-[2px] w-32 sm:w-48 bg-primary origin-center scale-x-0"></div>
         </div>
-      </div>
-    </section>
-    <!-- PROJECTS SECTION -->
+    </div>
 
+
+    <div id="app" class="relative z-10 pointer-events-none">
+        <section id="hero-section" class="relative flex min-h-screen items-center">
+            <div class="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:px-16 pointer-events-auto">
+                <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
+                    <div class="max-w-3xl">
+                        <p class="eyebrow reveal-text">Hello, I'm</p>
+                        <h1 class="hero-title reveal-text mt-6 text-5xl font-semibold leading-[0.95] text-textMain sm:text-6xl lg:text-8xl">
+                            Mohit Ingale
+                        </h1>
+                        <div class="reveal-text mt-6 flex flex-col gap-3">
+                            <div class="inline-flex items-center gap-3 rounded-full border border-border/70 bg-surface/60 px-4 py-3 text-sm text-textMuted glass-panel w-fit">
+                                <span class="flex h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_3px_rgba(212,93,62,0.8)] animate-pulse"></span>
+                                <span class="font-medium text-textMain uppercase tracking-wider text-xs">Software Engineer</span>
+                            </div>
+                            <div class="marquee-container rounded-full border border-border/70 bg-surface/60 px-4 py-2.5 text-xs text-textMuted glass-panel w-fit max-w-[280px] sm:max-w-md">
+                                <div class="marquee-content uppercase tracking-widest font-mono">
+                                    <span class="mx-4">Full-Stack</span> &bull; <span class="mx-4">AI</span> &bull; <span class="mx-4">Product Engineering</span> &bull; <span class="mx-4">Full-Stack</span> &bull; <span class="mx-4">AI</span> &bull; <span class="mx-4">Product Engineering</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="reveal-text mt-8 max-w-2xl text-lg leading-8 text-textMuted sm:text-xl">
+                            Building products people use. <br>Engineering systems that scale.
+                        </p>
+                        <div class="reveal-text mt-10 flex flex-col gap-4 sm:flex-row">
+                            <a href="#p1" id="view-projects-btn" class="rounded-full border border-primary/40 bg-primary px-7 py-3.5 text-sm font-medium text-bg hover:-translate-y-1 transition-transform">View Projects</a>
+                            
+                            <div class="relative">
+                                <button id="resume-btn" class="interactive-element w-full sm:w-auto rounded-full border border-border bg-transparent px-7 py-3.5 text-sm font-medium text-textMain hover:bg-surface transition-colors">Resume</button>
+                                
+                                <!-- Resume Popup -->
+                                <div id="resume-popup" class="absolute left-0 top-0 w-72 glass-surface border border-border/70 rounded-3xl p-6 shadow-2xl opacity-0 pointer-events-none origin-top-left transition-all duration-300 transform scale-95 z-50">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <h3 class="text-xl font-semibold text-textMain">Resume</h3>
+                                        <button id="close-resume-btn" class="interactive-element text-textMuted hover:text-textMain text-lg leading-none">&times;</button>
+                                    </div>
+                                    
+                                    <p class="text-xs text-textMuted mb-5">Last Updated:<br><span class="text-textMain font-medium">August 2026</span></p>
+                                    
+                                    <div class="mb-6">
+                                        <p class="text-xs uppercase tracking-wider text-textMuted mb-3 font-semibold">Highlights</p>
+                                        <ul class="space-y-2.5 text-sm text-textMain">
+                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 3 National Hackathons</li>
+                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> AI/ML Internship</li>
+                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 50+ Real Users</li>
+                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> Open Source Projects</li>
+                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 4 Production Projects</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <a href="assets/Mohit_Ingale_Master_Resume.pdf" download class="interactive-element w-full block text-center rounded-2xl bg-primary py-3 text-sm font-bold text-bg hover:opacity-90 transition-opacity">
+                                        Download PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Engineering Snapshot Stack -->
+                    <div class="relative w-full h-[320px] sm:h-[400px] flex items-center justify-center mt-12 lg:mt-0 lg:justify-end perspective-1000">
+                        
+                        <!-- Tight wrapper for arrows + stack -->
+                        <div class="relative flex items-center justify-center">
+                            <!-- Navigation Arrows -->
+                            <button id="snap-prev" class="absolute -left-12 lg:-left-16 z-20 w-10 h-10 rounded-full border border-border/70 bg-surface/80 flex items-center justify-center text-textMain hover:bg-primary hover:text-bg hover:border-primary transition-colors shadow-lg interactive-element hidden sm:flex">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+                            </button>
+                            
+                            <!-- Cards Container -->
+                            <div id="snap-stack" class="relative w-[280px] sm:w-[420px] h-[220px] sm:h-[260px] rotate-2 sm:rotate-3 transition-transform">
+                                <!-- Cards will be injected by JS -->
+                            </div>
+
+                            <button id="snap-next" class="absolute -right-12 lg:-right-16 z-20 w-10 h-10 rounded-full border border-border/70 bg-surface/80 flex items-center justify-center text-textMain hover:bg-primary hover:text-bg hover:border-primary transition-colors shadow-lg interactive-element hidden sm:flex">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div id="scroll-indicator" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 pointer-events-none z-20">
+                <span class="text-sm tracking-[0.25em] uppercase text-textMuted font-mono font-medium">Scroll</span>
+                <div class="w-[2px] h-10 sm:h-12 bg-border relative overflow-hidden rounded-full">
+                    <div class="absolute top-0 left-0 w-full h-full bg-primary animate-scroll-drop rounded-full"></div>
+                </div>
+            </div>
+        </section>
+<div id="projects-section">
     <section id="p1" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
       <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-2">
-            <p class="eyebrow p-reveal">01 — Project</p>
+          <div class="project-content z-10 order-1 lg:order-2">
+            <p class="eyebrow p-reveal project-heading">01 — Project</p>
             <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
               MicroFlow ML Platform
             </h2>
@@ -604,13 +184,13 @@
             </div>
 
             <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/microflow-ml-platform"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a href="https://microflow-ml-platform.onrender.com"
+              <a href="https://github.com/Mohitingale13/microflow-ml-platform" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a href="https://microflow-ml-platform.vercel.app" target="_blank"
                 class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Demo Link</a>
             </div>
           </div>
 
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-1">
+          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
             <div
               class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
               <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
@@ -640,8 +220,8 @@
 <section id="p2" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
       <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-2">
-            <p class="eyebrow p-reveal">02 — Project</p>
+          <div class="project-content z-10 order-1 lg:order-1">
+            <p class="eyebrow p-reveal project-heading">02 — Project</p>
             <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
               SHG Digital Record Platform
             </h2>
@@ -700,17 +280,14 @@
             </div>
 
             <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="#"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Architecture</a><a
-                href="https://github.com/Mohitingale13/SHG-Mobile"
+              <a href="https://github.com/Mohitingale13/SHG-Mobile" target="_blank"
                 class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a
-                href="#"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Case
-                Study</a>
+                href="https://www.shg-dev.in" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Live Link</a>
             </div>
           </div>
 
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-1">
+          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
             <div
               class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
               <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
@@ -744,8 +321,8 @@
 <section id="p3" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
       <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-2">
-            <p class="eyebrow p-reveal">03 — Project</p>
+          <div class="project-content z-10 order-1 lg:order-2">
+            <p class="eyebrow p-reveal project-heading">03 — Project</p>
             <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
               SentinelFlow
             </h2>
@@ -802,17 +379,15 @@
             </div>
 
             <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="#"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Architecture</a><a
-                href="https://github.com/Mohitingale13/SentinelFlow---Flipkart-Hackathon"
+              <a href="https://github.com/Mohitingale13/SentinelFlow---Flipkart-Hackathon" target="_blank"
                 class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a
-                href="#"
+                href="https://drive.google.com/file/d/1m9QagTd8-wRCWHpJbDdoRAS6lhT0bvBP/view?usp=sharing" target="_blank"
                 class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Live
                 Demo</a>
             </div>
           </div>
 
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-1">
+          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
             <div
               class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
               <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
@@ -845,8 +420,93 @@
 <section id="p4" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
       <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-2">
-            <p class="eyebrow p-reveal">04 — Project</p>
+          <div class="project-content z-10 order-1 lg:order-1">
+            <p class="eyebrow p-reveal project-heading">04 — Project</p>
+            <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
+              WorthIt
+            </h2>
+            <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
+              Privacy-first Chrome Extension that translates prices into hours of work.
+            </p>
+
+            <div class="p-reveal mt-10 grid grid-cols-2 gap-4">
+              <div class="glass-surface rounded-2xl p-5">
+                <p class="text-2xl sm:text-3xl font-semibold text-primary">Local</p>
+                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Privacy First</p>
+              </div>
+              <div class="glass-surface rounded-2xl p-5">
+                <p class="text-2xl sm:text-3xl font-semibold text-primary">Custom</p>
+                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Salary Input</p>
+              </div>
+              <div class="glass-surface rounded-2xl p-5">
+                <p class="text-2xl sm:text-3xl font-semibold text-primary">4+</p>
+                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Shopping Sites</p>
+              </div>
+              <div class="glass-surface rounded-2xl p-5">
+                <p class="text-2xl sm:text-3xl font-semibold text-primary">Zero</p>
+                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Sign-ups</p>
+              </div>
+            </div>
+
+            <div class="p-reveal mt-10">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Price Translation</span>
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Amazon India</span>
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Flipkart & Myntra</span>
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Meesho</span>
+              </div>
+            </div>
+
+            <div class="p-reveal mt-10">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
+              <div class="flex flex-wrap gap-2 items-center">
+                <span class="text-xs font-medium text-secondary">JavaScript</span> <span class="text-xs text-border">•</span>
+                <span class="text-xs font-medium text-secondary">HTML/CSS</span> <span class="text-xs text-border">•</span>
+                <span class="text-xs font-medium text-secondary">Chrome Extension API</span> <span class="text-xs text-border">•</span>
+                <span class="text-xs font-medium text-secondary">DOM Manipulation</span>
+              </div>
+            </div>
+
+            <div class="p-reveal mt-10 flex flex-wrap gap-4">
+              <a href="https://github.com/Mohitingale13/WorthIt" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a>
+              <a href="https://github.com/Mohitingale13/WorthIt/releases" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Download Release</a>
+            </div>
+          </div>
+
+          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
+            <div
+              class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
+              <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+              <div class="relative z-10">
+                <p class="eyebrow">Architecture Flow</p>
+                <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
+                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Chrome Web Request</div>
+                  <div class="text-center text-primary font-bold">↓</div>
+                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Content Script</div>
+                  <div class="text-center text-primary font-bold">↓</div>
+                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Local Salary Data (Storage API)</div>
+                  <div class="text-center text-primary font-bold">↓</div>
+                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">DOM Mutation (Price Update)</div>
+                </div>
+              </div>
+
+              <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
+                <p class="text-xs text-textMuted italic leading-relaxed">"Building this extension taught me how to interact seamlessly with dynamic DOMs on complex SPAs without compromising user privacy."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p5" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
+      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="project-content z-10 order-1 lg:order-2">
+            <p class="eyebrow p-reveal project-heading">05 — Project</p>
             <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
               Championship Streamer
             </h2>
@@ -876,11 +536,10 @@
             <div class="p-reveal mt-10">
               <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
               <div class="flex flex-wrap gap-2">
-                <span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Leaderboards</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Fixtures</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Statistics</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Animations</span>
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Leaderboards</span>
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Fixtures</span>
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Statistics</span>
+                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Animations</span>
               </div>
             </div>
 
@@ -888,27 +547,23 @@
               <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
               <div class="flex flex-wrap gap-2 items-center">
                 <span class="text-xs font-medium text-secondary">React</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">Node.js</span> <span
-                  class="text-xs text-border">•</span> <span
-                  class="text-xs font-medium text-secondary">WebSockets</span> <span
-                  class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Redis</span>
-                <span class="text-xs text-border">•</span> <span
-                  class="text-xs font-medium text-secondary">PostgreSQL</span>
+                <span class="text-xs font-medium text-secondary">Node.js</span> <span class="text-xs text-border">•</span>
+                <span class="text-xs font-medium text-secondary">WebSockets</span> <span class="text-xs text-border">•</span>
+                <span class="text-xs font-medium text-secondary">Redis</span> <span class="text-xs text-border">•</span>
+                <span class="text-xs font-medium text-secondary">PostgreSQL</span>
               </div>
             </div>
 
             <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/Championship-Streamer"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a
-                href="https://championship-streamer.onrender.com/"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Live
-                Demo</a>
+              <a href="https://github.com/Mohitingale13/Championship-Streamer" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a>
+              <a href="https://championship-streamer.onrender.com/" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Live Demo</a>
             </div>
           </div>
 
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-1">
-            <div
-              class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
+          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
+            <div class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
               <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
               <div class="relative z-10">
                 <p class="eyebrow">Architecture Flow</p>
@@ -917,16 +572,14 @@
                   <div class="text-center text-primary font-bold">↓</div>
                   <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">WebSockets</div>
                   <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Node.js Redis
-                    Pub/Sub</div>
+                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Node.js Redis Pub/Sub</div>
                   <div class="text-center text-primary font-bold">↓</div>
                   <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">MongoDB</div>
                 </div>
               </div>
 
               <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Optimizing real-time state synchronization
-                  improved my understanding of frontend performance and scalable UI architecture."</p>
+                <p class="text-xs text-textMuted italic leading-relaxed">"Optimizing real-time state synchronization improved my understanding of frontend performance and scalable UI architecture."</p>
               </div>
             </div>
           </div>
@@ -934,12 +587,11 @@
       </div>
     </section>
 
-
-<section id="p5" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
+    <section id="side-project" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
       <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-2">
-            <p class="eyebrow p-reveal">05 — Project</p>
+          <div class="project-content z-10 order-1 lg:order-1">
+            <p class="eyebrow p-reveal project-heading">Side Project</p>
             <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
               Party Charades
             </h2>
@@ -966,107 +618,74 @@
               </div>
             </div>
 
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">AI
-                  Generation</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Animations</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Timer</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Categories</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
-              <div class="flex flex-wrap gap-2 items-center">
-                <span class="text-xs font-medium text-secondary">React Native</span> <span
-                  class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Gemini
-                  API</span> <span class="text-xs text-border">•</span> <span
-                  class="text-xs font-medium text-secondary">Animations</span> <span
-                  class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Zustand</span>
-              </div>
-            </div>
-
             <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/Party-Charades"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a
-                href="party-charades.vercel.app"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Play
-                Now</a>
+              <a href="https://github.com/Mohitingale13/Party-Charades" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a>
+              <a href="https://party-charades.vercel.app" target="_blank"
+                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Play Now</a>
             </div>
           </div>
 
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-1">
-            <div
-              class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
+          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
+            <div class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
               <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
               <div class="relative z-10">
                 <p class="eyebrow">Architecture Flow</p>
                 <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
                   <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Mobile App</div>
                   <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Zustand State
-                  </div>
+                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Zustand State</div>
                   <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Prompt Engine
-                  </div>
+                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Prompt Engine</div>
                   <div class="text-center text-primary font-bold">↓</div>
                   <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Gemini API</div>
                 </div>
               </div>
 
               <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Prompt engineering and dynamic UI generation
-                  highlighted the importance of balancing creativity with predictable user experiences."</p>
+                <p class="text-xs text-textMuted italic leading-relaxed">"Prompt engineering and dynamic UI generation highlighted the importance of balancing creativity with predictable user experiences."</p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+</div>
 
-
-    <section id="contact-destination"
-      class="relative flex min-h-screen items-center py-24 justify-center pointer-events-none">
+    <section id="contact-destination" class="relative flex min-h-screen items-center py-24 justify-center pointer-events-none">
       <div class="text-center pointer-events-auto z-10 p-reveal">
         <h2 class="text-3xl font-light text-textMain sm:text-4xl tracking-wide">
           Ready for the Next Journey
         </h2>
-        <div
-          class="mt-8 px-8 py-6 glass-surface rounded-3xl border border-primary/30 shadow-[0_0_40px_rgba(16,185,129,0.1)] inline-block">
-          <p class="text-lg text-primary font-mono tracking-wider" id="final-message">
+        <div class="mt-8 px-8 py-6 glass-surface rounded-3xl border border-primary/30 shadow-[0_0_40px_rgba(212,93,62,0.1)] inline-block">
+             <p class="text-lg text-primary font-mono tracking-wider" id="final-message">
             > Let's build something meaningful together.
           </p>
         </div>
         <div class="mt-12 flex flex-col items-center gap-6 w-full relative">
           <!-- Button -->
           <button id="open-contact-btn"
-            class="premium-btn interactive-element rounded-full bg-primary px-8 py-3 text-sm font-bold text-bg transition-opacity duration-500">
+            class="premium-btn interactive-element rounded-full bg-primary px-8 py-3 text-sm font-bold text-bg transition-opacity duration-300">
             Start a Conversation
           </button>
 
           <!-- In-place Form -->
           <div id="contact-form-container"
-            class="absolute top-0 opacity-0 pointer-events-none transition-all duration-500 transform translate-y-4 max-w-md w-full glass-surface rounded-3xl p-8 border border-primary/30 text-left shadow-[0_0_30px_rgba(16,185,129,0.05)]">
+            class="hidden opacity-0 pointer-events-none transition-all duration-400 origin-top transform scale-95 max-w-md w-full glass-surface rounded-3xl p-8 border border-primary/30 text-left shadow-[0_0_30px_rgba(212,93,62,0.05)]">
             <h3 class="text-xl font-medium text-textMain mb-4">Send a Message</h3>
             <form id="contact-form">
               <div class="space-y-4">
                 <div>
                   <label for="name" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Name</label>
-                  <input type="text" id="name" name="name" required class="contact-input interactive-element"
-                    placeholder="Your Name">
+                  <input type="text" id="name" name="name" required class="contact-input" placeholder="Your Name">
                 </div>
                 <div>
                   <label for="email" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Email</label>
-                  <input type="email" id="email" name="email" required class="contact-input interactive-element"
-                    placeholder="you@example.com">
+                  <input type="email" id="email" name="email" required class="contact-input" placeholder="you@example.com">
                 </div>
                 <div>
-                  <label for="message"
-                    class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Message</label>
-                  <textarea id="message" name="message" required rows="3"
-                    class="contact-input interactive-element resize-none" placeholder="What's on your mind?"></textarea>
+                  <label for="message" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Message</label>
+                  <textarea id="message" name="message" required rows="3" class="contact-input resize-none" placeholder="What's on your mind?"></textarea>
                 </div>
               </div>
 
@@ -1077,9 +696,9 @@
 
               <div class="mt-6 flex justify-end gap-3">
                 <button type="button" id="cancel-contact-btn"
-                  class="interactive-element px-4 py-2 text-sm font-medium text-textMuted hover:text-textMain transition-colors">Cancel</button>
+                  class="px-4 py-2 text-sm font-medium text-textMuted hover:text-textMain transition-colors">Cancel</button>
                 <button type="submit" id="submit-contact-btn"
-                  class="premium-btn interactive-element rounded-full bg-primary px-6 py-2 text-sm font-bold text-bg min-w-[100px] flex justify-center items-center">
+                  class="premium-btn rounded-full bg-primary px-6 py-2 text-sm font-bold text-bg min-w-[100px] flex justify-center items-center">
                   <span>Send</span>
                 </button>
               </div>
@@ -1092,10 +711,17 @@
 
   </div>
 
+  <!-- Flight Path Plane SVG -->
+  <div id="plane-follower" class="absolute top-0 left-0 w-8 h-8 sm:w-10 sm:h-10 pointer-events-none z-40 origin-center" style="opacity: 1;">
+    <svg id="plane-inner" class="w-full h-full text-black origin-center transition-transform duration-300 drop-shadow-xl" style="transform: rotate(45deg);" viewBox="0 0 512 512" fill="currentColor">
+      <path d="M496 16L15.88 208 195 289 448 64 223 317l81 179L496 16z"/>
+    </svg>
+  </div>
+
   <div id="journey-tracker"
     class="fixed top-8 left-1/2 -translate-x-1/2 z-50 glass-surface rounded-full px-6 py-3 opacity-0 translate-y-8 transition-all duration-700 pointer-events-none hidden md:flex items-center gap-0">
     <div
-      class="tracker-node origin w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(16,185,129,0.5)] transition-colors duration-300">
+      class="tracker-node origin w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(212,93,62,0.5)] transition-colors duration-300">
     </div>
     <div class="w-8 h-[1px] bg-primary/30 relative"></div>
 
@@ -1119,1578 +745,10 @@
     <!-- Airplane icon moving across -->
     <div id="tracker-plane"
       class="absolute left-[24px] top-1/2 -translate-y-1/2 -translate-x-1/2 text-xs text-primary transition-all duration-[800ms] ease-in-out"
-      style="text-shadow: 0 0 5px rgba(16,185,129,0.8);">✈</div>
+      style="text-shadow: 0 0 5px rgba(212,93,62,0.8);">✈</div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script>
-    THREE.DefaultLoadingManager.onProgress = function (url, itemsLoaded, itemsTotal) {
-      const percent = (itemsLoaded / itemsTotal) * 100;
-      const loadingBar = document.getElementById('loading-bar');
-      if (loadingBar) loadingBar.style.width = percent + '%';
-    };
-
-    THREE.DefaultLoadingManager.onLoad = function () {
-      const loadingScreen = document.getElementById('loading-screen');
-      if (loadingScreen) {
-        loadingScreen.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => loadingScreen.remove(), 1000);
-      }
-      if (typeof renderer !== 'undefined' && typeof scene !== 'undefined' && typeof camera !== 'undefined') {
-        renderer.compile(scene, camera);
-        if (typeof overlayScene !== 'undefined') renderer.compile(overlayScene, camera);
-      }
-      if (typeof startIntro === 'function') {
-        startIntro();
-      }
-    };
-
-    const heroSection = document.getElementById('hero-section');
-    // scrollIndicator replaced by journey tracker
-    const viewProjectsBtn = document.getElementById('view-projects-btn');
-    const downloadResumeBtn = document.getElementById('download-resume');
-    const rolesTarget = document.getElementById('roles-target');
-    const statusTitle = document.getElementById('status-title');
-    const statusEntity = document.getElementById('status-entity');
-    const statusCopy = document.getElementById('status-copy');
-    const statusBadge = document.getElementById('status-badge');
-
-    const roleFaces = [
-      'Software Engineer',
-      'Full Stack Developer',
-      'AI Engineer',
-      'Machine Learning Engineer',
-      'Backend Engineer',
-      'React Native Developer',
-      'Python Developer'
-    ];
-
-    const statusCards = [
-      {
-        title: 'Currently Building',
-        entity: 'SHG Digital Record Platform',
-        copy: 'AI-powered governance platform for rural communities.',
-        badge: 'Active Development'
-      },
-      {
-        title: 'Latest Achievement',
-        entity: '3× National Hackathon Winner',
-        copy: 'Round 2 - Flipkart Grid • Smart India Hackathon Finalist.',
-        badge: 'Recognized'
-      },
-      {
-        title: 'Current Focus',
-        entity: 'Scalable Systems & Product Craft',
-        copy: 'Building reliable software with thoughtful systems and polished UX.',
-        badge: 'In Motion'
-      }
-    ];
-
-    let roleIndex = 0;
-    let statusIndex = 0;
-
-    function updateRoleCube() {
-      rolesTarget.classList.add('is-glitching');
-
-      // Change the text exactly halfway through the 1200ms glitch animation
-      setTimeout(() => {
-        roleIndex = (roleIndex + 1) % roleFaces.length;
-        rolesTarget.textContent = roleFaces[roleIndex];
-        rolesTarget.setAttribute('data-text', roleFaces[roleIndex]);
-      }, 600);
-
-      // Remove the glitch class when the animation finishes
-      setTimeout(() => {
-        rolesTarget.classList.remove('is-glitching');
-      }, 1200);
-    }
-
-    function updateStatusCard() {
-      const card = statusCards[statusIndex];
-      statusTitle.textContent = card.title;
-      statusEntity.textContent = card.entity;
-      statusCopy.textContent = card.copy;
-      statusBadge.textContent = card.badge;
-      statusIndex = (statusIndex + 1) % statusCards.length;
-    }
-
-    function clamp(value, min, max) {
-      return Math.min(max, Math.max(min, value));
-    }
-
-    const letsConnectBtn = document.getElementById('lets-connect-btn');
-    const connectMenu = document.getElementById('connect-menu');
-
-    if (letsConnectBtn && connectMenu) {
-      letsConnectBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        connectMenu.classList.toggle('opacity-0');
-        connectMenu.classList.toggle('pointer-events-none');
-        connectMenu.classList.toggle('translate-y-2');
-        connectMenu.classList.toggle('translate-y-0');
-
-        if (!connectMenu.classList.contains('opacity-0')) {
-          setTimeout(() => {
-            connectMenu.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }, 50);
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!letsConnectBtn.contains(e.target) && !connectMenu.contains(e.target)) {
-          connectMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
-          connectMenu.classList.remove('translate-y-0');
-        }
-      });
-    }
-
-    downloadResumeBtn.addEventListener('click', (event) => {
-      event.preventDefault();
-      const link = document.createElement('a');
-      link.href = 'assets/Mohit_Resume.pdf';
-      link.download = 'Mohit_Resume.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    });
-
-    let hasLaunchedAirplane = false;
-    function launchAirplaneTracking() {
-      if (hasLaunchedAirplane) return;
-      if (!isAirplaneReady || !airplaneModel) return;
-      if (airplaneState !== 'hidden' && airplaneState !== 'hover') return;
-      hasLaunchedAirplane = true;
-
-      airplaneState = 'scroll-track';
-      planeMode = 'scroll-track';
-
-      buildScrollPath(); // Generates the full path from the top downwards
-
-      // Takeoff animation
-      airplaneModel.scale.set(0, 0, 0);
-      gsap.to(airplaneModel.scale, { x: 1, y: 1, z: 1, duration: 2.5, ease: 'power2.out' });
-
-      airplaneModel.traverse((child) => {
-        if (child.isMesh && child.material) {
-          const materials = Array.isArray(child.material) ? child.material : [child.material];
-          materials.forEach(mat => {
-            mat.transparent = true;
-            mat.opacity = 0;
-          });
-        }
-      });
-
-      // Plane is now positioned via updatePlaneAnimation in the main render loop.
-      // Cache the SVG element reference once at launch.
-      travElCached = document.getElementById('flight-path-traveled');
-
-      // IntersectionObserver: replaces the per-frame getBoundingClientRect() loop.
-      // Fires asynchronously only when a section crosses the viewport center — zero render-loop cost.
-      const trackerIds = ['p1', 'p2', 'p3', 'p4', 'p5', 'contact-destination'];
-      const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const idx = trackerIds.indexOf(entry.target.id);
-          if (idx === -1 || idx === currentDestIndex) return;
-          currentDestIndex = idx;
-          updateTrackerPlane(idx);
-          const hudDest = document.getElementById('hud-destination');
-          const dest = projectDestinations[idx];
-          if (hudDest && dest) hudDest.textContent = dest.title;
-        });
-      }, { threshold: 0.3 });
-      trackerIds.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) sectionObserver.observe(el);
-      });
-    }
-
-    viewProjectsBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      unlockScroll();
-      launchAirplaneTracking();
-
-      // Bring Project 1 into view after a delay so the takeoff animation is completely visible first
-      const p1Section = document.getElementById('p1');
-      if (p1Section) {
-        setTimeout(() => {
-          const targetY = p1Section.getBoundingClientRect().top + cachedScrollY - cachedHeight * 0.1;
-          const startY = cachedScrollY;
-          const distance = targetY - startY;
-          const duration = 4000; // 4 seconds for a majestic, slow flight to Project 1
-          let start;
-          let abortScroll = false;
-
-          const abortFn = () => abortScroll = true;
-          window.addEventListener('wheel', abortFn, { once: true });
-          window.addEventListener('touchstart', abortFn, { once: true });
-
-          window.requestAnimationFrame(function step(timestamp) {
-            if (abortScroll) {
-              window.removeEventListener('wheel', abortFn);
-              window.removeEventListener('touchstart', abortFn);
-              return;
-            }
-            if (!start) start = timestamp;
-            const time = timestamp - start;
-            let percent = Math.min(time / duration, 1);
-            // easeInOutQuad
-            percent = percent < 0.5 ? 2 * percent * percent : -1 + (4 - 2 * percent) * percent;
-            window.scrollTo(0, startY + distance * percent);
-            if (time < duration) {
-              window.requestAnimationFrame(step);
-            } else {
-              window.removeEventListener('wheel', abortFn);
-              window.removeEventListener('touchstart', abortFn);
-            }
-          });
-        }, 2500);
-      }
-    });
-
-
-    setInterval(updateRoleCube, 2800);
-
-    setInterval(updateStatusCard, 3200);
-
-    updateStatusCard();
-
-
-
-    const scene = new THREE.Scene();
-
-    scene.fog = new THREE.FogExp2(0x09090B, 0.03);
-
-
-
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-
-    camera.position.set(2.8, 1.6, 8.2);
-
-
-
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-    // Cap pixel ratio at 1 to halve GPU pixel fill on HiDPI/Retina screens.
-    // The performance win on integrated laptop GPUs is enormous — 4x fewer pixels to shade.
-    renderer.setPixelRatio(1);
-
-    renderer.outputEncoding = THREE.sRGBEncoding;
-
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
-    renderer.toneMappingExposure = 1.6;
-
-    renderer.domElement.style.pointerEvents = 'none'; // bypass browser hit-testing on scroll
-    renderer.autoClear = false; // MERGED RENDERER: we manually clear between scene passes
-
-    document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-
-
-    const overlayScene = new THREE.Scene();
-    const overlayAmbient = new THREE.AmbientLight(0xffffff, 1.2);
-    overlayScene.add(overlayAmbient);
-    const overlayKey = new THREE.DirectionalLight(0xffffff, 2.5);
-    overlayKey.position.set(4.2, 4.5, 2.6);
-    overlayScene.add(overlayKey);
-
-
-
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
-
-    scene.add(ambientLight);
-
-
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-
-    keyLight.position.set(4.2, 4.5, 2.6);
-
-    scene.add(keyLight);
-
-
-
-    const fillLight = new THREE.DirectionalLight(0x27272A, 1.4);
-
-    fillLight.position.set(-3.8, 2.2, 4.4);
-
-    scene.add(fillLight);
-
-
-
-    const rimLight = new THREE.DirectionalLight(0x10B981, 1.7);
-
-    rimLight.position.set(0, 3.4, -5.2);
-
-    scene.add(rimLight);
-
-
-
-    const screenLight = new THREE.PointLight(0x10B981, 0.8, 4.4);
-
-    screenLight.position.set(0, 0.6, 1.2);
-
-    scene.add(screenLight);
-
-
-
-    const dustGroup = new THREE.Group();
-
-    const dustCount = 1400;
-
-    const dustPositions = new Float32Array(dustCount * 3);
-
-    for (let i = 0; i < dustCount; i += 1) {
-
-      dustPositions[i * 3] = (Math.random() - 0.5) * 24;
-
-      dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-
-      dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 20 - 6;
-
-    }
-
-    const dustGeometry = new THREE.BufferGeometry();
-
-    dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
-
-    const dustMaterial = new THREE.PointsMaterial({ size: 0.012, color: 0x34D399, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false });
-
-    const dustPoints = new THREE.Points(dustGeometry, dustMaterial);
-
-    dustGroup.add(dustPoints);
-
-    scene.add(dustGroup);
-
-
-
-    const starCount = 320;
-
-    const starPositions = new Float32Array(starCount * 3);
-
-    for (let i = 0; i < starCount; i += 1) {
-
-      starPositions[i * 3] = (Math.random() - 0.5) * 36;
-
-      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 24;
-
-      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 26 - 12;
-
-    }
-
-    const starGeometry = new THREE.BufferGeometry();
-
-    starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-
-    const starMaterial = new THREE.PointsMaterial({ size: 0.018, color: 0xfafafa, transparent: true, opacity: 0.45, depthWrite: false });
-
-    const stars = new THREE.Points(starGeometry, starMaterial);
-
-    scene.add(stars);
-
-    // --- Clouds ---
-    const cloudsGroup = new THREE.Group();
-    scene.add(cloudsGroup);
-    const textureLoader = new THREE.TextureLoader();
-    const cloudTextures = [
-      textureLoader.load('assets/cloud.png'),
-      textureLoader.load('assets/cloud%202.png')
-    ];
-    const cloudSprites = [];
-    for (let i = 0; i < 12; i++) {
-      const tex = cloudTextures[i % 2];
-      const mat = new THREE.SpriteMaterial({ map: tex, color: 0xe4e4e7, transparent: true, opacity: 0.8, depthWrite: false, fog: false });
-      const sprite = new THREE.Sprite(mat);
-
-      const scale = 12 + Math.random() * 10;
-      sprite.scale.set(scale, scale * 0.5, 1);
-
-      sprite.position.x = (Math.random() - 0.5) * 60;
-      sprite.position.y = 2.5 + Math.random() * 3.5; // Lowered to avoid getting cropped
-      sprite.position.z = -15 - Math.random() * 20; // Deep in background
-
-      sprite.userData.speed = 0.005 + Math.random() * 0.01;
-
-      cloudsGroup.add(sprite);
-      cloudSprites.push(sprite);
-    }
-
-    // --- Lively Auroras ---
-    const auroraVert = `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `;
-
-    const auroraFrag = `
-      uniform float time;
-      uniform vec3 color;
-      uniform float globalOpacity;
-      varying vec2 vUv;
-
-      float hash(float n) { return fract(sin(n) * 1e4); }
-      float noise(float x) {
-        float i = floor(x);
-        float f = fract(x);
-        float u = f * f * (3.0 - 2.0 * f);
-        return mix(hash(i), hash(i + 1.0), u);
-      }
-
-      void main() {
-        float x = vUv.x * 10.0;
-        
-        float ray1 = noise(x * 2.0 + time * 1.5);
-        float ray2 = noise(x * 5.0 - time * 2.0);
-        float ray3 = noise(x * 10.0 + time * 3.0);
-        
-        float rays = (ray1 * 0.5 + ray2 * 0.3 + ray3 * 0.2);
-        
-        float bottomWave = noise(vUv.x * 3.0 + time * 0.5) * 0.2 + 0.1;
-        
-        float alpha = 0.0;
-        if (vUv.y > bottomWave) {
-          float bottomFade = smoothstep(bottomWave, bottomWave + 0.25, vUv.y);
-          float topFade = 1.0 - smoothstep(bottomWave + 0.1, 1.0, vUv.y);
-          alpha = bottomFade * topFade;
-        }
-        
-        float finalAlpha = alpha * rays * 2.0;
-        float edgeFade = smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
-
-        gl_FragColor = vec4(color, finalAlpha * edgeFade * 0.55 * globalOpacity);
-      }
-    `;
-
-    const auroraGroup = new THREE.Group();
-    scene.add(auroraGroup);
-
-    const auroraColors = [
-      new THREE.Color(0x10B981),
-      new THREE.Color(0x06B6D4),
-      new THREE.Color(0x10B981),
-      new THREE.Color(0x3B82F6)
-    ];
-
-    const auroras = [];
-    const auroraGeo = new THREE.PlaneGeometry(95, 30)
-
-    auroraColors.forEach((color, i) => {
-      const mat = new THREE.ShaderMaterial({
-        vertexShader: auroraVert,
-        fragmentShader: auroraFrag,
-        uniforms: {
-          time: { value: 0 },
-          color: { value: color },
-          globalOpacity: { value: 1.0 }
-        },
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        fog: false,
-        side: THREE.DoubleSide
-      });
-
-      const mesh = new THREE.Mesh(auroraGeo, mat);
-
-      // Position: Left, Center, Right
-      const auroraPositions = [-52, -18, 18, 52];
-      mesh.position.x = auroraPositions[i];
-      const horizonY = [-5.5, -4.8, -5.3];
-      mesh.position.y = -5.2 + Math.sin(mesh.position.x * 0.025) * 0.8; // Lowered significantly to stay below the clouds
-      mesh.position.z = -46;
-
-      mesh.rotation.z = [-0.08, 0.02, 0.07][i];
-      mesh.rotation.y = (Math.random() - 0.5) * 0.2;
-
-      auroraGroup.add(mesh);
-      auroras.push(mesh);
-    });
-
-
-
-    let laptopModel;
-    let laptopWrapper; // New wrapper for GSAP animations to separate from mouse parallax
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetMouseX = 0;
-    let targetMouseY = 0;
-
-    window.addEventListener('mousemove', (event) => {
-      targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
-      targetMouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-    });
-
-
-    let isSceneReady = false;
-    let isIntroComplete = false;
-
-    const clock = new THREE.Clock();
-
-    // Cached layout measurements — scrollHeight / innerHeight only change on resize.
-    // Reading them inside requestAnimationFrame forces a synchronous layout reflow every frame,
-    // which is the primary cause of touchpad scroll jank. Cache here, refresh in resize handler.
-    let cachedScrollHeight = document.documentElement.scrollHeight;
-    let cachedInnerHeight = window.innerHeight;
-    let cachedScrollY = 0;
-    let cachedWidth = window.innerWidth;
-    let cachedHeight = window.innerHeight;
-
-    // This listener's job is now just the one-time "user has started scrolling" launch
-    // trigger. cachedScrollY itself is kept current inside animateScene()'s rAF loop
-    // (reading window.scrollY fresh every frame) — that's the authoritative value the
-    // render loop uses, so it can never go stale relative to what's on screen even if
-    // this event is delayed under heavy scroll load.
-    window.addEventListener('scroll', () => {
-      cachedScrollY = window.scrollY;
-      if (cachedScrollY > 50 && typeof isIntroComplete !== 'undefined' && isIntroComplete && airplaneState !== 'scroll-track') {
-        launchAirplaneTracking();
-      }
-    }, { passive: true });
-
-    // --- AIRPLANE GLOBALS ---
-    let airplaneModel;
-    let airplaneMixer;
-    let isAirplaneReady = false;
-    let airplaneState = 'hidden'; // 'hidden', 'hover', 'taxi', 'flight', 'landed', 'scroll-track'
-    let airplanePath;
-    let flightProgress = 0;
-    let airplaneMaterials = []; // cached materials for performance
-
-
-    // Scroll-track mode globals
-    let planeMode = 'gsap';          // 'gsap' | 'scroll-track'
-    let currentPlaneScrollY = 0;     // smoothed target for anti-jitter
-    let currentLookupIndex = 0;      // tracks the airplane's current position on the curve to prevent jumping
-    let scrollFlightPathEl = null;   // SVGPathElement for position queries
-    let scrollFlightLength = 0;      // total path length in px
-    let projectsScrollStart = 0;     // document Y where scroll-track begins
-    let projectsScrollEnd = 0;       // document Y where scroll-track ends
-    const SCROLL_PLANE_DEPTH = 1.2;  // world-space Z where the plane sits while scroll-tracking
-    let scrollAheadSteps = 30;       // lookup-table offset used for the look-ahead orientation point
-    let lastPathT = -1;              // previous frame's path position, used to detect scroll direction
-    let scrollFlightDir = 1;         // 1 = flying "forward" down the path (scrolling down), -1 = reversed (scrolling up)
-    const _aheadWorldScratch = new THREE.Vector3(); // reused so the ahead lookup never aliases the current-position vector
-
-    // Contrail
-    let contrailSystem;
-    let contrailPositions, contrailAges;
-    const contrailCount = 200;
-    let contrailIdx = 0;
-
-    let runwayPlane;
-    let landingLight, navLightLeft, navLightRight;
-    const dummyObj = new THREE.Object3D(); // For rotation calculations
-    let lastTime = 0;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Setup Project Destinations
-    // domTarget: CSS selector for the DOM element the plane should land on (its own heading).
-    // depth: how far toward/away from the camera the plane sits once landed - a size/parallax
-    // choice only. The X/Y screen position always comes live from the element's real bounding
-    // box (see getDestinationWorldPos below), so the plane is screen-locked to it at any size.
-    const projectDestinations = [
-      { id: 'p1', title: 'SHG Platform', domTarget: '#p1 h2', depth: 1.5, pos: new THREE.Vector3(1.2, -0.2, 1.5), rot: new THREE.Vector3(0, Math.PI / 6, 0) },
-      { id: 'p2', title: 'SentinelFlow', domTarget: '#p2 h2', depth: 0.8, pos: new THREE.Vector3(-1.4, 0.3, 0.8), rot: new THREE.Vector3(0, -Math.PI / 8, 0) },
-      { id: 'p3', title: 'Champ Streamer', domTarget: '#p3 h2', depth: 0.2, pos: new THREE.Vector3(1.5, 0.6, 0.2), rot: new THREE.Vector3(0, Math.PI / 4, 0) },
-      { id: 'p4', title: 'Party Charades', domTarget: '#p4 h2', depth: 1.2, pos: new THREE.Vector3(-1.2, -0.4, 1.2), rot: new THREE.Vector3(0, -Math.PI / 6, 0) },
-      { id: 'p5', title: 'Disease Prediction', domTarget: '#p5 h2', depth: 1.0, pos: new THREE.Vector3(1.1, 0.1, 1.0), rot: new THREE.Vector3(0, Math.PI / 3, 0) },
-      { id: 'contact-destination', title: 'Hero', domTarget: null, depth: null, pos: new THREE.Vector3(0.15, -0.28, -0.85), rot: new THREE.Vector3(0, -Math.PI / 2 + 0.1, 0) } // laptop, no DOM anchor
-    ];
-
-    let currentDestIndex = -1;
-    let travElCached = null; // cached reference — avoid getElementById every frame
-
-    // --- Screen <-> World helpers ---------------------------------------------------
-    // Casts a ray from the camera through a given screen pixel and intersects it with the
-    // world plane z = worldZ. Because it's the same ray the renderer uses to place that pixel,
-    // the resulting point always projects back to exactly (clientX, clientY) - at any worldZ,
-    // any window size, any camera position. This is what lets the plane launch from the real
-    // button and land on the real heading, instead of a hand-guessed constant.
-    // Pre-allocated vectors (top level)
-    const _v3a = new THREE.Vector3();
-    const _v3b = new THREE.Vector3();
-    const _v3c = new THREE.Vector3();
-    const _v3result = new THREE.Vector3();
-
-    function screenToWorldAtDepth(clientX, clientY, worldZ) {
-      const ndcX = (clientX / cachedWidth) * 2 - 1;
-      const ndcY = -(clientY / cachedHeight) * 2 + 1;
-
-      _v3a.set(ndcX, ndcY, -1).unproject(camera);
-      _v3b.set(ndcX, ndcY, 1).unproject(camera);
-
-      _v3c.copy(_v3b).sub(_v3a).normalize();
-      const t = (worldZ - _v3a.z) / _v3c.z;
-
-      return _v3result.copy(_v3a).addScaledVector(_v3c, t);
-    }
-
-    function elementCenterWorldPos(el, depth) {
-      const rect = el.getBoundingClientRect();
-      return screenToWorldAtDepth(rect.left + rect.width / 2, rect.top + rect.height / 2, depth);
-    }
-
-    // Live world-space position of a destination. For project stops this is recomputed from
-    // the actual heading element every time it's called, so the plane always has an up-to-date
-    // real target - it naturally tracks scrolling, resizing, and layout shifts.
-    function getDestinationWorldPos(index) {
-      const dest = projectDestinations[index];
-      if (!dest) return new THREE.Vector3();
-      if (dest.domTarget) {
-        const el = document.querySelector(dest.domTarget);
-        if (el) {
-          const pos = elementCenterWorldPos(el, dest.depth);
-          // Add vertical offset to land ABOVE the heading text so it remains readable
-          pos.y += 0.6;
-          return pos;
-        }
-      }
-      return dest.pos.clone();
-    }
-
-    function getButtonWorldPos() {
-      return elementCenterWorldPos(viewProjectsBtn, 1.0);
-    }
-
-    // Builds one smooth takeoff -> cruise -> landing arc between two points, scaled to the
-    // distance being covered. Unlike a fixed set of far-away waypoints, this always produces a
-    // clean, bounded swoop no matter where the plane is starting from or heading to.
-    function buildArcPath(start, end) {
-      const dir = end.clone().sub(start);
-      const dist = Math.max(dir.length(), 0.001);
-      dir.normalize();
-
-      const worldUp = new THREE.Vector3(0, 1, 0);
-      const side = new THREE.Vector3().crossVectors(dir, worldUp);
-      if (side.lengthSq() < 0.0001) side.set(1, 0, 0);
-      side.normalize();
-
-      const climb = THREE.MathUtils.clamp(dist * 0.4, 0.7, 2.0);
-      const lateral = THREE.MathUtils.clamp(dist * 0.22, 0.35, 1.4);
-      const pop = 0.45; // slight pull toward the camera mid-flight, for a bit of cinematic depth
-
-      const takeoff = start.clone()
-        .addScaledVector(dir, dist * 0.14)
-        .add(new THREE.Vector3(0, climb * 0.4, pop * 0.5));
-
-      const apex = start.clone().lerp(end, 0.55)
-        .add(new THREE.Vector3(0, climb, pop))
-        .addScaledVector(side, lateral);
-
-      const approach = end.clone()
-        .addScaledVector(dir, -dist * 0.12)
-        .add(new THREE.Vector3(0, climb * 0.3, pop * 0.3));
-
-      const curve = new THREE.CatmullRomCurve3([start.clone(), takeoff, apex, approach, end.clone()]);
-      curve.curveType = 'centripetal';
-      return curve;
-    }
-
-    let flightTween = null;
-    const flightProxy = { t: 0 };
-    let landingTime = null;
-
-    function updateTrackerPlane(destIndex) {
-      const planeIcon = document.getElementById('tracker-plane');
-      if (planeIcon) {
-        const targetLeft = 24 + (destIndex + 1) * 40;
-        planeIcon.style.left = `${targetLeft}px`;
-      }
-
-      const nodes = document.querySelectorAll('.tracker-node');
-      nodes.forEach((node, idx) => {
-        if (idx <= destIndex + 1) {
-          node.classList.remove('bg-border');
-          node.classList.add('bg-primary', 'shadow-[0_0_8px_rgba(16,185,129,0.5)]');
-        } else {
-          node.classList.remove('bg-primary', 'shadow-[0_0_8px_rgba(16,185,129,0.5)]');
-          node.classList.add('bg-border');
-        }
-      });
-
-      const lines = document.querySelectorAll('#journey-tracker .w-8');
-      lines.forEach((line, idx) => {
-        if (idx < destIndex + 1) {
-          line.classList.remove('bg-border', 'bg-primary/30');
-          line.classList.add('bg-primary/50');
-        } else {
-          line.classList.remove('bg-primary/50', 'bg-primary/30');
-          line.classList.add('bg-border');
-        }
-      });
-    }
-
-    // Legacy flight logic (beginFlight, completeLanding) removed in favor of Unified Scroll Path
-
-
-    function setupScrollTriggers() {
-      // Show/hide the HUD and journey-tracker when the projects section comes into view
-      ScrollTrigger.create({
-        trigger: "#p1",
-        start: "top 80%",
-        onEnter: () => {
-          document.getElementById('flight-hud').classList.remove('opacity-0', 'translate-x-8');
-          document.getElementById('journey-tracker').classList.remove('opacity-0', '-translate-y-8');
-        },
-        onLeaveBack: () => {
-          document.getElementById('flight-hud').classList.add('opacity-0', 'translate-x-8');
-          document.getElementById('journey-tracker').classList.add('opacity-0', '-translate-y-8');
-        }
-      });
-
-      // NOTE: Per-project beginFlight() scroll triggers are intentionally REMOVED.
-      // The plane is now driven by buildScrollPath() + updatePlaneOnScroll() after
-      // landing on P1. Only keep p-reveal content animations.
-      projectDestinations.forEach((dest) => {
-        if (dest.id !== 'contact-destination') {
-          gsap.fromTo(`#${dest.id} .p-reveal`,
-            { y: 40, opacity: 0 },
-            {
-              y: 0, opacity: 1, duration: 1.0, stagger: 0.15, ease: 'power3.out',
-              scrollTrigger: { trigger: `#${dest.id}`, start: "top 60%" }
-            }
-          );
-        } else {
-          gsap.fromTo(`#${dest.id} .p-reveal`,
-            { y: 40, opacity: 0 },
-            {
-              y: 0, opacity: 1, duration: 1.0, stagger: 0.15, ease: 'power3.out',
-              scrollTrigger: { trigger: `#${dest.id}`, start: "top 70%" }
-            }
-          );
-        }
-      });
-    }
-
-    // ─── Builds the SVG dashed flight path for scroll-tracking mode ───────────
-    // Computes document-absolute anchor points (alternating left/right of the
-    // viewport) for each project section, then writes a smooth cubic bezier
-    // path into the two SVG <path> elements AND a mathematical THREE.CurvePath.
-    function buildScrollPath() {
-      const btn = document.getElementById('view-projects-btn');
-      if (!btn) return;
-      const btnRect = btn.getBoundingClientRect();
-      const startX = btnRect.left + btnRect.width / 2;
-      const startY = btnRect.top + cachedScrollY + btnRect.height / 2;
-
-      const projectIds = ['p1', 'p2', 'p3', 'p4', 'p5'];
-      const margin = 50; // pixels from the edge for the wide swing
-
-      let d = `M ${startX.toFixed(1)} ${startY.toFixed(1)}`;
-      let currentX = startX;
-      let currentY = startY;
-
-      window.flightCurve = new THREE.CurvePath();
-
-      projectIds.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-
-        const rect = el.getBoundingClientRect();
-
-        // Landing node: top center of project heading
-        const h2 = el.querySelector('h2');
-        const h2Rect = h2 ? h2.getBoundingClientRect() : rect;
-        const landX = h2Rect.left + h2Rect.width / 2;
-        const landY = h2Rect.top + cachedScrollY - 30; // slightly above heading
-
-        // Swing node: loop wide right (even) or left (odd)
-        const swingX = i % 2 === 0 ? cachedWidth - margin : margin;
-
-        d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
-          + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
-          + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
-
-        const curve = new THREE.CubicBezierCurve3(
-          new THREE.Vector3(currentX, currentY, 0),
-          new THREE.Vector3(swingX, currentY, 0),
-          new THREE.Vector3(swingX, landY, 0),
-          new THREE.Vector3(landX, landY, 0)
-        );
-        window.flightCurve.add(curve);
-
-        currentX = landX;
-        currentY = landY;
-      });
-
-      // Add a final swing down to contact section
-      const contactEl = document.getElementById('contact-destination');
-      if (contactEl) {
-        const cRect = contactEl.getBoundingClientRect();
-        const landX = cachedWidth / 2;
-        const landY = cRect.top + cachedScrollY + cRect.height / 2;
-        const swingX = projectIds.length % 2 === 0 ? cachedWidth - margin : margin;
-
-        d += ` C ${swingX.toFixed(1)} ${currentY.toFixed(1)},`
-          + ` ${swingX.toFixed(1)} ${landY.toFixed(1)},`
-          + ` ${landX.toFixed(1)} ${landY.toFixed(1)}`;
-
-        const curve = new THREE.CubicBezierCurve3(
-          new THREE.Vector3(currentX, currentY, 0),
-          new THREE.Vector3(swingX, currentY, 0),
-          new THREE.Vector3(swingX, landY, 0),
-          new THREE.Vector3(landX, landY, 0)
-        );
-        window.flightCurve.add(curve);
-      }
-
-      const dasheEl = document.getElementById('flight-path-dashes');
-      const travEl = document.getElementById('flight-path-traveled');
-      if (!dasheEl || !travEl) return;
-      dasheEl.setAttribute('d', d);
-      travEl.setAttribute('d', d);
-
-      const svgEl = document.getElementById('flight-path-svg');
-      svgEl.setAttribute('height', Math.max(document.body.scrollHeight, window.innerHeight).toFixed(0));
-
-      scrollFlightPathEl = dasheEl;
-      scrollFlightLength = window.flightCurve.getLength(); // mathematical length
-
-      window.scrollPathLookup = [];
-      const steps = 1500;
-      const points = window.flightCurve.getSpacedPoints(steps);
-      for (let i = 0; i <= steps; i++) {
-        window.scrollPathLookup.push({ y: points[i].y, t: i / steps, pt: points[i] });
-      }
-      // Binary search is stateless — no index to reset
-
-      // How many lookup-table entries make up a "look-ahead" glance (~2% of the path,
-      // same magnitude as the old t+0.02). Cached here so the render loop never has to
-      // recompute it, and reused as a plain array offset instead of a curve evaluation.
-      scrollAheadSteps = Math.max(1, Math.round(window.scrollPathLookup.length * 0.02));
-      // Reset direction tracking so a rebuild (e.g. on resize) doesn't carry over a stale heading.
-      lastPathT = -1;
-      scrollFlightDir = 1;
-
-      travEl.style.strokeDasharray = scrollFlightLength;
-      travEl.style.strokeDashoffset = scrollFlightLength;
-
-      requestAnimationFrame(() => { dasheEl.style.opacity = '1'; });
-    }
-
-    let lastSvgUpdate = 0;
-
-    // Binary search for the path point closest to target document-Y.
-    // O(log n) regardless of scroll jump distance — critical for touchpad momentum
-    // where scroll deltas can be hundreds of pixels in a single frame.
-    // Returns the array index too, so callers can grab nearby entries (e.g. a look-ahead
-    // point) with a plain O(1) offset instead of a second search or a curve evaluation.
-    function findPathPoint(targetY) {
-      const arr = window.scrollPathLookup;
-      if (!arr || arr.length === 0) return null;
-      let lo = 0, hi = arr.length - 1;
-      // Edge guards
-      if (targetY <= arr[0].y) return { entry: arr[0], index: 0 };
-      if (targetY >= arr[hi].y) return { entry: arr[hi], index: hi };
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (arr[mid].y < targetY) lo = mid + 1;
-        else hi = mid;
-      }
-      return { entry: arr[lo], index: lo };
-    }
-
-    function updatePlaneAnimation(dt) {
-      if (airplaneState !== 'scroll-track' || !window.flightCurve || !airplaneModel) return;
-      const arr = window.scrollPathLookup;
-      if (!arr || arr.length === 0) return;
-
-      // Target: the curve point that sits at 45% from viewport top right now.
-      const targetY = cachedScrollY + cachedHeight * 0.45;
-
-      // Stateless binary search — no warm-start index to drift or get stuck
-      const match = findPathPoint(targetY);
-      if (!match) return;
-      const t = match.entry.t;
-      const svgPt = match.entry.pt;
-
-      const viewX = svgPt.x;
-      const viewY = svgPt.y - cachedScrollY;
-
-      // Dynamic opacity: fade when crossing text columns
-      const normalizedX = viewX / cachedWidth;
-      const targetOpacity = (normalizedX > 0.25 && normalizedX < 0.75) ? 0.35 : 1.0;
-
-      airplaneMaterials.forEach(mat => { mat.opacity += (targetOpacity - mat.opacity) * 0.1; });
-
-      // screenToWorldAtDepth() returns a single shared scratch vector (not a fresh object) to
-      // avoid per-frame GC pressure. That means it MUST be consumed before the function is
-      // called again — copy it into the plane's real position immediately.
-      const worldPos = screenToWorldAtDepth(viewX, viewY, SCROLL_PLANE_DEPTH);
-      airplaneModel.position.copy(worldPos);
-
-      // Orientation look-ahead — direction-aware. Which way is "ahead" depends on which way
-      // the user is actually scrolling: forward along the path (nose down/forward) when
-      // scrolling down, backward along the path (nose up/back) when scrolling up. A small
-      // deadzone avoids the heading flip-flopping during tiny idle scroll jitter.
-      const deltaT = t - lastPathT;
-      if (lastPathT >= 0 && Math.abs(deltaT) > 0.0004) {
-        scrollFlightDir = deltaT > 0 ? 1 : -1;
-      }
-      lastPathT = t;
-
-      const aheadIndex = THREE.MathUtils.clamp(match.index + scrollFlightDir * scrollAheadSteps, 0, arr.length - 1);
-      const aheadPt = arr[aheadIndex].pt;
-
-      // Reuse a dedicated scratch vector for the ahead position so it can never alias
-      // `worldPos` (both would otherwise point at the same shared scratch vector from
-      // screenToWorldAtDepth, silently turning "look from current at ahead" into "look
-      // from ahead at ahead" — a zero-length, undefined direction. That was the root
-      // cause of the erratic/"unusual" orientation.
-      _aheadWorldScratch.copy(screenToWorldAtDepth(aheadPt.x, aheadPt.y - cachedScrollY, SCROLL_PLANE_DEPTH));
-      dummyObj.position.copy(airplaneModel.position);
-      dummyObj.lookAt(_aheadWorldScratch);
-
-      // Bank angle based on horizontal direction of travel (now correctly reversed when
-      // flying backward up the path).
-      const dx = (aheadPt.x - svgPt.x) * scrollFlightDir;
-      const bankAngle = THREE.MathUtils.clamp(dx * -0.015, -Math.PI / 4, Math.PI / 4);
-      dummyObj.rotateZ(bankAngle);
-
-      // Frame-rate-independent smoothing: a fixed per-frame slerp factor lags more when
-      // frames drop (exactly what heavy touchpad scroll causes), making the plane visibly
-      // fall behind its correct heading. This converges at the same rate regardless of
-      // frame rate, so fast/dropped-frame scrolling can't desync the plane from the path.
-      const rotAlpha = 1 - Math.exp(-9 * (dt || 0.016));
-      airplaneModel.quaternion.slerp(dummyObj.quaternion, rotAlpha);
-
-      // Throttle SVG dash sync to ~30Hz (every 33ms) to prevent excessive DOM repaints
-      const now = performance.now();
-      if (travElCached && now - lastSvgUpdate > 33) {
-        travElCached.style.strokeDashoffset = scrollFlightLength - (t * scrollFlightLength);
-        lastSvgUpdate = now;
-      }
-
-      // Tracker dot sync is handled by IntersectionObserver — zero cost per frame.
-    }
-
-    function createFallbackLaptop() {
-      const group = new THREE.Group();
-      const base = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.16, 2.2), new THREE.MeshStandardMaterial({ color: 0x18181B, metalness: 0.85, roughness: 0.24 }));
-      base.position.y = -0.04;
-      group.add(base);
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.86, 0.12), new THREE.MeshStandardMaterial({ color: 0x111113, metalness: 0.9, roughness: 0.22 }));
-      lid.position.set(0, 0.92, -0.98);
-      lid.rotation.x = -0.16;
-      const display = new THREE.Mesh(new THREE.BoxGeometry(2.82, 1.7, 0.02), new THREE.MeshBasicMaterial({ color: 0x012c24 }));
-      display.position.z = 0.07;
-      lid.add(display);
-      group.add(lid);
-      return group;
-    }
-
-    function initScene() {
-      const gltfLoader = new THREE.GLTFLoader();
-
-      // Load Laptop
-      gltfLoader.load('assets/laptop.glb', (gltf) => {
-        const raw = gltf.scene;
-        const box = new THREE.Box3().setFromObject(raw);
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const scale = 3.6 / maxDim;
-        raw.scale.set(scale, scale, scale);
-        const centered = new THREE.Box3().setFromObject(raw).getCenter(new THREE.Vector3());
-        raw.position.sub(centered);
-        raw.rotation.y = -Math.PI / 2;
-
-        const group = new THREE.Group();
-        group.add(raw);
-        const glow = new THREE.PointLight(0x10B981, 0.62, 3.5);
-        glow.position.set(0, 0.74, 0.36);
-        group.add(glow);
-        laptopModel = group;
-        laptopWrapper = new THREE.Group();
-        laptopWrapper.add(laptopModel);
-        scene.add(laptopWrapper);
-        initAirplane(gltfLoader);
-        initBackgroundPlane(gltfLoader);
-      }, undefined, () => {
-        laptopModel = createFallbackLaptop();
-        laptopWrapper = new THREE.Group();
-        laptopWrapper.add(laptopModel);
-        scene.add(laptopWrapper);
-        initAirplane(gltfLoader);
-        initBackgroundPlane(gltfLoader);
-      });
-    }
-
-    function initBackgroundPlane(loader) {
-      loader.load('assets/airplane_1.glb', (gltf) => {
-        const raw = gltf.scene;
-
-        const box = new THREE.Box3().setFromObject(raw);
-        const size = box.getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z);
-        // INCREASED SCALE
-        const scale = 3.5 / (maxDim || 1);
-        raw.scale.set(scale, scale, scale);
-
-        const centered = new THREE.Box3().setFromObject(raw).getCenter(new THREE.Vector3());
-        raw.position.sub(centered);
-        // Reset native orientation: nose points +X (Right), right wing points +Z (Camera)
-        // This makes it point top right when flying right, showing the right side.
-        raw.rotation.y = 0;
-
-        const bgPlaneGroup = new THREE.Group();
-        bgPlaneGroup.add(raw);
-        // Hide the plane far off-screen before the first animation starts
-        bgPlaneGroup.position.set(-50, -50, -50);
-        scene.add(bgPlaneGroup);
-
-        function animateBgPlane() {
-          // Reset position to bottom of main screen (much lower)
-          bgPlaneGroup.position.set(-10, -3.0, 0);
-          bgPlaneGroup.rotation.set(0, 0, 0); // Flat on the ground
-
-          const tl = gsap.timeline({
-            onComplete: () => {
-              // Wait 1 second after the timeline finishes before restarting
-              setTimeout(animateBgPlane, 1000);
-            }
-          });
-
-          // Small run across the bottom (slowed down)
-          tl.to(bgPlaneGroup.position, {
-            x: -2, y: -2.8, z: -1, duration: 3.0, ease: "power1.in"
-          }, 0)
-
-            // Pitch up for takeoff (nose points +X, so positive Z pitches up)
-            .to(bgPlaneGroup.rotation, {
-              z: 0.35, duration: 1.5, ease: "power2.inOut"
-            }, 2.0)
-
-            // Fly away to top right
-            .to(bgPlaneGroup.position, {
-              x: 11, y: 5.5, z: -4, duration: 4.5, ease: "power1.out"
-            }, 2.5);
-        }
-
-        // Start after a small delay
-        setTimeout(animateBgPlane, 2000);
-      });
-    }
-
-    let airplaneDebugBox;
-    let frameLogCounter = 0;
-
-    function initAirplane(loader) {
-      loader.load('assets/airplane_2.glb', (gltf) => {
-        const raw = gltf.scene;
-
-        // FIX: The model has a giant invisible bounding box!
-        // We will traverse and completely remove any mesh that has a bounding box larger than 500 units, 
-        // OR we can just find the meshes that make up the actual plane.
-        raw.traverse((child) => {
-          if (child.isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            if (child.material) {
-              const materials = Array.isArray(child.material) ? child.material : [child.material];
-              airplaneMaterials.push(...materials);
-              materials.forEach(mat => {
-                mat.transparent = true;
-                mat.opacity = 0.15; // Very low opacity to never block content
-                mat.depthWrite = false;
-                mat.needsUpdate = true; // REQUIRED for transparent flag to take effect
-              });
-            }
-          }
-        });
-
-        const box = new THREE.Box3().setFromObject(raw);
-        const size = box.getSize(new THREE.Vector3());
-        console.log(`[DEBUG] Corrected Bounding Box Size: x=${size.x.toFixed(2)}, y=${size.y.toFixed(2)}, z=${size.z.toFixed(2)}`);
-
-        const maxDim = Math.max(size.x, size.y, size.z);
-        // SCALE FIX: Make it much larger so it's clearly visible (1.5 units instead of 0.35)
-        const scale = 1.5 / (maxDim || 1);
-        raw.scale.set(scale, scale, scale);
-
-        // Recompute and center pivot based on the corrected geometry
-        const scaledBox = new THREE.Box3().setFromObject(raw);
-        const centered = scaledBox.getCenter(new THREE.Vector3());
-        raw.position.sub(centered);
-
-        if (gltf.animations && gltf.animations.length > 0) {
-          airplaneMixer = new THREE.AnimationMixer(raw);
-          gltf.animations.forEach((clip) => {
-            airplaneMixer.clipAction(clip).play();
-          });
-        }
-
-        airplaneModel = new THREE.Group();
-        airplaneModel.add(raw);
-
-        // Navigation & Landing Lights
-        navLightLeft = new THREE.PointLight(0xff0000, 0, 0.5);
-        navLightLeft.position.set(-0.15, 0, 0);
-        airplaneModel.add(navLightLeft);
-
-        navLightRight = new THREE.PointLight(0x00ff00, 0, 0.5);
-        navLightRight.position.set(0.15, 0, 0);
-        airplaneModel.add(navLightRight);
-
-        landingLight = new THREE.PointLight(0xffffff, 0, 1.5);
-        landingLight.position.set(0, 0.05, 0.2);
-        airplaneModel.add(landingLight);
-
-        // Initially hidden until 'View Projects' is clicked
-        airplaneModel.scale.set(0, 0, 0);
-        airplaneModel.position.set(0, 0, 0);
-        airplaneModel.rotation.set(0, -Math.PI / 2 + 0.1, 0);
-
-        overlayScene.add(airplaneModel);
-
-        createRunway();
-        initContrail();
-        setupFlightPath();
-
-        isAirplaneReady = true;
-      });
-    }
-
-    function createRunway() {
-      const geometry = new THREE.PlaneGeometry(1.6, 0.8);
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 256;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = 'rgba(9, 9, 11, 0.6)';
-      ctx.fillRect(0, 0, 512, 256);
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.9)';
-      ctx.lineWidth = 6;
-      ctx.setLineDash([30, 20]);
-      ctx.beginPath(); ctx.moveTo(256, 0); ctx.lineTo(256, 256); ctx.stroke();
-      ctx.fillStyle = '#10B981';
-      for (let i = 10; i < 256; i += 30) {
-        ctx.beginPath(); ctx.arc(80, i, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(432, i, 5, 0, Math.PI * 2); ctx.fill();
-      }
-      const texture = new THREE.CanvasTexture(canvas);
-      const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-      runwayPlane = new THREE.Mesh(geometry, material);
-      runwayPlane.rotation.x = -Math.PI / 2;
-      runwayPlane.position.set(0, -0.15, 0.2);
-      overlayScene.add(runwayPlane);
-    }
-
-    function initContrail() {
-      const geom = new THREE.BufferGeometry();
-      contrailPositions = new Float32Array(contrailCount * 3);
-      contrailAges = new Float32Array(contrailCount);
-      for (let i = 0; i < contrailCount; i++) {
-        contrailPositions[i * 3] = 0; contrailPositions[i * 3 + 1] = -1000; contrailPositions[i * 3 + 2] = 0;
-        contrailAges[i] = 1.0;
-      }
-      geom.setAttribute('position', new THREE.BufferAttribute(contrailPositions, 3));
-      geom.setAttribute('aAge', new THREE.BufferAttribute(contrailAges, 1));
-      const mat = new THREE.ShaderMaterial({
-        uniforms: { uColor: { value: new THREE.Color(0x10B981) }, uSize: { value: 8.0 } },
-        vertexShader: `
-          attribute float aAge;
-          varying float vAge;
-          uniform float uSize;
-          void main() {
-             vAge = aAge;
-             vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-             gl_PointSize = uSize * (1.0 - aAge) * (300.0 / -mvPosition.z);
-             gl_Position = projectionMatrix * mvPosition;
-          }
-        `,
-        fragmentShader: `
-          uniform vec3 uColor;
-          varying float vAge;
-          void main() {
-             if (vAge >= 1.0) discard;
-             float alpha = (1.0 - vAge) * 0.5;
-             gl_FragColor = vec4(uColor, alpha);
-          }
-        `,
-        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-      });
-      contrailSystem = new THREE.Points(geom, mat);
-      overlayScene.add(contrailSystem);
-    }
-
-    function emitContrail(pos) {
-      const emitPos = pos.clone().add(new THREE.Vector3(0, 0.05, 0).applyQuaternion(dummyObj.quaternion));
-      contrailPositions[contrailIdx * 3] = emitPos.x + (Math.random() - 0.5) * 0.02;
-      contrailPositions[contrailIdx * 3 + 1] = emitPos.y + (Math.random() - 0.5) * 0.02;
-      contrailPositions[contrailIdx * 3 + 2] = emitPos.z + (Math.random() - 0.5) * 0.02;
-      contrailAges[contrailIdx] = 0.0;
-      contrailSystem.geometry.attributes.position.needsUpdate = true;
-      contrailSystem.geometry.attributes.aAge.needsUpdate = true;
-      contrailIdx = (contrailIdx + 1) % contrailCount;
-    }
-
-    function setupFlightPath() {
-      airplanePath = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, -0.1, 1.0),
-        new THREE.Vector3(0, 0.8, 2.5),
-        new THREE.Vector3(-1.5, 1.5, 3.0),
-        new THREE.Vector3(-2.8, 1.2, 1.0),
-        new THREE.Vector3(-1.0, 0.4, -0.5),
-        new THREE.Vector3(1.2, -0.1, 0.5),
-        new THREE.Vector3(1.8, -0.4, 2.0)
-      ]);
-    }
-
-    function startIntro() {
-      if (isSceneReady) return;
-      isSceneReady = true;
-      gsap.set('.reveal-text', { y: 26, opacity: 0 });
-      // gsap.set('#scroll-indicator') removed
-      setupScrollTriggers();
-      gsap.set('.reveal-item', { opacity: 0, y: 28 });
-      gsap.set(dustMaterial, { opacity: 0 });
-      gsap.set(starMaterial, { opacity: 0 });
-      // Initialize wrapper very small and centered using original hero coordinates
-      gsap.set(laptopWrapper.scale, { x: 0.01, y: 0.01, z: 0.01 });
-      gsap.set(laptopWrapper.position, { x: -0.4, y: 0.5, z: -0.8 });
-      gsap.set(laptopWrapper.rotation, { x: -0.08, y: 0, z: 0 });
-
-      const intro = gsap.timeline();
-
-      // Phase 1: Increases in size slowly and spins (starts at 0.1s)
-      intro.to(laptopWrapper.scale, { x: 1.8, y: 1.8, z: 1.8, duration: 3.0, ease: 'power2.inOut' }, 0.1)
-        .to(laptopWrapper.rotation, { y: Math.PI * 2, duration: 3.0, ease: 'power2.inOut' }, '<')
-
-        // Background effects happen concurrently
-        .to(dustMaterial, { opacity: 0.3, duration: 1.4, ease: 'power2.out' }, 0.5)
-        .to(starMaterial, { opacity: 0.4, duration: 1.2, ease: 'power2.out' }, 0.7)
-
-      // Phase 2: Moves to top right corner (or top center/right for mobile), becomes small again
-      const isMobile = window.innerWidth < 768;
-      const targetX = isMobile ? 0.8 : 3.5;
-      const targetY = isMobile ? 1.6 : 2.0;
-      const targetScale = isMobile ? 0.35 : 0.5;
-
-      intro.to(laptopWrapper.position, { x: targetX, y: targetY, z: 0.0, duration: 2.0, ease: 'power3.inOut' })
-        .to(laptopWrapper.scale, { x: targetScale, y: targetScale, z: targetScale, duration: 2.0, ease: 'power3.inOut' }, '<')
-        .to(laptopWrapper.rotation, { x: 0.1, y: Math.PI * 2 - 0.2, z: -0.1, duration: 2.0, ease: 'power3.inOut' }, '<')
-        // Reveal text starts when laptop is moving to the corner
-        .to('.reveal-text', { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, ease: 'power4.out', onComplete: () => { isIntroComplete = true; } }, '-=1.5')
-        ;
-    }
-
-    function updateCamera() {
-      const scrollTop = cachedScrollY;
-      // Use cached scrollHeight — reading document.documentElement.scrollHeight every frame
-      // forces a full synchronous document reflow, causing severe jank on touchpad scrolling.
-      currentScrollRatio = clamp(scrollTop / (cachedScrollHeight - cachedInnerHeight), 0, 1);
-      const targetX = 1.8 + Math.sin(currentScrollRatio * Math.PI) * 0.6;
-      const targetY = 1.4 + Math.sin(currentScrollRatio * Math.PI * 0.8) * 0.15;
-      const targetZ = 7.2 - currentScrollRatio * 0.8;
-      camera.position.x += (targetX - camera.position.x) * 0.04;
-      camera.position.y += (targetY - camera.position.y) * 0.04;
-      camera.position.z += (targetZ - camera.position.z) * 0.04;
-      camera.lookAt(0.4, 0.2, 0);
-    }
-
-    const pt = new THREE.Vector3();
-    const tangent = new THREE.Vector3();
-    const tangentAhead = new THREE.Vector3();
-
-    function animateScene() {
-      requestAnimationFrame(animateScene);
-      const elapsed = clock.getElapsedTime();
-      const dt = elapsed - lastTime || 0.016;
-      lastTime = elapsed;
-
-      // Read the real scroll position directly, every frame, instead of trusting the
-      // async 'scroll' event to have kept cachedScrollY current. window.scrollY is cheap —
-      // it's a compositor-tracked value, not a layout-forcing read like scrollHeight or
-      // getBoundingClientRect() — so this costs nothing. But it matters: under load, the
-      // 'scroll' event callback can be delayed on the main thread while the browser's
-      // compositor keeps scrolling the page (and the SVG path with it) in real time. That
-      // gap is exactly what shows up as the plane lagging behind the SVG line during fast
-      // touchpad scrolling — the SVG never lags because it needs zero JS to move.
-      cachedScrollY = window.scrollY;
-
-      dustPoints.rotation.y += 0.00012;
-      dustPoints.rotation.x += 0.00005;
-      stars.rotation.y += 0.00005;
-
-      // Calculate background fade based on scroll position to prevent overshadowing projects
-      const scrollY = cachedScrollY;
-      const maxScrollFade = 800; // pixels to full fade
-      const fadeFactor = Math.max(0.1, 1.0 - (scrollY / maxScrollFade));
-
-      cloudSprites.forEach(sprite => {
-        sprite.position.x += sprite.userData.speed;
-        if (sprite.position.x > 35) {
-          sprite.position.x = -35;
-        }
-        sprite.material.opacity = 0.8 * fadeFactor;
-      });
-
-      auroras.forEach(mesh => {
-        mesh.material.uniforms.time.value = elapsed;
-        mesh.material.uniforms.globalOpacity.value = fadeFactor;
-      });
-
-      // Camera moves first so anything below that raycasts off the camera (the airplane's
-      // screen-locked positions) uses this frame's transform, not a stale one from last frame.
-      if (isSceneReady) {
-        updateCamera();
-        // Force camera matrix to update NOW so screenToWorldAtDepth() in updatePlaneAnimation()
-        // uses this frame's camera matrix, not last frame's stale one.
-        // Without this, touchpad scroll causes a 1-frame projection lag that accumulates into drift.
-        camera.updateMatrixWorld();
-
-        if (planeMode === 'scroll-track') {
-          updatePlaneAnimation(dt);
-        }
-      }
-
-      if (isSceneReady && laptopModel) {
-        // Smoothly interpolate mouse position
-        mouseX += (targetMouseX - mouseX) * 0.05;
-        mouseY += (targetMouseY - mouseY) * 0.05;
-
-        // Base hover
-        const hoverY = Math.sin(elapsed * 1.4) * 0.05;
-        const hoverX = Math.sin(elapsed * 2.3) * 0.03;
-        const hoverZ = Math.sin(elapsed * 1.2) * 0.02;
-
-        if (isIntroComplete) {
-          // Mouse parallax affects local position and rotation
-          laptopModel.position.x = hoverX + mouseX * 0.3;
-          laptopModel.position.y = hoverY + mouseY * 0.3;
-          laptopModel.rotation.y = mouseX * 0.4 + Math.sin(elapsed * 1.6) * 0.02;
-          laptopModel.rotation.x = -mouseY * 0.4 + Math.sin(elapsed * 2.1) * 0.02;
-        } else {
-          // Only apply base hover during intro
-          laptopModel.position.x = hoverX;
-          laptopModel.position.y = hoverY;
-          laptopModel.rotation.y = Math.sin(elapsed * 1.6) * 0.02;
-          laptopModel.rotation.x = Math.sin(elapsed * 2.1) * 0.02;
-        }
-        laptopModel.position.z = hoverZ;
-      }
-
-      // Airplane specific animation logic
-      if (isAirplaneReady && airplaneModel) {
-        if (airplaneMixer) airplaneMixer.update(dt);
-        if (airplaneDebugBox) airplaneDebugBox.update();
-
-        if (airplaneState === 'hidden') {
-          // Idle floating when hidden
-          airplaneModel.position.y += Math.sin(elapsed * 2.0) * 0.00015;
-        } else if (airplaneState === 'flight') {
-          const dest = projectDestinations[currentDestIndex];
-
-          // Keep chasing the live target: if the user is still scrolling mid-flight, the
-          // destination heading may have moved on screen, so re-anchor the curve's final
-          // point every frame. By the time t reaches 1 the plane is already exactly aligned,
-          // so landing never "snaps" into place.
-          if (dest) {
-            const liveEnd = getDestinationWorldPos(currentDestIndex);
-            airplanePath.points[airplanePath.points.length - 1].copy(liveEnd);
-          }
-
-          const t = clamp(flightProgress, 0, 1);
-          airplanePath.getPoint(t, pt);
-          airplaneModel.position.copy(pt);
-
-          airplanePath.getTangent(t, tangent);
-          dummyObj.position.copy(pt);
-
-          // Avoid creating a new vector with pt.clone().add(tangent)
-          tangent.add(pt);
-          dummyObj.lookAt(tangent);
-          tangent.sub(pt); // restore tangent just in case
-
-          // Basic orientation without buggy rolling stunts
-          airplaneModel.quaternion.slerp(dummyObj.quaternion, 0.18);
-          emitContrail(airplaneModel.position);
-
-          if (t > 0.85) {
-            const hudStatusEl = document.getElementById('hud-status-text');
-            if (hudStatusEl && hudStatusEl.textContent === 'In Flight') {
-              hudStatusEl.textContent = 'Landing';
-            }
-          }
-        } else if (airplaneState === 'landed') {
-          // Stay glued to the destination's live position every frame - tracks scroll,
-          // resize, and layout shifts instead of drifting off the text.
-          const basePos = getDestinationWorldPos(currentDestIndex);
-          let bounceY = 0;
-          if (landingTime !== null) {
-            const bt = clamp((elapsed - landingTime) / 0.3, 0, 1);
-            bounceY = bt < 1 ? Math.sin(bt * Math.PI) * 0.06 : 0;
-          }
-          airplaneModel.position.set(basePos.x, basePos.y + bounceY, basePos.z);
-        } else if (airplaneState === 'scroll-track') {
-          // Position is driven by the scroll event listener (updatePlaneOnScroll).
-          // We only need to keep the wing animation running here.
-          // Add a tiny idle hover so the plane doesn't look frozen between scrolls.
-          airplaneModel.position.y += Math.sin(elapsed * 2.2) * 0.00012;
-        }
-
-        // Update contrail particles
-        if (contrailSystem) {
-          for (let i = 0; i < contrailCount; i++) {
-            if (contrailAges[i] < 1.0) {
-              contrailAges[i] += dt * 0.4; // 2.5s lifetime
-              contrailPositions[i * 3 + 1] += dt * 0.1; // rise slightly
-            }
-          }
-          contrailSystem.geometry.attributes.position.needsUpdate = true;
-          contrailSystem.geometry.attributes.aAge.needsUpdate = true;
-        }
-      }
-
-      // MERGED RENDERER: single WebGL context, two scene passes
-      // Pass 1 — background scene (laptop, auroras, dust, stars, clouds, bg plane)
-      renderer.clear(true, true, true);
-      renderer.render(scene, camera);
-      // Pass 2 — overlay scene (airplane, runway, contrails)
-      // Clear depth only so overlay draws on top without z-fighting
-      renderer.clearDepth();
-      renderer.render(overlayScene, camera);
-    }
-
-
-
-    let pathRebuildTimeout;
-    window.addEventListener('resize', () => {
-      // Refresh ALL cached layout values — these are read every frame
-      cachedWidth = window.innerWidth;
-      cachedHeight = window.innerHeight;
-      cachedScrollHeight = document.documentElement.scrollHeight;
-      cachedInnerHeight = window.innerHeight;
-
-      renderer.setSize(cachedWidth, cachedHeight);
-      camera.aspect = cachedWidth / cachedHeight;
-      camera.updateProjectionMatrix();
-
-      clearTimeout(pathRebuildTimeout);
-      pathRebuildTimeout = setTimeout(() => {
-        // Rebuild path geometry on resize so anchors match new viewport width
-        if (planeMode === 'scroll-track') buildScrollPath();
-      }, 300);
-    });
-
-
-
-    initScene();
-    animateScene();
-
-    // --- Contact Form Logic ---
-    const openBtn = document.getElementById('open-contact-btn');
-    const cancelBtn = document.getElementById('cancel-contact-btn');
-    const formContainer = document.getElementById('contact-form-container');
-    const form = document.getElementById('contact-form');
-    const submitBtn = document.getElementById('submit-contact-btn');
-    const statusText = document.getElementById('contact-form-status');
-
-    openBtn.addEventListener('click', () => {
-      openBtn.classList.add('opacity-0', 'pointer-events-none');
-      formContainer.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
-      formContainer.classList.add('translate-y-0');
-      form.reset();
-      statusText.classList.add('hidden');
-
-      setTimeout(() => {
-        formContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 50);
-    });
-
-    cancelBtn.addEventListener('click', () => {
-      formContainer.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
-      formContainer.classList.remove('translate-y-0');
-      setTimeout(() => {
-        openBtn.classList.remove('opacity-0', 'pointer-events-none');
-      }, 300);
-    });
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(form);
-
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="animate-pulse">Sending...</span>';
-      statusText.classList.add('hidden');
-
-      try {
-        const response = await fetch("https://formsubmit.co/ajax/mohitpraviningale13@gmail.com", {
-          method: "POST",
-          body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-
-        if (response.ok) {
-          form.reset();
-          submitBtn.innerHTML = '<span>Sent!</span>';
-          submitBtn.classList.replace('bg-primary', 'bg-secondary');
-          statusText.textContent = "Your message was sent successfully.";
-          statusText.className = "mt-4 text-xs text-center text-secondary block";
-
-          setTimeout(() => {
-            cancelBtn.click();
-            setTimeout(() => {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = '<span>Send</span>';
-              submitBtn.classList.replace('bg-secondary', 'bg-primary');
-            }, 500);
-          }, 3000);
-        } else {
-          throw new Error('Form submission failed');
-        }
-      } catch (error) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Send</span>';
-        statusText.textContent = "Oops! There was a problem. Please try again.";
-        statusText.className = "mt-4 text-xs text-center text-red-400 block";
-      }
-    });
-
-    // --- Scroll Lock Logic ---
-    let isScrollLocked = true;
-    document.body.style.overflow = 'hidden';
-    // viewProjectsBtn is already declared above
-
-    function unlockScroll() {
-      if (!isScrollLocked) return;
-      isScrollLocked = false;
-      document.body.style.overflow = '';
-      if (viewProjectsBtn) {
-        viewProjectsBtn.classList.remove('pulse-attention');
-      }
-    }
-
-    if (viewProjectsBtn) {
-      viewProjectsBtn.addEventListener('click', unlockScroll);
-    }
-
-    // Escape hatch: if user scrolls down aggressively (wheel event or touchmove)
-    window.addEventListener('wheel', (e) => {
-      if (isScrollLocked && e.deltaY > 0) {
-        unlockScroll();
-        if (viewProjectsBtn) viewProjectsBtn.click();
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchmove', (e) => {
-      if (isScrollLocked) {
-        unlockScroll();
-      }
-    }, { passive: true });
-  </script>
+  <!-- Vite Entry Point -->
+  <script type="module" src="/src/js/main.js"></script>
 </body>
-
 </html>
