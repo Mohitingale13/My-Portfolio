@@ -371,33 +371,30 @@ if (resumeBtn && closeResumeBtn && resumePopup) {
 const statusCardsData = [
     {
         title: "About Me",
-        entity: "Army Brat -> Software Engineer",
-        copy: "An army brat stepping into the corporate world with a curiosity for how things work. I enjoy understanding systems before building them, and turning ideas into products that solve real problems. Whether it's AI, full-stack software, or browser extensions, I'm happiest when I'm shipping something people can actually use.",
+        entity: "Army Brat. Builder.",
+        copy: "I grew up moving between places, which taught me to adapt quickly and stay curious. That curiosity eventually led me to technology — from wondering how things work to wanting to build things myself.\n\nI like taking ideas from architecture to deployment: AI platforms, mobile products, real-world systems, and tools people can actually use.",
         badge: "About"
     },
-    {
-        title: "Currently Building",
-        entity: "MicroFlow",
-        copy: "Building an ML experimentation platform with experiment tracking, AI-assisted analysis, explainability, and reproducible pipelines.\n\nCurrent Focus\n• RAG\n• SHAP\n• FastAPI",
-        badge: "Building"
-    },
-    {
-        title: "Achievements",
-        entity: "3× National Hackathon Winner",
-        copy: "Highlights\n• Flipkart Grid Round 2\n• National Prompt Engineering Winner\n• Built production-ready solutions under tight deadlines.",
-        badge: "Recognition"
-    },
+
     {
         title: "Impact",
         entity: "SHG Digital Record Platform",
-        copy: "• 5 Self Help Groups\n• 50+ Active Users\n• English & Marathi\n• AI-powered workflows",
-        badge: "Impact"
+        copy: "• 5 Self Help Groups\n• 50+ active users\n• English & Marathi\n• AI-powered workflows",
+        badge: "Real Users"
     },
+
     {
-        title: "Open Source",
-        entity: "WorthIt",
-        copy: "Privacy-first Chrome extension that helps users see the real cost of purchases by converting prices into hours and days of work. Supports Amazon, Flipkart, Myntra, and Meesho.",
-        badge: "Open Source"
+        title: "Achievements",
+        entity: "3× National Hackathon Winner",
+        copy: "• Flipkart Grid — Round 2\n• National Prompt Engineering Winner\n• Built production-ready solutions under tight deadlines",
+        badge: "Recognition"
+    },
+
+    {
+        title: "Currently Building",
+        entity: "MicroFlow",
+        copy: "ML experimentation and observability platform with experiment tracking, RAG-powered analysis, model interpretability, and AI-assisted workflows.",
+        badge: "In Progress"
     }
 ];
 
@@ -436,7 +433,7 @@ if (snapStack) {
                 // Front card: Active and fully visible
                 if (direction === -1) {
                     // Flying in from bottom back to top
-                    gsap.fromTo(card, 
+                    gsap.fromTo(card,
                         { x: 0, y: 120, scale: 0.95, opacity: 0.9, zIndex: 11 },
                         { x: 0, y: 0, scale: 1, opacity: 1, zIndex: 10, duration: 0.8, ease: "power3.out", pointerEvents: 'auto' }
                     );
@@ -548,7 +545,7 @@ if (snapStack) {
     function resetAutoPlay() {
         clearTimeout(autoPlayTimer);
         // Give the "About Me" card (index 0) more time to read
-        const delay = currentIndex === 0 ? 4000 : 3500; 
+        const delay = currentIndex === 0 ? 5000 : 4500;
         autoPlayTimer = setTimeout(nextCard, delay);
     }
 
