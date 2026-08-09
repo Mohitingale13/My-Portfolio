@@ -301,6 +301,7 @@ if (resumeBtn && closeResumeBtn && resumePopup) {
             duration: 0.4,
             ease: "power3.out",
             onStart: () => {
+                resumePopup.style.visibility = 'visible';
                 resumePopup.style.pointerEvents = 'auto';
 
                 // Auto-scroll if the popup extends below the viewport
@@ -331,6 +332,7 @@ if (resumeBtn && closeResumeBtn && resumePopup) {
             ease: "power2.in",
             onComplete: () => {
                 resumePopup.style.pointerEvents = 'none';
+                resumePopup.style.visibility = 'hidden';
             }
         });
 
@@ -895,3 +897,118 @@ magneticWrappers.forEach(wrapper => {
         btn.style.setProperty('--y', `${y}px`);
     });
 });
+
+// --- Project Image/Architecture Toggle Logic ---
+function initProjectToggles() {
+    const visualContainers = document.querySelectorAll('.project-visuals');
+    
+    visualContainers.forEach(container => {
+        const previewBtn = container.querySelector('[data-target="preview"]');
+        const archBtn = container.querySelector('[data-target="architecture"]');
+        const pill = container.querySelector('.toggle-pill');
+        
+        const previewContent = container.querySelector('.preview-content');
+        const archContent = container.querySelector('.architecture-content');
+        
+        if(!previewBtn || !archBtn || !pill || !previewContent || !archContent) return;
+        
+        previewBtn.addEventListener('click', () => {
+            // Move pill to left
+            pill.style.transform = 'translateX(0)';
+            
+            // Update text colors
+            previewBtn.classList.add('text-primary');
+            previewBtn.classList.remove('text-textMuted');
+            archBtn.classList.add('text-textMuted');
+            archBtn.classList.remove('text-primary');
+            
+            // Crossfade content
+            previewContent.style.opacity = '1';
+            previewContent.style.pointerEvents = 'auto';
+            
+            archContent.style.opacity = '0';
+            archContent.style.pointerEvents = 'none';
+        });
+        
+        archBtn.addEventListener('click', () => {
+            // Move pill to right (assuming it takes up 50% width)
+            pill.style.transform = 'translateX(100%)';
+            
+            // Update text colors
+            archBtn.classList.add('text-primary');
+            archBtn.classList.remove('text-textMuted');
+            previewBtn.classList.add('text-textMuted');
+            previewBtn.classList.remove('text-primary');
+            
+            // Crossfade content
+            archContent.style.opacity = '1';
+            archContent.style.pointerEvents = 'auto';
+            
+            previewContent.style.opacity = '0';
+            previewContent.style.pointerEvents = 'none';
+        });
+    });
+}
+
+// Call on load
+window.addEventListener('DOMContentLoaded', initProjectToggles);
+
+
+// --- Generic Image Carousel Logic ---
+function initCarousels() {
+    const carousels = document.querySelectorAll('.project-carousel');
+    carousels.forEach(carousel => {
+        const track = carousel.querySelector('.carousel-track');
+        const images = track.querySelectorAll('img');
+        const prevBtn = carousel.querySelector('.carousel-prev');
+        const nextBtn = carousel.querySelector('.carousel-next');
+        const dotsContainer = carousel.querySelector('.carousel-dots');
+        
+        if (!track || images.length <= 1) {
+            if(prevBtn) prevBtn.style.display = 'none';
+            if(nextBtn) nextBtn.style.display = 'none';
+            if(dotsContainer) dotsContainer.style.display = 'none';
+            return;
+        }
+        
+        let currentIndex = 0;
+        
+        // Create dots
+        images.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = `w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'bg-primary w-3' : 'bg-textMuted/50 cursor-pointer hover:bg-textMuted'}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+        
+        const dots = dotsContainer.querySelectorAll('div');
+        
+        function updateDots() {
+            dots.forEach((dot, i) => {
+                if (i === currentIndex) {
+                    dot.className = 'w-3 h-1.5 rounded-full bg-primary transition-all duration-300';
+                } else {
+                    dot.className = 'w-1.5 h-1.5 rounded-full bg-textMuted/50 cursor-pointer hover:bg-textMuted transition-all duration-300';
+                }
+            });
+        }
+        
+        function goToSlide(index) {
+            currentIndex = index;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateDots();
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : images.length - 1;
+            goToSlide(currentIndex);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex < images.length - 1) ? currentIndex + 1 : 0;
+            goToSlide(currentIndex);
+        });
+    });
+}
+
+window.addEventListener('DOMContentLoaded', initCarousels);

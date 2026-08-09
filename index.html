@@ -101,7 +101,7 @@
 
                 <!-- Resume Popup -->
                 <div id="resume-popup"
-                  class="absolute left-0 top-0 w-72 glass-surface border border-border/70 rounded-3xl p-6 shadow-2xl opacity-0 pointer-events-none origin-top-left transition-all duration-300 transform scale-95 z-50">
+                  class="absolute left-0 top-0 w-72 glass-surface border border-border/70 rounded-3xl p-6 shadow-2xl opacity-0 invisible pointer-events-none origin-top-left transition-all duration-300 transform scale-95 z-50">
                   <div class="flex justify-between items-start mb-4">
                     <h3 class="text-xl font-semibold text-textMain">Resume</h3>
                     <button id="close-resume-btn"
@@ -251,29 +251,65 @@
             </div>
 
             <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
-              <div
-                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
-                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-                <div class="relative z-10">
-                  <p class="eyebrow">Architecture Flow</p>
-                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React / Vite</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">FastAPI + Service Layer</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">AI Query / RAG Layer</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostgreSQL + pgvector</div>
-                  </div>
-                  <div class="mt-5 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider text-center font-medium">
-                    Structured data → LLM reasoning → Validated queries
-                  </div>
+              <div class="glass-surface rounded-[2rem] p-6 sm:p-8 flex flex-col overflow-hidden relative border border-border/80">
+                
+                <div class="relative flex w-full max-w-[240px] mx-auto bg-surface/80 rounded-full p-1 border border-border/60 z-20 mb-6 shrink-0">
+                  <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-primary/20 border border-primary/30 rounded-full transition-transform duration-300 ease-out toggle-pill"></div>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-primary transition-colors toggle-btn" data-target="preview">Preview</button>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-textMuted transition-colors toggle-btn" data-target="architecture">Architecture</button>
                 </div>
 
-                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                  <p class="text-xs text-textMuted italic leading-relaxed">"Integrating GenAI into an MLOps platform
-                    taught me the power of Hybrid RAG and how LLM-as-a-Judge evaluations can quantify qualitative AI
-                    responses."</p>
+                <div class="relative block mt-6 -mx-6 sm:-mx-8 mb-4 sm:mb-8">
+                  <div class="transition-opacity duration-300 opacity-100 pointer-events-auto preview-content">
+                    <div class="relative w-full group project-carousel">
+                      
+                      <!-- Clean Screenshot Box -->
+                      <div class="w-full flex flex-col shrink-0 z-10 overflow-hidden">
+                        <div class="relative flex-grow bg-transparent overflow-hidden w-full h-full">
+                          <div class="flex w-full transition-transform duration-500 ease-out carousel-track items-start">
+                            <img src="assets/mf-dashboard.webp" alt="MicroFlow Dashboard" class="w-full h-auto object-contain shrink-0">
+                            <img src="assets/mf-assistant.webp" alt="MicroFlow Assistant" class="w-full h-auto object-contain shrink-0">
+                            <img src="assets/mf-pipeline.webp" alt="MicroFlow Pipeline" class="w-full h-auto object-contain shrink-0">
+                            <img src="assets/mf-metrics.webp" alt="MicroFlow Metrics" class="w-full h-auto object-contain shrink-0">
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- External Navigation Buttons -->
+                      <button class="carousel-prev absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                      </button>
+                      <button class="carousel-next absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                      </button>
+
+                      <!-- External Dots -->
+                      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2 z-20 carousel-dots pointer-events-auto"></div>
+                    </div>
+                  </div>
+
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none architecture-content flex flex-col justify-between p-6 sm:p-8">
+                    <div class="absolute inset-0 bg-bg/95 backdrop-blur-md -z-10"></div>
+                    <div class="relative z-10">
+                      <p class="eyebrow text-center w-full">Architecture Flow</p>
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">React / Vite</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">FastAPI + Service Layer</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">AI Query / RAG Layer</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">PostgreSQL + pgvector</div>
+                      </div>
+                      <div class="mt-4 text-[10px] sm:text-[11px] text-textMuted uppercase tracking-wider text-center font-medium">
+                        Structured data → LLM reasoning → Validated queries
+                      </div>
+                    </div>
+                    
+                    <div class="project-lessons mt-6 pt-4 border-t border-border/50 relative z-10">
+                      <p class="text-[11px] text-textMuted italic leading-relaxed text-center">"Integrating GenAI into an MLOps platform taught me the power of Hybrid RAG and how LLM-as-a-Judge evaluations can quantify qualitative AI responses."</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -354,29 +390,66 @@
             </div>
 
             <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
-              <div
-                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
-                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-                <div class="relative z-10">
-                  <p class="eyebrow">Architecture Flow</p>
-                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React Native / Expo</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Express + REST API</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostgreSQL</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Loan & Governance Engine</div>
-                  </div>
-                  <div class="mt-5 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider text-center font-medium">
-                    Voice Input → Speech Recognition → Intent Classification → Validated Operation
-                  </div>
+              <div class="glass-surface rounded-[2rem] p-6 sm:p-8 flex flex-col overflow-hidden relative border border-border/80 h-[550px] sm:h-[600px]">
+                
+                <div class="relative flex w-full max-w-[240px] mx-auto bg-surface/80 rounded-full p-1 border border-border/60 z-20 mb-6 shrink-0">
+                  <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-primary/20 border border-primary/30 rounded-full transition-transform duration-300 ease-out toggle-pill"></div>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-primary transition-colors toggle-btn" data-target="preview">Preview</button>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-textMuted transition-colors toggle-btn" data-target="architecture">Architecture</button>
                 </div>
 
-                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                  <p class="text-xs text-textMuted italic leading-relaxed">"Designing immutable financial workflows
-                    taught
-                    me how to think beyond CRUD applications and build systems where data integrity is critical."</p>
+                <div class="relative w-full h-full flex-grow">
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-100 pointer-events-auto preview-content flex items-center justify-center p-4">
+                    <div class="relative w-full h-full group project-carousel flex items-center justify-center">
+                      
+                      <!-- Phone Mockup -->
+                      <div class="relative w-[220px] sm:w-[240px] aspect-[9/19] bg-bg rounded-[2.5rem] overflow-hidden border-[6px] border-surface shadow-2xl shrink-0">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-surface rounded-b-xl z-20"></div>
+                        
+                        <div class="relative w-full h-full z-10 overflow-hidden">
+                          <div class="flex w-full h-full transition-transform duration-500 ease-out carousel-track">
+                            <img src="assets/shg-dashboard.webp" alt="SHG Dashboard" class="w-full h-full object-cover shrink-0">
+                            <img src="assets/shg-loan.webp" alt="SHG Loan" class="w-full h-full object-cover shrink-0">
+                            <img src="assets/shg-payment.webp" alt="SHG Payment" class="w-full h-full object-cover shrink-0">
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- External Navigation Buttons -->
+                      <button class="carousel-prev absolute left-2 sm:left-10 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                      </button>
+                      <button class="carousel-next absolute right-2 sm:right-10 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                      </button>
+
+                      <!-- External Dots -->
+                      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2 z-20 carousel-dots pointer-events-auto"></div>
+                    </div>
+                  </div>
+
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none architecture-content flex flex-col justify-between ">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent -z-10 rounded-xl"></div>
+                    <div class="relative z-10">
+                      <p class="eyebrow text-center w-full">Architecture Flow</p>
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">React Native / Expo</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">Express + REST API</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">PostgreSQL</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">Loan & Governance Engine</div>
+                      </div>
+                      <div class="mt-4 text-[10px] sm:text-[11px] text-textMuted uppercase tracking-wider text-center font-medium">
+                        Voice Input → Speech Recognition → Intent Classification → Validated Operation
+                      </div>
+                    </div>
+
+                    <div class="project-lessons mt-6 pt-4 border-t border-border/50 relative z-10">
+                      <p class="text-[11px] text-textMuted italic leading-relaxed text-center">"Designing immutable financial workflows taught me how to think beyond CRUD applications and build systems where data integrity is critical."</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -459,28 +532,45 @@
             </div>
 
             <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
-              <div
-                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
-                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-                <div class="relative z-10">
-                  <p class="eyebrow">Architecture Flow</p>
-                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React Dashboard</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">FastAPI</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">ML + Graph Analytics</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostGIS</div>
-                  </div>
-                  <div class="mt-5 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider text-center font-medium">
-                    XGBoost • Random Forest • NetworkX
-                  </div>
+              <div class="glass-surface rounded-[2rem] p-6 sm:p-8 flex flex-col overflow-hidden relative border border-border/80">
+                
+                <div class="relative flex w-full max-w-[240px] mx-auto bg-surface/80 rounded-full p-1 border border-border/60 z-20 mb-6 shrink-0">
+                  <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-primary/20 border border-primary/30 rounded-full transition-transform duration-300 ease-out toggle-pill"></div>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-primary transition-colors toggle-btn" data-target="preview">Preview</button>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-textMuted transition-colors toggle-btn" data-target="architecture">Architecture</button>
                 </div>
 
-                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                  <p class="text-xs text-textMuted italic leading-relaxed">"Building predictive systems reinforced the
-                    importance of feature engineering and geospatial data over simply increasing model complexity."</p>
+                <div class="relative block mt-6 -mx-6 sm:-mx-8 mb-4 sm:mb-8">
+                  <div class="transition-opacity duration-300 opacity-100 pointer-events-auto preview-content">
+                    <div class="w-full flex flex-col shrink-0 overflow-hidden">
+                      <div class="relative flex-grow bg-transparent w-full h-full">
+                        <img src="assets/sentinal-dashboard.webp" alt="SentinelFlow Dashboard" class="w-full h-auto object-contain">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none architecture-content flex flex-col justify-between p-6 sm:p-8">
+                    <div class="absolute inset-0 bg-bg/95 backdrop-blur-md -z-10"></div>
+                    <div class="relative z-10">
+                      <p class="eyebrow text-center w-full">Architecture Flow</p>
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">React Dashboard</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">FastAPI</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">ML + Graph Analytics</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">PostGIS</div>
+                      </div>
+                      <div class="mt-4 text-[10px] sm:text-[11px] text-textMuted uppercase tracking-wider text-center font-medium">
+                        XGBoost • Random Forest • NetworkX
+                      </div>
+                    </div>
+
+                    <div class="project-lessons mt-6 pt-4 border-t border-border/50 relative z-10">
+                      <p class="text-[11px] text-textMuted italic leading-relaxed text-center">"Building predictive systems reinforced the importance of feature engineering and geospatial data over simply increasing model complexity."</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -566,33 +656,69 @@
             </div>
 
             <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
-              <div
-                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
-                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-                <div class="relative z-10">
-                  <p class="eyebrow">Architecture Flow</p>
-                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">E-commerce Product Page</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Content Script</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Price Extraction</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Local Calculation</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Work-Time Overlay</div>
-                  </div>
-                  
-                  <div class="mt-6 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs text-textMuted flex items-center justify-center gap-2">
-                      Salary Profile <span class="text-primary font-bold">→</span> Chrome Local Storage
-                    </div>
-                  </div>
+              <div class="glass-surface rounded-[2rem] p-6 sm:p-8 flex flex-col overflow-hidden relative border border-border/80">
+                
+                <div class="relative flex w-full max-w-[240px] mx-auto bg-surface/80 rounded-full p-1 border border-border/60 z-20 mb-6 shrink-0">
+                  <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-primary/20 border border-primary/30 rounded-full transition-transform duration-300 ease-out toggle-pill"></div>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-primary transition-colors toggle-btn" data-target="preview">Preview</button>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-textMuted transition-colors toggle-btn" data-target="architecture">Architecture</button>
                 </div>
 
-                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                  <p class="text-xs text-textMuted italic leading-relaxed">"Building this extension taught me how to
-                    interact seamlessly with dynamic DOMs on complex SPAs without compromising user privacy."</p>
+                <div class="relative block mt-6 -mx-6 sm:-mx-8 mb-4 sm:mb-8">
+                  <div class="transition-opacity duration-300 opacity-100 pointer-events-auto preview-content">
+                    <div class="relative w-full group project-carousel">
+                      
+                      <!-- Clean Screenshot Box -->
+                      <div class="w-full flex flex-col shrink-0 z-10 overflow-hidden">
+                        <div class="relative flex-grow bg-transparent overflow-hidden w-full h-full">
+                          <div class="flex w-full transition-transform duration-500 ease-out carousel-track items-start">
+                            <img src="assets/wi-previewcard.webp" alt="WorthIt Preview" class="w-full h-auto object-contain shrink-0">
+                            <img src="assets/wi-screen.webp" alt="WorthIt Screen" class="w-full h-auto object-contain shrink-0">
+                            <img src="assets/wi-settings.webp" alt="WorthIt Settings" class="w-full h-auto object-contain shrink-0">
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- External Navigation Buttons -->
+                      <button class="carousel-prev absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                      </button>
+                      <button class="carousel-next absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                      </button>
+
+                      <!-- External Dots -->
+                      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2 z-20 carousel-dots pointer-events-auto"></div>
+                    </div>
+                  </div>
+
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none architecture-content flex flex-col justify-between p-6 sm:p-8">
+                    <div class="absolute inset-0 bg-bg/95 backdrop-blur-md -z-10"></div>
+                    <div class="relative z-10">
+                      <p class="eyebrow text-center w-full">Architecture Flow</p>
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs">E-commerce Product Page</div>
+                        <div class="text-center text-primary font-bold leading-none">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs">Content Script</div>
+                        <div class="text-center text-primary font-bold leading-none">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs">Price Extraction</div>
+                        <div class="text-center text-primary font-bold leading-none">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs">Local Calculation</div>
+                        <div class="text-center text-primary font-bold leading-none">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs">Work-Time Overlay</div>
+                      </div>
+                      
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs text-textMuted flex items-center justify-center gap-2">
+                          Salary Profile <span class="text-primary font-bold">→</span> Chrome Storage
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="project-lessons mt-6 pt-4 border-t border-border/50 relative z-10">
+                      <p class="text-[11px] text-textMuted italic leading-relaxed text-center">"Building this extension taught me how to interact seamlessly with dynamic DOMs on complex SPAs without compromising user privacy."</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -677,36 +803,75 @@
             </div>
 
             <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
-              <div
-                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
-                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-                <div class="relative z-10">
-                  <p class="eyebrow">Architecture Flow</p>
-                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React + TanStack Query</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">5-sec Polling</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Express REST API + Zod</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Drizzle ORM</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostgreSQL</div>
-                  </div>
-                  
-                  <div class="mt-6 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs text-textMuted flex flex-col gap-1 items-center justify-center">
-                      <span>OIDC Authentication</span>
-                      <span class="text-primary font-bold text-center">↓</span>
-                      <span>Role-Based Admin Access</span>
-                      <span class="text-primary font-bold text-center">↓</span>
-                      <span>Match & Score Management</span>
-                    </div>
-                  </div>
+              <div class="glass-surface rounded-[2rem] p-6 sm:p-8 flex flex-col overflow-hidden relative border border-border/80 h-[550px] sm:h-[600px]">
+                
+                <div class="relative flex w-full max-w-[240px] mx-auto bg-surface/80 rounded-full p-1 border border-border/60 z-20 mb-6 shrink-0">
+                  <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-primary/20 border border-primary/30 rounded-full transition-transform duration-300 ease-out toggle-pill"></div>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-primary transition-colors toggle-btn" data-target="preview">Preview</button>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-textMuted transition-colors toggle-btn" data-target="architecture">Architecture</button>
                 </div>
 
-                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                  <p class="text-xs text-textMuted italic leading-relaxed">"Building live score updates taught me how to balance data freshness with efficient client-side polling."</p>
+                <div class="relative w-full h-full flex-grow">
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-100 pointer-events-auto preview-content flex items-center justify-center p-4">
+                    <div class="relative w-full h-full group project-carousel flex items-center justify-center">
+                      
+                      <!-- Phone Mockup -->
+                      <div class="relative w-[220px] sm:w-[240px] aspect-[9/19] bg-bg rounded-[2.5rem] overflow-hidden border-[6px] border-surface shadow-2xl shrink-0 z-10">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-surface rounded-b-xl z-20"></div>
+                        
+                        <div class="relative w-full h-full z-10 overflow-hidden">
+                          <div class="flex w-full h-full transition-transform duration-500 ease-out carousel-track">
+                            <img src="assets/cs-dashboard.webp" alt="Championship Streamer Dashboard" class="w-full h-full object-cover shrink-0">
+                            <img src="assets/cs-scorecard.webp" alt="Championship Streamer Scorecard" class="w-full h-full object-cover shrink-0">
+                            <img src="assets/cs-sports.webp" alt="Championship Streamer Sports" class="w-full h-full object-cover shrink-0">
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- External Navigation Buttons -->
+                      <button class="carousel-prev absolute left-2 sm:left-10 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                      </button>
+                      <button class="carousel-next absolute right-2 sm:right-10 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                      </button>
+
+                      <!-- External Dots -->
+                      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2 z-20 carousel-dots pointer-events-auto"></div>
+                    </div>
+                  </div>
+
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none architecture-content flex flex-col justify-between ">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent -z-10 rounded-xl"></div>
+                    <div class="relative z-10">
+                      <p class="eyebrow text-center w-full">Architecture Flow</p>
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">React + TanStack Query</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">5-sec Polling</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">Express REST API + Zod</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">Drizzle ORM</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">PostgreSQL</div>
+                      </div>
+                      
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center text-xs text-textMuted flex flex-col gap-1 items-center justify-center">
+                          <span>OIDC Authentication</span>
+                          <span class="text-primary font-bold text-center leading-none">↓</span>
+                          <span>Role-Based Admin Access</span>
+                          <span class="text-primary font-bold text-center leading-none">↓</span>
+                          <span>Match & Score Management</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="project-lessons mt-6 pt-4 border-t border-border/50 relative z-10">
+                      <p class="text-[11px] text-textMuted italic leading-relaxed text-center">"Building live score updates taught me how to balance data freshness with efficient client-side polling."</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -766,25 +931,64 @@
             </div>
 
             <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
-              <div
-                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
-                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-                <div class="relative z-10">
-                  <p class="eyebrow">Architecture Flow</p>
-                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React UI</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Zustand</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Prompt Engine</div>
-                    <div class="text-center text-primary font-bold">↓</div>
-                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Gemini API</div>
-                  </div>
+              <div class="glass-surface rounded-[2rem] p-6 sm:p-8 flex flex-col overflow-hidden relative border border-border/80 h-[550px] sm:h-[600px]">
+                
+                <div class="relative flex w-full max-w-[240px] mx-auto bg-surface/80 rounded-full p-1 border border-border/60 z-20 mb-6 shrink-0">
+                  <div class="absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-primary/20 border border-primary/30 rounded-full transition-transform duration-300 ease-out toggle-pill"></div>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-primary transition-colors toggle-btn" data-target="preview">Preview</button>
+                  <button class="relative w-1/2 py-2 text-xs font-bold text-textMuted transition-colors toggle-btn" data-target="architecture">Architecture</button>
                 </div>
 
-                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                  <p class="text-xs text-textMuted italic leading-relaxed">"Prompt engineering and dynamic UI generation
-                    highlighted the importance of balancing creativity with predictable user experiences."</p>
+                <div class="relative w-full h-full flex-grow">
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-100 pointer-events-auto preview-content flex items-center justify-center p-4">
+                    <div class="relative w-full h-full group project-carousel flex items-center justify-center">
+                      
+                      <!-- Phone Mockup -->
+                      <div class="relative w-[220px] sm:w-[240px] aspect-[9/19] bg-bg rounded-[2.5rem] overflow-hidden border-[6px] border-surface shadow-2xl shrink-0 z-10">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-surface rounded-b-xl z-20"></div>
+                        
+                        <div class="relative w-full h-full z-10 overflow-hidden">
+                          <div class="flex w-full h-full transition-transform duration-500 ease-out carousel-track">
+                            <img src="assets/pc-dashboard.webp" alt="Party Charades Dashboard" class="w-full h-full object-cover shrink-0">
+                            <img src="assets/pc-ingame.webp" alt="Party Charades In-Game" class="w-full h-full object-cover shrink-0">
+                            <img src="assets/pc-htp.webp" alt="Party Charades How to Play" class="w-full h-full object-cover shrink-0">
+                            <img src="assets/pc-aideck.webp" alt="Party Charades AI Deck" class="w-full h-full object-cover shrink-0">
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <!-- External Navigation Buttons -->
+                      <button class="carousel-prev absolute left-2 sm:left-10 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                      </button>
+                      <button class="carousel-next absolute right-2 sm:right-10 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface border border-border/50 text-textMain flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20 shadow-lg interactive-element pointer-events-auto hover:bg-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                      </button>
+
+                      <!-- External Dots -->
+                      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-2 z-20 carousel-dots pointer-events-auto"></div>
+                    </div>
+                  </div>
+
+                  <div class="absolute inset-0 transition-opacity duration-300 opacity-0 pointer-events-none architecture-content flex flex-col justify-between ">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent -z-10 rounded-xl"></div>
+                    <div class="relative z-10">
+                      <p class="eyebrow text-center w-full">Architecture Flow</p>
+                      <div class="mt-4 flex flex-col gap-2 text-sm text-textMain font-mono">
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">React UI</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">Zustand</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">Prompt Engine</div>
+                        <div class="text-center text-primary font-bold">↓</div>
+                        <div class="border border-border/60 bg-surface/80 rounded-xl p-2 sm:p-3 text-center">Gemini API</div>
+                      </div>
+                    </div>
+
+                    <div class="project-lessons mt-6 pt-4 border-t border-border/50 relative z-10">
+                      <p class="text-[11px] text-textMuted italic leading-relaxed text-center">"Prompt engineering and dynamic UI generation highlighted the importance of balancing creativity with predictable user experiences."</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
