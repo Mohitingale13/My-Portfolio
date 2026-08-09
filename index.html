@@ -92,7 +92,7 @@
             </p>
             <div class="reveal-text mt-10 flex flex-col gap-4 sm:flex-row">
               <a href="#p1" id="view-projects-btn"
-                class="rounded-full border border-primary/40 bg-primary px-7 py-3.5 text-sm font-medium text-bg hover:-translate-y-1 transition-transform">View
+                class="rounded-full border border-primary/40 bg-primary px-7 py-3.5 text-sm font-medium text-bg hover:-translate-y-1 transition-transform text-center">View
                 Projects</a>
 
               <div class="relative">
@@ -134,11 +134,21 @@
                 </div>
               </div>
             </div>
+
+            <!-- Scroll Indicator -->
+            <div id="scroll-indicator"
+              class="flex sm:absolute sm:bottom-8 sm:left-1/2 sm:-translate-x-1/2 flex-col items-center gap-2 opacity-0 pointer-events-none z-20 mt-12 sm:mt-0 w-full sm:w-auto">
+              <span class="text-sm tracking-[0.25em] uppercase text-textMuted font-mono font-medium">Scroll</span>
+              <div class="w-[2px] h-10 sm:h-12 bg-border relative overflow-hidden rounded-full">
+                <div class="absolute top-0 left-0 w-full h-full bg-primary animate-scroll-drop rounded-full"></div>
+              </div>
+            </div>
+
           </div>
 
           <!-- Right Side: Engineering Snapshot Stack -->
           <div
-            class="relative w-full h-[320px] sm:h-[400px] flex items-center justify-center mt-12 lg:mt-0 lg:justify-end perspective-1000">
+            class="relative w-full h-[380px] sm:h-[400px] flex items-center justify-center mt-12 lg:mt-0 lg:justify-end perspective-1000">
 
             <!-- Tight wrapper for arrows + stack -->
             <div class="relative flex items-center justify-center">
@@ -153,7 +163,7 @@
 
               <!-- Cards Container -->
               <div id="snap-stack"
-                class="relative w-[280px] sm:w-[420px] h-[320px] sm:h-[400px] rotate-2 sm:rotate-3 transition-transform">
+                class="relative w-[280px] sm:w-[420px] h-[380px] sm:h-[400px] rotate-2 sm:rotate-3 transition-transform">
                 <!-- Cards will be injected by JS -->
               </div>
 
@@ -166,15 +176,6 @@
               </button>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Scroll Indicator -->
-      <div id="scroll-indicator"
-        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 pointer-events-none z-20">
-        <span class="text-sm tracking-[0.25em] uppercase text-textMuted font-mono font-medium">Scroll</span>
-        <div class="w-[2px] h-10 sm:h-12 bg-border relative overflow-hidden rounded-full">
-          <div class="absolute top-0 left-0 w-full h-full bg-primary animate-scroll-drop rounded-full"></div>
         </div>
       </div>
     </section>
