@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg-color: #EAE1D0;
   --surface-color: #EFE8DB;
   --border-color: #CFC5B1;
@@ -132,4 +132,191 @@ h1, h2, h3, h4, h5, h6 {
 
 .animate-scroll-drop {
   animation: scrollDrop 1.8s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+
+/* --- Monte Carlo Widget Styles --- */
+:root{
+  --blueprint-900:#081B30;
+  --blueprint-800:#0D2848;
+  --blueprint-line:#2C5A8A;
+  --blueprint-line-soft:#1B3D63;
+  --paper:#EAF3FB;
+  --paper-dim:#9FB8CF;
+  --amber:#F2B84B;
+  --slate:#4E7AAE;
+  --focus:#7FD1D9;
+}
+
+.mc-root{
+  font-family:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  color:var(--paper);
+  display:flex;
+  justify-content:center;
+  padding:8px;
+}
+
+.mc-card{
+  position:relative;
+  width:100%;
+  max-width:380px;
+  background:
+    linear-gradient(var(--blueprint-line-soft) 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg, var(--blueprint-line-soft) 1px, transparent 1px) 0 0/24px 24px,
+    var(--blueprint-900);
+  border:1px solid var(--blueprint-line);
+  border-radius:2px;
+  padding:22px 22px 20px;
+}
+
+.mc-card::before,
+.mc-card::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  border:1.5px solid var(--paper-dim);
+  opacity:0.7;
+}
+.mc-card::before{
+  top:6px; left:6px;
+  border-right:none;
+  border-bottom:none;
+}
+.mc-card::after{
+  bottom:6px; right:6px;
+  border-left:none;
+  border-top:none;
+}
+
+.mc-eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px;
+  letter-spacing:0.14em;
+  color:var(--focus);
+  margin:0 0 6px;
+  text-transform:uppercase;
+}
+
+.mc-title{
+  font-size:17px;
+  font-weight:600;
+  margin:0 0 16px;
+  color:var(--paper);
+  letter-spacing:0.01em;
+}
+
+.mc-canvas-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  margin:0 auto 16px;
+  border:1px solid var(--blueprint-line);
+  background:rgba(8,27,48,0.4);
+}
+
+.mc-canvas-wrap canvas{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+.mc-readout{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.mc-stat{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  border-left:2px solid var(--blueprint-line);
+  padding-left:8px;
+}
+
+.mc-stat-label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:9.5px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--paper-dim);
+}
+
+.mc-stat-value{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:15px;
+  font-weight:500;
+  color:var(--amber);
+  font-variant-numeric:tabular-nums;
+}
+
+.mc-progress{
+  width:100%;
+  height:3px;
+  background:var(--blueprint-line-soft);
+  margin-bottom:16px;
+  overflow:hidden;
+}
+
+.mc-progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--focus);
+  transition:width 0.08s linear;
+}
+
+.mc-btn{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--blueprint-900);
+  background:var(--paper);
+  border:none;
+  padding:10px 16px;
+  width:100%;
+  cursor:pointer;
+  font-weight:600;
+  transition:background 0.15s ease, opacity 0.15s ease;
+}
+
+.mc-btn:hover{ background:var(--focus); }
+.mc-btn:disabled{ opacity:0.5; cursor:default; }
+
+.mc-btn:focus-visible,
+.mc-card *:focus-visible{
+  outline:2px solid var(--focus);
+  outline-offset:2px;
+}
+
+.mc-caption{
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--paper-dim);
+  margin:14px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .mc-progress-fill{ transition:none; }
+}
+
+/* --- Let's Connect Magnetic Buttons --- */
+.magnetic-btn {
+  transition: border-color 0.3s ease;
+}
+.magnetic-btn-wrapper:hover .magnetic-btn {
+  border-color: transparent;
+}
+.magnetic-fill {
+  width: 250px;
+  height: 250px;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.magnetic-btn-wrapper:hover .magnetic-fill {
+  transform: translate(-50%, -50%) scale(1.5);
 }

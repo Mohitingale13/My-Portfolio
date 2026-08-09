@@ -1,664 +1,1139 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohit Ingale | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Cinzel', 'serif'],
-              mono: ['Geist Mono', 'monospace'],
-            },
-            colors: {
-              bg: '#EAE1D0',
-              surface: '#EFE8DB',
-              border: '#CFC5B1',
-              primary: '#D45D3E',
-              secondary: '#439B9B',
-              textMain: '#111111',
-              textMuted: '#555555'
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohit Ingale | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cinzel', 'serif'],
+            mono: ['Geist Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#EAE1D0',
+            surface: '#EFE8DB',
+            border: '#CFC5B1',
+            primary: '#D45D3E',
+            secondary: '#439B9B',
+            textMain: '#111111',
+            textMuted: '#555555'
           }
         }
       }
-    </script>
+    }
+  </script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 </head>
-<body class="bg-bg text-textMain overflow-x-hidden antialiased">
-    <!-- Custom Cursor -->
-    <div id="cursor-dot" class="hidden md:block fixed top-0 left-0 w-2 h-2 bg-secondary rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 opacity-0"></div>
-    <div id="cursor-circle" class="hidden md:block fixed top-0 left-0 w-8 h-8 border-2 border-secondary rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 opacity-0"></div>
 
-    <!-- Intro Preloader -->
-    <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1C1C1C]">
-        <div class="relative flex flex-col items-center">
-            <h1 class="flex space-x-2 sm:space-x-3 text-xl sm:text-3xl md:text-5xl font-medium tracking-widest text-gray-100 uppercase" style="font-family: 'Cinzel', serif; letter-spacing: 0.15em;">
-                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Hi,</span></div>
-                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">I'm</span></div>
-                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Mohit</span></div>
-                <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Ingale</span></div>
+<body class="bg-bg text-textMain overflow-x-hidden antialiased">
+  <!-- Custom Cursor -->
+  <div id="cursor-dot"
+    class="fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 hidden sm:block opacity-0 mix-blend-difference"
+    style="background-color: #A74635;"></div>
+  <div id="cursor-circle"
+    class="fixed top-0 left-0 w-6 h-6 border-2 rounded-full pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 hidden sm:block transition-opacity duration-300 opacity-0 mix-blend-difference"
+    style="border-color: #A74635;"></div>
+
+  <!-- Intro Preloader -->
+  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1C1C1C]">
+    <div class="relative flex flex-col items-center">
+      <h1
+        class="flex space-x-2 sm:space-x-3 text-xl sm:text-3xl md:text-5xl font-medium tracking-widest text-gray-100 uppercase"
+        style="font-family: 'Cinzel', serif; letter-spacing: 0.15em;">
+        <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Hi,</span></div>
+        <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">I'm</span></div>
+        <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Mohit</span></div>
+        <div class="overflow-hidden"><span class="intro-word inline-block translate-y-[120%]">Ingale</span></div>
+      </h1>
+      <div id="intro-line" class="mt-4 h-[2px] w-32 sm:w-48 bg-primary origin-center scale-x-0"></div>
+    </div>
+  </div>
+
+
+  <div id="app" class="relative z-10 pointer-events-none">
+    <section id="hero-section" class="relative flex min-h-screen items-center">
+      <div class="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:px-16 pointer-events-auto">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
+          <div class="max-w-3xl">
+            <p class="eyebrow reveal-text">Hello, I'm</p>
+            <h1
+              class="hero-title reveal-text mt-6 text-5xl font-semibold leading-[0.95] text-textMain sm:text-6xl lg:text-8xl">
+              Mohit Ingale
             </h1>
-            <div id="intro-line" class="mt-4 h-[2px] w-32 sm:w-48 bg-primary origin-center scale-x-0"></div>
+            <div class="reveal-text mt-6 flex flex-col gap-3">
+              <div
+                class="inline-flex items-center gap-3 rounded-full border border-border/70 bg-surface/60 px-4 py-3 text-sm text-textMuted glass-panel w-fit">
+                <span
+                  class="flex h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_3px_rgba(212,93,62,0.8)] animate-pulse"></span>
+                <span class="font-medium text-textMain uppercase tracking-wider text-xs">Software Engineer</span>
+              </div>
+              <div
+                class="marquee-container rounded-full border border-border/70 bg-surface/60 px-4 py-2.5 text-xs text-textMuted glass-panel w-fit max-w-[280px] sm:max-w-md">
+                <div class="marquee-content uppercase tracking-widest font-mono">
+                  <span class="mx-4">Full-Stack</span> &bull; <span class="mx-4">AI</span> &bull; <span
+                    class="mx-4">Product Engineering</span> &bull; <span class="mx-4">Full-Stack</span> &bull; <span
+                    class="mx-4">AI</span> &bull; <span class="mx-4">Product Engineering</span>
+                </div>
+              </div>
+            </div>
+            <p class="reveal-text mt-8 max-w-2xl text-lg leading-8 text-textMuted sm:text-xl">
+              Building products people use. <br>Engineering systems that scale.
+            </p>
+            <div class="reveal-text mt-10 flex flex-col gap-4 sm:flex-row">
+              <a href="#p1" id="view-projects-btn"
+                class="rounded-full border border-primary/40 bg-primary px-7 py-3.5 text-sm font-medium text-bg hover:-translate-y-1 transition-transform">View
+                Projects</a>
+
+              <div class="relative">
+                <button id="resume-btn"
+                  class="interactive-element w-full sm:w-auto rounded-full border border-border bg-transparent px-7 py-3.5 text-sm font-medium text-textMain hover:bg-surface transition-colors">Resume</button>
+
+                <!-- Resume Popup -->
+                <div id="resume-popup"
+                  class="absolute left-0 top-0 w-72 glass-surface border border-border/70 rounded-3xl p-6 shadow-2xl opacity-0 pointer-events-none origin-top-left transition-all duration-300 transform scale-95 z-50">
+                  <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-semibold text-textMain">Resume</h3>
+                    <button id="close-resume-btn"
+                      class="interactive-element text-textMuted hover:text-textMain text-lg leading-none">&times;</button>
+                  </div>
+
+                  <p class="text-xs text-textMuted mb-5">Last Updated:<br><span class="text-textMain font-medium">August
+                      2026</span></p>
+
+                  <div class="mb-6">
+                    <p class="text-xs uppercase tracking-wider text-textMuted mb-3 font-semibold">Highlights</p>
+                    <ul class="space-y-2.5 text-sm text-textMain">
+                      <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 3 National
+                        Hackathons</li>
+                      <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> AI/ML
+                        Internship</li>
+                      <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 50+ Real Users
+                      </li>
+                      <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> Open Source
+                        Projects</li>
+                      <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 4 Production
+                        Projects</li>
+                    </ul>
+                  </div>
+
+                  <a href="assets/Mohit_Ingale_Master_Resume.pdf" download
+                    class="interactive-element w-full block text-center rounded-2xl bg-primary py-3 text-sm font-bold text-bg hover:opacity-90 transition-opacity">
+                    Download PDF
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Engineering Snapshot Stack -->
+          <div
+            class="relative w-full h-[320px] sm:h-[400px] flex items-center justify-center mt-12 lg:mt-0 lg:justify-end perspective-1000">
+
+            <!-- Tight wrapper for arrows + stack -->
+            <div class="relative flex items-center justify-center">
+              <!-- Navigation Arrows -->
+              <button id="snap-prev"
+                class="absolute -left-12 lg:-left-16 z-20 w-10 h-10 rounded-full border border-border/70 bg-surface/80 flex items-center justify-center text-textMain hover:bg-primary hover:text-bg hover:border-primary transition-colors shadow-lg interactive-element hidden sm:flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                  stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                </svg>
+              </button>
+
+              <!-- Cards Container -->
+              <div id="snap-stack"
+                class="relative w-[280px] sm:w-[420px] h-[320px] sm:h-[400px] rotate-2 sm:rotate-3 transition-transform">
+                <!-- Cards will be injected by JS -->
+              </div>
+
+              <button id="snap-next"
+                class="absolute -right-12 lg:-right-16 z-20 w-10 h-10 rounded-full border border-border/70 bg-surface/80 flex items-center justify-center text-textMain hover:bg-primary hover:text-bg hover:border-primary transition-colors shadow-lg interactive-element hidden sm:flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                  stroke="currentColor" class="w-5 h-5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div id="scroll-indicator"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 pointer-events-none z-20">
+        <span class="text-sm tracking-[0.25em] uppercase text-textMuted font-mono font-medium">Scroll</span>
+        <div class="w-[2px] h-10 sm:h-12 bg-border relative overflow-hidden rounded-full">
+          <div class="absolute top-0 left-0 w-full h-full bg-primary animate-scroll-drop rounded-full"></div>
+        </div>
+      </div>
+    </section>
+    <div id="projects-section">
+      <section id="p1"
+        class="project-destination relative flex min-h-screen items-center py-16 lg:py-8 pointer-events-none">
+        <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="project-content z-10 order-1 lg:order-2">
+              <p class="eyebrow p-reveal project-heading">01 — Project</p>
+              <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
+                MicroFlow ML Platform
+              </h2>
+              <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
+                Full-stack Machine Learning Operations (MLOps) platform featuring Hybrid RAG, SHAP Explainability, and
+                LLM-as-a-Judge evaluations.
+              </p>
+
+              <div class="p-reveal mt-6 lg:mt-5 grid grid-cols-2 gap-4">
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Hybrid</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">RAG Pipeline</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">SHAP</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Explainable AI</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">RAGAS</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">LLM Evaluation</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">pgvector</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Vector Database</p>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Hybrid
+                    RAG Search</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">SHAP
+                    Explainability</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">LLM-as-a-Judge</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Experiment
+                    Tracking</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-fastapi-plain text-sm colored"></i> FastAPI</span> <span
+                    class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-react-original text-sm colored"></i> React</span> <span
+                    class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Gemini
+                    AI</span> <span class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary">PostgreSQL (pgvector)</span> <span
+                    class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-docker-plain text-sm colored"></i> Docker</span> <span
+                    class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Render</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5 flex flex-wrap gap-4">
+                <a href="https://github.com/Mohitingale13/microflow-ml-platform" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">GitHub</a><a
+                  href="https://microflow-ml-platform.vercel.app" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">Demo
+                  Link</a>
+              </div>
+            </div>
+
+            <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
+              <div
+                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+                <div class="relative z-10">
+                  <p class="eyebrow">Architecture Flow</p>
+                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React / Vite UI
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">FastAPI +
+                      Gemini AI</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Hybrid RAG
+                      Engine</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Neon DB +
+                      pgvector</div>
+                  </div>
+                </div>
+
+                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
+                  <p class="text-xs text-textMuted italic leading-relaxed">"Integrating GenAI into an MLOps platform
+                    taught me the power of Hybrid RAG and how LLM-as-a-Judge evaluations can quantify qualitative AI
+                    responses."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 border-t border-textMuted/20"></div>`n
+      </section>
+
+
+      <section id="p2"
+        class="project-destination relative flex min-h-screen items-center py-16 lg:py-8 pointer-events-none">
+        <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="project-content z-10 order-1 lg:order-1">
+              <p class="eyebrow p-reveal project-heading">02 — Project</p>
+              <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
+                SHG Digital Record Platform
+              </h2>
+              <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
+                AI-powered bilingual governance and financial platform for Self Help Groups.
+              </p>
+
+              <div class="p-reveal mt-6 lg:mt-5 grid grid-cols-2 gap-4">
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">2</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Loan Systems</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">15+</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Modules</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">100+</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Screens</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">English + Marathi</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">AI Voice Assistant</p>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Voice
+                    Assistant</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Loan
+                    Engine</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Offline-first</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Digital
+                    Passbooks</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">PDF
+                    Reports</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Role
+                    Permissions</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-react-original text-sm colored"></i> React Native</span> <span
+                    class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Expo</span>
+                  <span class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary">Node.js</span> <span class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-postgresql-plain text-sm colored"></i> PostgreSQL</span> <span
+                    class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-supabase-plain text-sm colored"></i> Supabase</span>
+                  <span class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary">TypeScript</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5 flex flex-wrap gap-4">
+                <a href="https://github.com/Mohitingale13/SHG-Mobile" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">GitHub</a><a
+                  href="https://www.shg-dev.in" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">Live
+                  Link</a>
+              </div>
+            </div>
+
+            <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
+              <div
+                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+                <div class="relative z-10">
+                  <p class="eyebrow">Architecture Flow</p>
+                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React Native
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Express API
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostgreSQL /
+                      Supabase</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">AI Voice Layer
+                    </div>
+                  </div>
+                </div>
+
+                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
+                  <p class="text-xs text-textMuted italic leading-relaxed">"Designing immutable financial workflows
+                    taught
+                    me how to think beyond CRUD applications and build systems where data integrity is critical."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 border-t border-textMuted/20"></div>`n
+      </section>
+
+
+      <section id="p3"
+        class="project-destination relative flex min-h-screen items-center py-16 lg:py-8 pointer-events-none">
+        <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="project-content z-10 order-1 lg:order-2">
+              <p class="eyebrow p-reveal project-heading">03 — Project</p>
+              <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
+                SentinelFlow
+              </h2>
+              <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
+                AI-powered Traffic Operations Intelligence Platform.
+              </p>
+
+              <div class="p-reveal mt-6 lg:mt-5 grid grid-cols-2 gap-4">
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">8173</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Incident Records</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Machine Learning</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Core</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">GIS</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Mapping</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Real-time</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Dashboard</p>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Traffic
+                    Prediction</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Incident
+                    Detection</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Risk
+                    Analysis</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Maps</span><span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">AI
+                    Insights</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-python-plain text-sm colored"></i> Python</span> <span
+                    class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-fastapi-plain text-sm colored"></i> FastAPI</span>
+                  <span class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-react-original text-sm colored"></i> React</span>
+                  <span class="text-xs text-border">•</span> <span
+                    class="text-xs font-medium text-secondary">PostGIS</span> <span class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary">XGBoost</span> <span
+                    class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Random
+                    Forest</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5 flex flex-wrap gap-4">
+                <a href="https://github.com/Mohitingale13/SentinelFlow---Flipkart-Hackathon" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">GitHub</a><a
+                  href="https://drive.google.com/file/d/1m9QagTd8-wRCWHpJbDdoRAS6lhT0bvBP/view?usp=sharing"
+                  target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">Live
+                  Demo</a>
+              </div>
+            </div>
+
+            <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
+              <div
+                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+                <div class="relative z-10">
+                  <p class="eyebrow">Architecture Flow</p>
+                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React Frontend
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">FastAPI</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostGIS</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">XGBoost Models
+                    </div>
+                  </div>
+                </div>
+
+                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
+                  <p class="text-xs text-textMuted italic leading-relaxed">"Building predictive systems reinforced the
+                    importance of feature engineering and geospatial data over simply increasing model complexity."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 border-t border-textMuted/20"></div>`n
+      </section>
+
+
+      <section id="p4"
+        class="project-destination relative flex min-h-screen items-center py-16 lg:py-8 pointer-events-none">
+        <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="project-content z-10 order-1 lg:order-1">
+              <p class="eyebrow p-reveal project-heading">04 — Project</p>
+              <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
+                WorthIt
+              </h2>
+              <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
+                Privacy-first Chrome Extension that translates prices into hours of work.
+              </p>
+
+              <div class="p-reveal mt-6 lg:mt-5 grid grid-cols-2 gap-4">
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Local</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Privacy First</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Custom</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Salary Input</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">4+</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Shopping Sites</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Zero</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Sign-ups</p>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Price
+                    Translation</span>
+                  <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Amazon
+                    India</span>
+                  <span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Flipkart &
+                    Myntra</span>
+                  <span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Meesho</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-javascript-plain text-sm colored"></i> JavaScript</span> <span
+                    class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary">HTML/CSS</span> <span
+                    class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary">Chrome Extension API</span> <span
+                    class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary">DOM Manipulation</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5 flex flex-wrap gap-4">
+                <a href="https://github.com/Mohitingale13/WorthIt" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">GitHub</a>
+                <a href="https://github.com/Mohitingale13/WorthIt/releases" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">Download
+                  Release</a>
+              </div>
+            </div>
+
+            <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
+              <div
+                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+                <div class="relative z-10">
+                  <p class="eyebrow">Architecture Flow</p>
+                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Chrome Web
+                      Request</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Content Script
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Local Salary
+                      Data (Storage API)</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">DOM Mutation
+                      (Price Update)</div>
+                  </div>
+                </div>
+
+                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
+                  <p class="text-xs text-textMuted italic leading-relaxed">"Building this extension taught me how to
+                    interact seamlessly with dynamic DOMs on complex SPAs without compromising user privacy."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 border-t border-textMuted/20"></div>`n
+      </section>
+
+      <section id="p5"
+        class="project-destination relative flex min-h-screen items-center py-16 lg:py-8 pointer-events-none">
+        <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="project-content z-10 order-1 lg:order-2">
+              <p class="eyebrow p-reveal project-heading">05 — Project</p>
+              <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
+                Championship Streamer
+              </h2>
+              <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
+                Real-time tournament management platform.
+              </p>
+
+              <div class="p-reveal mt-6 lg:mt-5 grid grid-cols-2 gap-4">
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Live</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Score</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">5-second</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Polling</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Engine</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Tournament</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">100%</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Responsive</p>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Leaderboards</span>
+                  <span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Fixtures</span>
+                  <span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Statistics</span>
+                  <span
+                    class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Animations</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-react-original text-sm colored"></i> React</span> <span
+                    class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-nodejs-plain text-sm colored"></i> Node.js</span> <span
+                    class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary">WebSockets</span> <span
+                    class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary">Redis</span> <span
+                    class="text-xs text-border">•</span>
+                  <span class="text-xs font-medium text-secondary flex items-center gap-1.5"><i
+                      class="devicon-postgresql-plain text-sm colored"></i> PostgreSQL</span>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5 flex flex-wrap gap-4">
+                <a href="https://github.com/Mohitingale13/Championship-Streamer" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">GitHub</a>
+                <a href="https://championship-streamer.onrender.com/" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">Live
+                  Demo</a>
+              </div>
+            </div>
+
+            <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
+              <div
+                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+                <div class="relative z-10">
+                  <p class="eyebrow">Architecture Flow</p>
+                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React UI</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">WebSockets
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Node.js Redis
+                      Pub/Sub</div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">MongoDB</div>
+                  </div>
+                </div>
+
+                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
+                  <p class="text-xs text-textMuted italic leading-relaxed">"Optimizing real-time state synchronization
+                    improved my understanding of frontend performance and scalable UI architecture."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4/5 border-t border-textMuted/20"></div>`n
+      </section>
+
+      <section id="side-project"
+        class="project-destination relative flex min-h-screen items-center py-16 lg:py-8 pointer-events-none">
+        <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="project-content z-10 order-1 lg:order-1">
+              <p class="eyebrow p-reveal project-heading">Side Project</p>
+              <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
+                Party Charades
+              </h2>
+              <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
+                AI-powered party game with dynamic content generation.
+              </p>
+
+              <div class="p-reveal mt-6 lg:mt-5 grid grid-cols-2 gap-4">
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Gemini API</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Core</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Dynamic</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Decks</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">Modern</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">UI</p>
+                </div>
+                <div class="glass-surface rounded-2xl p-5">
+                  <p class="text-2xl sm:text-3xl font-semibold text-primary">100%</p>
+                  <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Responsive</p>
+                </div>
+              </div>
+
+              <div class="p-reveal mt-6 lg:mt-5 flex flex-wrap gap-4">
+                <a href="https://github.com/Mohitingale13/Party-Charades" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">GitHub</a>
+                <a href="https://party-charades.vercel.app" target="_blank"
+                  class="project-btn premium-btn interactive-element rounded-full bg-textMain px-8 py-3 text-sm font-bold tracking-wide text-bg text-center shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 inline-block pointer-events-auto">Play
+                  Now</a>
+              </div>
+            </div>
+
+            <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
+              <div
+                class="glass-surface rounded-[2rem] p-8 flex flex-col justify-between overflow-hidden relative border border-border/80">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+                <div class="relative z-10">
+                  <p class="eyebrow">Architecture Flow</p>
+                  <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Mobile App
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Zustand State
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Prompt Engine
+                    </div>
+                    <div class="text-center text-primary font-bold">↓</div>
+                    <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Gemini API
+                    </div>
+                  </div>
+                </div>
+
+                <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
+                  <p class="text-xs text-textMuted italic leading-relaxed">"Prompt engineering and dynamic UI generation
+                    highlighted the importance of balancing creativity with predictable user experiences."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-
-    <div id="app" class="relative z-10 pointer-events-none">
-        <section id="hero-section" class="relative flex min-h-screen items-center">
-            <div class="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 lg:px-16 pointer-events-auto">
-                <div class="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
-                    <div class="max-w-3xl">
-                        <p class="eyebrow reveal-text">Hello, I'm</p>
-                        <h1 class="hero-title reveal-text mt-6 text-5xl font-semibold leading-[0.95] text-textMain sm:text-6xl lg:text-8xl">
-                            Mohit Ingale
-                        </h1>
-                        <div class="reveal-text mt-6 flex flex-col gap-3">
-                            <div class="inline-flex items-center gap-3 rounded-full border border-border/70 bg-surface/60 px-4 py-3 text-sm text-textMuted glass-panel w-fit">
-                                <span class="flex h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_3px_rgba(212,93,62,0.8)] animate-pulse"></span>
-                                <span class="font-medium text-textMain uppercase tracking-wider text-xs">Software Engineer</span>
-                            </div>
-                            <div class="marquee-container rounded-full border border-border/70 bg-surface/60 px-4 py-2.5 text-xs text-textMuted glass-panel w-fit max-w-[280px] sm:max-w-md">
-                                <div class="marquee-content uppercase tracking-widest font-mono">
-                                    <span class="mx-4">Full-Stack</span> &bull; <span class="mx-4">AI</span> &bull; <span class="mx-4">Product Engineering</span> &bull; <span class="mx-4">Full-Stack</span> &bull; <span class="mx-4">AI</span> &bull; <span class="mx-4">Product Engineering</span>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="reveal-text mt-8 max-w-2xl text-lg leading-8 text-textMuted sm:text-xl">
-                            Building products people use. <br>Engineering systems that scale.
-                        </p>
-                        <div class="reveal-text mt-10 flex flex-col gap-4 sm:flex-row">
-                            <a href="#p1" id="view-projects-btn" class="rounded-full border border-primary/40 bg-primary px-7 py-3.5 text-sm font-medium text-bg hover:-translate-y-1 transition-transform">View Projects</a>
-                            
-                            <div class="relative">
-                                <button id="resume-btn" class="interactive-element w-full sm:w-auto rounded-full border border-border bg-transparent px-7 py-3.5 text-sm font-medium text-textMain hover:bg-surface transition-colors">Resume</button>
-                                
-                                <!-- Resume Popup -->
-                                <div id="resume-popup" class="absolute left-0 top-0 w-72 glass-surface border border-border/70 rounded-3xl p-6 shadow-2xl opacity-0 pointer-events-none origin-top-left transition-all duration-300 transform scale-95 z-50">
-                                    <div class="flex justify-between items-start mb-4">
-                                        <h3 class="text-xl font-semibold text-textMain">Resume</h3>
-                                        <button id="close-resume-btn" class="interactive-element text-textMuted hover:text-textMain text-lg leading-none">&times;</button>
-                                    </div>
-                                    
-                                    <p class="text-xs text-textMuted mb-5">Last Updated:<br><span class="text-textMain font-medium">August 2026</span></p>
-                                    
-                                    <div class="mb-6">
-                                        <p class="text-xs uppercase tracking-wider text-textMuted mb-3 font-semibold">Highlights</p>
-                                        <ul class="space-y-2.5 text-sm text-textMain">
-                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 3 National Hackathons</li>
-                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> AI/ML Internship</li>
-                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 50+ Real Users</li>
-                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> Open Source Projects</li>
-                                            <li class="flex items-center gap-2.5"><span class="text-primary font-bold">✓</span> 4 Production Projects</li>
-                                        </ul>
-                                    </div>
-                                    
-                                    <a href="assets/Mohit_Ingale_Master_Resume.pdf" download class="interactive-element w-full block text-center rounded-2xl bg-primary py-3 text-sm font-bold text-bg hover:opacity-90 transition-opacity">
-                                        Download PDF
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Side: Engineering Snapshot Stack -->
-                    <div class="relative w-full h-[320px] sm:h-[400px] flex items-center justify-center mt-12 lg:mt-0 lg:justify-end perspective-1000">
-                        
-                        <!-- Tight wrapper for arrows + stack -->
-                        <div class="relative flex items-center justify-center">
-                            <!-- Navigation Arrows -->
-                            <button id="snap-prev" class="absolute -left-12 lg:-left-16 z-20 w-10 h-10 rounded-full border border-border/70 bg-surface/80 flex items-center justify-center text-textMain hover:bg-primary hover:text-bg hover:border-primary transition-colors shadow-lg interactive-element hidden sm:flex">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
-                            </button>
-                            
-                            <!-- Cards Container -->
-                            <div id="snap-stack" class="relative w-[280px] sm:w-[420px] h-[220px] sm:h-[260px] rotate-2 sm:rotate-3 transition-transform">
-                                <!-- Cards will be injected by JS -->
-                            </div>
-
-                            <button id="snap-next" class="absolute -right-12 lg:-right-16 z-20 w-10 h-10 rounded-full border border-border/70 bg-surface/80 flex items-center justify-center text-textMain hover:bg-primary hover:text-bg hover:border-primary transition-colors shadow-lg interactive-element hidden sm:flex">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Scroll Indicator -->
-            <div id="scroll-indicator" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 pointer-events-none z-20">
-                <span class="text-sm tracking-[0.25em] uppercase text-textMuted font-mono font-medium">Scroll</span>
-                <div class="w-[2px] h-10 sm:h-12 bg-border relative overflow-hidden rounded-full">
-                    <div class="absolute top-0 left-0 w-full h-full bg-primary animate-scroll-drop rounded-full"></div>
-                </div>
-            </div>
-        </section>
-<div id="projects-section">
-    <section id="p1" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
-      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
+    <!-- Philosophy Section -->
+    <section id="philosophy-section" class="relative flex min-h-screen items-center py-16 lg:py-8 bg-[#283C44]">
+      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto z-10 p-reveal">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-1 lg:order-2">
-            <p class="eyebrow p-reveal project-heading">01 — Project</p>
-            <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
-              MicroFlow ML Platform
+
+          <!-- Text Content -->
+          <div class="text-left max-w-xl">
+            <h2 class="text-3xl font-light text-surface sm:text-4xl tracking-wide mb-8">
+              My Engineering Philosophy
             </h2>
-            <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
-              Full-stack Machine Learning Operations (MLOps) platform featuring Hybrid RAG, SHAP Explainability, and LLM-as-a-Judge evaluations.
+            <p class="text-lg leading-loose text-[#9FB8CF] font-serif">
+              "I don't build projects just to fill a portfolio. I build software that answers a real question or solves
+              a real problem. My focus is on understanding the system first—how data flows, how components interact, and
+              where things can fail—before writing code. Whether it's a browser extension, an AI platform, or a mobile
+              app, I like taking ideas from architecture to deployment and shipping products that people actually use."
             </p>
+          </div>
 
-            <div class="p-reveal mt-10 grid grid-cols-2 gap-4">
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Hybrid</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">RAG Pipeline</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">SHAP</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Explainable AI</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">RAGAS</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">LLM Evaluation</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">pgvector</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Vector Database</p>
-              </div>
-            </div>
+          <!-- Monte Carlo Widget -->
+          <div class="mc-root w-full flex justify-center lg:justify-end">
+            <div class="mc-card" id="mcCard">
+              <p class="mc-eyebrow">Fig. 01 — Monte Carlo Method</p>
+              <h3 class="mc-title">Estimating &pi; by random sampling</h3>
 
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Hybrid RAG Search</span><span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">SHAP Explainability</span><span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">LLM-as-a-Judge</span><span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Experiment Tracking</span>
+              <div class="mc-canvas-wrap">
+                <canvas id="mcCanvas" width="600" height="600" role="img"
+                  aria-label="Canvas showing random points landing inside or outside a circle to estimate pi"></canvas>
               </div>
-            </div>
 
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
-              <div class="flex flex-wrap gap-2 items-center">
-                <span class="text-xs font-medium text-secondary">FastAPI</span> <span class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">React</span> <span class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Gemini AI</span> <span class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">PostgreSQL (pgvector)</span> <span class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Docker</span> <span class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Render</span>
+              <div class="mc-readout">
+                <div class="mc-stat">
+                  <span class="mc-stat-label">&pi; estimate</span>
+                  <span class="mc-stat-value" id="piValue">—</span>
+                </div>
+                <div class="mc-stat">
+                  <span class="mc-stat-label">samples</span>
+                  <span class="mc-stat-value" id="nValue">0</span>
+                </div>
+                <div class="mc-stat">
+                  <span class="mc-stat-label">error</span>
+                  <span class="mc-stat-value" id="errValue">—</span>
+                </div>
               </div>
-            </div>
 
-            <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/microflow-ml-platform" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a href="https://microflow-ml-platform.vercel.app" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Demo Link</a>
+              <div class="mc-progress">
+                <div class="mc-progress-fill" id="progressFill"></div>
+              </div>
+
+              <button class="mc-btn interactive-element" id="runBtn" type="button">Run simulation</button>
+
+              <p class="mc-caption">10,000 random points, one rule — inside the circle or outside it. No formula, no
+                shortcuts. Just samples, checked one at a time, converging on an answer. That's the whole method, and
+                it's the same one I use on real systems: understand the model first, then let the data prove it.</p>
             </div>
           </div>
 
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
-            <div
-              class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
-              <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-              <div class="relative z-10">
-                <p class="eyebrow">Architecture Flow</p>
-                <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React / Vite UI</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">FastAPI + Gemini AI</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Hybrid RAG Engine</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Neon DB + pgvector</div>
-                </div>
-              </div>
+        </div>
+      </div>
+    </section>
 
-              <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Integrating GenAI into an MLOps platform taught me the power of Hybrid RAG and how LLM-as-a-Judge evaluations can quantify qualitative AI responses."</p>
+    <!-- Tech Stack Section -->
+    <section id="tech-stack-section"
+      class="relative flex min-h-screen items-center py-16 lg:py-8 bg-bg overflow-hidden">
+
+      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto z-10 p-reveal">
+        <div class="mb-16 text-center max-w-3xl mx-auto">
+          <h2 class="text-3xl font-light text-textMain sm:text-4xl tracking-wide mb-4">
+            Tech Stack
+          </h2>
+          <p class="text-lg text-textMuted font-serif">
+            Technologies I use to build production-ready software.
+          </p>
+        </div>
+
+        <!-- Bento Box Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
+
+          <!-- Languages -->
+          <div
+            class="tech-card glass-surface rounded-3xl p-8 border border-border/50 hover:border-primary/50 transition-colors duration-500 flex flex-col justify-between group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-surface/80 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
               </div>
+              <h3 class="text-xl font-medium text-textMain mb-4">Languages</h3>
             </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-python-plain text-sm colored"></i> Python</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-typescript-plain text-sm colored"></i> TypeScript</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-javascript-plain text-sm colored"></i> JavaScript</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-azuresqldatabase-plain text-sm colored"></i> SQL</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-java-plain text-sm colored"></i> Java</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-c-plain text-sm colored"></i> C</span>
+            </div>
+          </div>
+
+          <!-- AI & ML -->
+          <div
+            class="tech-card glass-surface rounded-3xl p-8 border border-border/50 hover:border-primary/50 transition-colors duration-500 flex flex-col justify-between group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-surface/80 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                  </path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-medium text-textMain mb-4">AI & Machine Learning</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 relative z-10">
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm">LLM
+                Applications</span>
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm">RAG</span>
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm">XGBoost</span>
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm">Random
+                Forest</span>
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm flex items-center gap-1.5"><i
+                  class="devicon-pytorch-original text-sm colored"></i> PyTorch</span>
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm flex items-center gap-1.5"><i
+                  class="devicon-opencv-plain text-sm colored"></i> OpenCV</span>
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm">YOLOv8</span>
+              <span
+                class="px-4 py-1.5 text-sm font-medium bg-surface/80 text-textMain border border-border/30 rounded-full backdrop-blur-sm shadow-sm">SHAP</span>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div
+            class="tech-card glass-surface rounded-3xl p-8 border border-border/50 hover:border-primary/50 transition-colors duration-500 flex flex-col justify-between group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-surface/80 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+                  </path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-medium text-textMain mb-4">Frontend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-react-original text-sm colored"></i> React</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-react-original text-sm colored"></i> React Native</span>
+              <span class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full">Expo</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-tailwindcss-original text-sm colored"></i> Tailwind CSS</span>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div
+            class="tech-card glass-surface rounded-3xl p-8 border border-border/50 hover:border-primary/50 transition-colors duration-500 flex flex-col justify-between group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-surface/80 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01">
+                  </path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-medium text-textMain mb-4">Backend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-fastapi-plain text-sm colored"></i> FastAPI</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-nodejs-plain text-sm colored"></i> Node.js</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-express-original text-sm colored"></i> Express.js</span>
+              <span class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full">REST APIs</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-sqlalchemy-plain text-sm colored"></i> SQLAlchemy</span>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div
+            class="tech-card glass-surface rounded-3xl p-8 border border-border/50 hover:border-primary/50 transition-colors duration-500 flex flex-col justify-between group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-surface/80 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4">
+                  </path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-medium text-textMain mb-4">Databases</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-postgresql-plain text-sm colored"></i> PostgreSQL</span>
+              <span class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full">pgvector</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-mongodb-plain text-sm colored"></i> MongoDB</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-supabase-plain text-sm colored"></i> Supabase</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-firebase-plain text-sm colored"></i> Firestore</span>
+            </div>
+          </div>
+
+          <!-- DevOps & Tools -->
+          <div
+            class="tech-card glass-surface rounded-3xl p-8 border border-border/50 hover:border-primary/50 transition-colors duration-500 flex flex-col justify-between group">
+            <div>
+              <div
+                class="w-12 h-12 rounded-2xl bg-surface/80 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform duration-500">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                  </path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-medium text-textMain mb-4">DevOps & Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-docker-plain text-sm colored"></i> Docker</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-git-plain text-sm colored"></i> Git</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-github-original text-sm colored"></i> GitHub</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-amazonwebservices-original-wordmark text-sm colored"></i> AWS EC2</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-linux-plain text-sm colored"></i> Linux</span>
+              <span
+                class="px-3 py-1 text-xs font-medium bg-surface text-textMuted rounded-full flex items-center gap-1.5"><i
+                  class="devicon-postman-plain text-sm colored"></i> Postman</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Let's Connect Section -->
+    <section id="lets-connect" class="relative pt-0 pb-8 bg-bg flex flex-col items-center z-[999] mt-16">
+      <style>
+        .magnetic-btn {
+          transition: border-color 0.3s ease;
+        }
+
+        .magnetic-btn-wrapper:hover .magnetic-btn {
+          border-color: transparent !important;
+        }
+
+        .magnetic-fill {
+          width: 100%;
+          height: 100%;
+          left: 0;
+          top: 0;
+          transform-origin: top;
+          transform: scaleY(0);
+          transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .magnetic-btn-wrapper:hover .magnetic-fill {
+          transform: scaleY(1);
+        }
+      </style>
+      <!-- Dashed divider leaving 10% on both sides -->
+      <div class="w-4/5 border-t border-dashed border-textMuted/50 mb-12"></div>
+
+      <div class="text-center px-4">
+        <h2 class="text-6xl sm:text-7xl lg:text-8xl font-serif text-textMain mb-6">
+          Let's Connect
+        </h2>
+        <p class="text-lg text-textMuted max-w-2xl mx-auto mb-16 font-serif">
+          I'm always up for a conversation about software engineering, AI, product ideas, open source, or opportunities
+          to build something meaningful together.
+        </p>
+
+        <!-- Magnetic Buttons -->
+        <div class="flex flex-wrap justify-center gap-6">
+          <div class="magnetic-btn-wrapper inline-block p-4 relative z-[999] group cursor-pointer"
+            onclick="window.open('https://www.linkedin.com/in/mohitpingale', '_blank')">
+            <a href="https://www.linkedin.com/in/mohitpingale" target="_blank" rel="noopener noreferrer"
+              class="magnetic-btn interactive-element px-10 py-4 border border-textMain flex items-center justify-center overflow-hidden relative block">
+              <span
+                class="magnetic-text relative z-10 text-sm font-medium text-textMain group-hover:text-bg tracking-widest uppercase transition-colors duration-500 pointer-events-none">LINKEDIN
+                &rarr;</span>
+              <div class="magnetic-fill absolute bg-textMain pointer-events-none z-0"></div>
+            </a>
+          </div>
+          <div class="magnetic-btn-wrapper inline-block p-4 relative z-[999] group cursor-pointer"
+            onclick="window.open('https://github.com/Mohitingale13', '_blank')">
+            <a href="https://github.com/Mohitingale13" target="_blank" rel="noopener noreferrer"
+              class="magnetic-btn interactive-element px-10 py-4 border border-textMain flex items-center justify-center overflow-hidden relative block">
+              <span
+                class="magnetic-text relative z-10 text-sm font-medium text-textMain group-hover:text-bg tracking-widest uppercase transition-colors duration-500 pointer-events-none">GITHUB
+                &rarr;</span>
+              <div class="magnetic-fill absolute bg-textMain pointer-events-none z-0"></div>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-
-<section id="p2" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
-      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-1 lg:order-1">
-            <p class="eyebrow p-reveal project-heading">02 — Project</p>
-            <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
-              SHG Digital Record Platform
-            </h2>
-            <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
-              AI-powered bilingual governance and financial platform for Self Help Groups.
-            </p>
-
-            <div class="p-reveal mt-10 grid grid-cols-2 gap-4">
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">2</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Loan Systems</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">15+</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Modules</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">100+</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Screens</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">English + Marathi</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">AI Voice Assistant</p>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Voice
-                  Assistant</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Loan
-                  Engine</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Offline-first</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Digital
-                  Passbooks</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">PDF
-                  Reports</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Role
-                  Permissions</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
-              <div class="flex flex-wrap gap-2 items-center">
-                <span class="text-xs font-medium text-secondary">React Native</span> <span
-                  class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Expo</span>
-                <span class="text-xs text-border">•</span> <span
-                  class="text-xs font-medium text-secondary">Node.js</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">PostgreSQL</span> <span
-                  class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Supabase</span>
-                <span class="text-xs text-border">•</span> <span
-                  class="text-xs font-medium text-secondary">TypeScript</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/SHG-Mobile" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a
-                href="https://www.shg-dev.in" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Live Link</a>
-            </div>
-          </div>
-
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
-            <div
-              class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
-              <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-              <div class="relative z-10">
-                <p class="eyebrow">Architecture Flow</p>
-                <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React Native
-                  </div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Express API</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostgreSQL /
-                    Supabase</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">AI Voice Layer
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Designing immutable financial workflows taught
-                  me how to think beyond CRUD applications and build systems where data integrity is critical."</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-<section id="p3" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
-      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-1 lg:order-2">
-            <p class="eyebrow p-reveal project-heading">03 — Project</p>
-            <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
-              SentinelFlow
-            </h2>
-            <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
-              AI-powered Traffic Operations Intelligence Platform.
-            </p>
-
-            <div class="p-reveal mt-10 grid grid-cols-2 gap-4">
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">8173</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Incident Records</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Machine Learning</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Core</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">GIS</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Mapping</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Real-time</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Dashboard</p>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Traffic
-                  Prediction</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Incident
-                  Detection</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Risk
-                  Analysis</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Maps</span><span
-                  class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">AI
-                  Insights</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
-              <div class="flex flex-wrap gap-2 items-center">
-                <span class="text-xs font-medium text-secondary">Python</span> <span
-                  class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">FastAPI</span>
-                <span class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">React</span>
-                <span class="text-xs text-border">•</span> <span
-                  class="text-xs font-medium text-secondary">PostGIS</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">XGBoost</span> <span
-                  class="text-xs text-border">•</span> <span class="text-xs font-medium text-secondary">Random
-                  Forest</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/SentinelFlow---Flipkart-Hackathon" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a><a
-                href="https://drive.google.com/file/d/1m9QagTd8-wRCWHpJbDdoRAS6lhT0bvBP/view?usp=sharing" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Live
-                Demo</a>
-            </div>
-          </div>
-
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
-            <div
-              class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
-              <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-              <div class="relative z-10">
-                <p class="eyebrow">Architecture Flow</p>
-                <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React Frontend
-                  </div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">FastAPI</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">PostGIS</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">XGBoost Models
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Building predictive systems reinforced the
-                  importance of feature engineering and geospatial data over simply increasing model complexity."</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-<section id="p4" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
-      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-1 lg:order-1">
-            <p class="eyebrow p-reveal project-heading">04 — Project</p>
-            <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
-              WorthIt
-            </h2>
-            <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
-              Privacy-first Chrome Extension that translates prices into hours of work.
-            </p>
-
-            <div class="p-reveal mt-10 grid grid-cols-2 gap-4">
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Local</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Privacy First</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Custom</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Salary Input</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">4+</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Shopping Sites</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Zero</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Sign-ups</p>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Price Translation</span>
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Amazon India</span>
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Flipkart & Myntra</span>
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Meesho</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
-              <div class="flex flex-wrap gap-2 items-center">
-                <span class="text-xs font-medium text-secondary">JavaScript</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">HTML/CSS</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">Chrome Extension API</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">DOM Manipulation</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/WorthIt" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a>
-              <a href="https://github.com/Mohitingale13/WorthIt/releases" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Download Release</a>
-            </div>
-          </div>
-
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
-            <div
-              class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
-              <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-              <div class="relative z-10">
-                <p class="eyebrow">Architecture Flow</p>
-                <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Chrome Web Request</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Content Script</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Local Salary Data (Storage API)</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">DOM Mutation (Price Update)</div>
-                </div>
-              </div>
-
-              <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Building this extension taught me how to interact seamlessly with dynamic DOMs on complex SPAs without compromising user privacy."</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="p5" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
-      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-1 lg:order-2">
-            <p class="eyebrow p-reveal project-heading">05 — Project</p>
-            <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
-              Championship Streamer
-            </h2>
-            <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
-              Real-time tournament management platform.
-            </p>
-
-            <div class="p-reveal mt-10 grid grid-cols-2 gap-4">
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Live</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Score</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">5-second</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Polling</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Engine</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Tournament</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">100%</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Responsive</p>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Core Features</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Leaderboards</span>
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Fixtures</span>
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Statistics</span>
-                <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-textMain">Animations</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10">
-              <p class="text-[10px] uppercase tracking-[0.2em] text-textMuted mb-4">Tech Stack</p>
-              <div class="flex flex-wrap gap-2 items-center">
-                <span class="text-xs font-medium text-secondary">React</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">Node.js</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">WebSockets</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">Redis</span> <span class="text-xs text-border">•</span>
-                <span class="text-xs font-medium text-secondary">PostgreSQL</span>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/Championship-Streamer" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a>
-              <a href="https://championship-streamer.onrender.com/" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Live Demo</a>
-            </div>
-          </div>
-
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-1">
-            <div class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
-              <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-              <div class="relative z-10">
-                <p class="eyebrow">Architecture Flow</p>
-                <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">React UI</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">WebSockets</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Node.js Redis Pub/Sub</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">MongoDB</div>
-                </div>
-              </div>
-
-              <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Optimizing real-time state synchronization improved my understanding of frontend performance and scalable UI architecture."</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="side-project" class="project-destination relative flex min-h-screen items-center py-24 pointer-events-none">
-      <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16 pointer-events-auto">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div class="project-content z-10 order-1 lg:order-1">
-            <p class="eyebrow p-reveal project-heading">Side Project</p>
-            <h2 class="p-reveal mt-4 text-4xl font-bold leading-tight text-textMain sm:text-5xl lg:text-6xl">
-              Party Charades
-            </h2>
-            <p class="p-reveal mt-6 text-lg text-textMuted leading-relaxed">
-              AI-powered party game with dynamic content generation.
-            </p>
-
-            <div class="p-reveal mt-10 grid grid-cols-2 gap-4">
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Gemini API</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Core</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Dynamic</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Decks</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">Modern</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">UI</p>
-              </div>
-              <div class="glass-surface rounded-2xl p-5">
-                <p class="text-2xl sm:text-3xl font-semibold text-primary">100%</p>
-                <p class="mt-1 text-[10px] sm:text-xs text-textMuted uppercase tracking-wider">Responsive</p>
-              </div>
-            </div>
-
-            <div class="p-reveal mt-10 flex flex-wrap gap-4">
-              <a href="https://github.com/Mohitingale13/Party-Charades" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">GitHub</a>
-              <a href="https://party-charades.vercel.app" target="_blank"
-                class="premium-btn interactive-element rounded-full border border-border bg-transparent hover:bg-surface px-6 py-2.5 text-sm font-medium text-textMain text-center">Play Now</a>
-            </div>
-          </div>
-
-          <div class="project-visuals relative z-10 w-full mb-10 lg:mb-0 p-reveal order-2 lg:order-2">
-            <div class="glass-surface rounded-[2rem] p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden relative border border-border/80">
-              <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
-              <div class="relative z-10">
-                <p class="eyebrow">Architecture Flow</p>
-                <div class="mt-8 flex flex-col gap-3 text-sm text-textMain font-mono">
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Mobile App</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Zustand State</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Prompt Engine</div>
-                  <div class="text-center text-primary font-bold">↓</div>
-                  <div class="border border-border/60 bg-surface/80 rounded-xl p-3 sm:p-4 text-center">Gemini API</div>
-                </div>
-              </div>
-
-              <div class="project-lessons mt-8 pt-6 border-t border-border/50 relative z-10">
-                <p class="text-xs text-textMuted italic leading-relaxed">"Prompt engineering and dynamic UI generation highlighted the importance of balancing creativity with predictable user experiences."</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-</div>
-
-    <section id="contact-destination" class="relative flex min-h-screen items-center py-24 justify-center pointer-events-none">
+    <section id="contact-destination" class="relative flex items-center pt-24 pb-16 justify-center pointer-events-none">
       <div class="text-center pointer-events-auto z-10 p-reveal">
         <h2 class="text-3xl font-light text-textMain sm:text-4xl tracking-wide">
           Ready for the Next Journey
         </h2>
-        <div class="mt-8 px-8 py-6 glass-surface rounded-3xl border border-primary/30 shadow-[0_0_40px_rgba(212,93,62,0.1)] inline-block">
-             <p class="text-lg text-primary font-mono tracking-wider" id="final-message">
+        <div
+          class="mt-8 px-8 py-6 glass-surface rounded-3xl border border-primary/30 shadow-[0_0_40px_rgba(212,93,62,0.1)] inline-block">
+          <p class="text-lg text-primary font-mono tracking-wider" id="final-message">
             > Let's build something meaningful together.
           </p>
         </div>
@@ -681,11 +1156,14 @@
                 </div>
                 <div>
                   <label for="email" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Email</label>
-                  <input type="email" id="email" name="email" required class="contact-input" placeholder="you@example.com">
+                  <input type="email" id="email" name="email" required class="contact-input"
+                    placeholder="you@example.com">
                 </div>
                 <div>
-                  <label for="message" class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Message</label>
-                  <textarea id="message" name="message" required rows="3" class="contact-input resize-none" placeholder="What's on your mind?"></textarea>
+                  <label for="message"
+                    class="block text-xs uppercase tracking-wider text-textMuted mb-1.5">Message</label>
+                  <textarea id="message" name="message" required rows="3" class="contact-input resize-none"
+                    placeholder="What's on your mind?"></textarea>
                 </div>
               </div>
 
@@ -709,12 +1187,24 @@
       </div>
     </section>
 
+    <!-- Footer -->
+    <footer class="w-full relative z-30 pb-8 pt-8 mt-8">
+      <!-- Differentiating Line -->
+      <div class="w-4/5 mx-auto border-t border-textMuted/20 mb-8"></div>
+      <div class="text-center text-textMuted text-sm tracking-wider uppercase font-medium">
+        © Mohit Ingale
+      </div>
+    </footer>
+
   </div>
 
   <!-- Flight Path Plane SVG -->
-  <div id="plane-follower" class="absolute top-0 left-0 w-8 h-8 sm:w-10 sm:h-10 pointer-events-none z-40 origin-center" style="opacity: 1;">
-    <svg id="plane-inner" class="w-full h-full text-black origin-center transition-transform duration-300 drop-shadow-xl" style="transform: rotate(45deg);" viewBox="0 0 512 512" fill="currentColor">
-      <path d="M496 16L15.88 208 195 289 448 64 223 317l81 179L496 16z"/>
+  <div id="plane-follower" class="absolute top-0 left-0 w-8 h-8 sm:w-10 sm:h-10 pointer-events-none z-40 origin-center"
+    style="opacity: 1;">
+    <svg id="plane-inner"
+      class="w-full h-full text-black origin-center transition-transform duration-300 drop-shadow-xl"
+      style="transform: rotate(45deg);" viewBox="0 0 512 512" fill="currentColor">
+      <path d="M496 16L15.88 208 195 289 448 64 223 317l81 179L496 16z" />
     </svg>
   </div>
 
@@ -751,4 +1241,5 @@
   <!-- Vite Entry Point -->
   <script type="module" src="/src/js/main.js"></script>
 </body>
+
 </html>

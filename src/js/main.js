@@ -116,26 +116,42 @@ if (cursorDot && cursorCircle) {
     const interactives = document.querySelectorAll('a, button, .interactive-element, .contact-input');
     interactives.forEach(el => {
         el.addEventListener('mouseenter', () => {
-            // Expand circle, add thick dark border and translucent fill
-            gsap.to(cursorCircle, { 
-                scale: 2.2, 
-                backgroundColor: "rgba(17, 17, 17, 0.1)", 
-                borderColor: "#111111", 
-                borderWidth: "3px",
+            // Expand circle, add thick dark border and translucent fill (temporarily disable mix-blend-mode for original effect)
+            const isMagnetic = el.classList.contains('magnetic-btn');
+            const isProjectBtn = el.classList.contains('project-btn');
+            const isInverting = true; // Apply the transparent inverting effect to all buttons!
+            gsap.to(cursorCircle, {
+                scale: 2.8,
+                backgroundColor: isInverting ? "transparent" : "rgba(17, 17, 17, 0.1)",
+                borderColor: isInverting ? "#ffffff" : "#111111",
+                borderWidth: isInverting ? "2px" : "2px", // Slightly thicker for the pure inversion ring
+                mixBlendMode: isInverting ? "difference" : "normal",
                 duration: 0.3,
                 ease: "back.out(1.5)"
             });
+            // Keep dot visible but reset blend mode so it doesn't invert
+            gsap.to(cursorDot, {
+                mixBlendMode: "normal",
+                backgroundColor: el.classList.contains('magnetic-btn') ? "#8B0000" : "#439B9B",
+                duration: 0.3
+            });
         });
         el.addEventListener('mouseleave', () => {
-            // Revert to original teal ring
-            gsap.to(cursorCircle, { 
-                scale: 1, 
-                backgroundColor: "rgba(17, 17, 17, 0)", 
-                borderColor: "#439B9B", 
+            // Revert to original ring
+            gsap.to(cursorCircle, {
+                scale: 1,
+                backgroundColor: "rgba(17, 17, 17, 0)",
+                borderColor: "#A74635",
                 borderWidth: "2px",
+                mixBlendMode: "difference",
                 duration: 0.3,
                 ease: "power2.out",
-                clearProps: "backgroundColor" // Cleans up inline background
+                clearProps: "backgroundColor"
+            });
+            gsap.to(cursorDot, {
+                mixBlendMode: "difference",
+                backgroundColor: "#A74635",
+                duration: 0.3
             });
         });
     });
@@ -169,19 +185,15 @@ if (openContactBtn && contactFormContainer && cancelContactBtn) {
             onStart: () => {
                 contactFormContainer.style.pointerEvents = 'auto';
 
-                // Auto-scroll if the form extends below the viewport
+                // Auto-scroll directly to the form so it is fully visible
                 setTimeout(() => {
-                    const rect = contactFormContainer.getBoundingClientRect();
-                    const paddingBottom = 40;
-                    if (rect.bottom > window.innerHeight) {
-                        const scrollAmount = rect.bottom - window.innerHeight + paddingBottom;
-                        if (typeof lenis !== 'undefined') {
-                            lenis.scrollTo(window.scrollY + scrollAmount, { duration: 0.8 });
-                        } else {
-                            window.scrollBy({ top: scrollAmount, behavior: 'smooth' });
-                        }
+                    if (typeof lenis !== 'undefined') {
+                        lenis.resize(); // Force recalculation of document height
+                        lenis.scrollTo(contactFormContainer, { duration: 1.2, offset: -50 });
+                    } else {
+                        contactFormContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
-                }, 50);
+                }, 100);
             }
         });
     });
@@ -359,34 +371,34 @@ if (resumeBtn && closeResumeBtn && resumePopup) {
 // --- Engineering Snapshot Stacked Carousel ---
 const statusCardsData = [
     {
+        title: "About Me",
+        entity: "Army Brat -> Software Engineer",
+        copy: "An army brat stepping into the corporate world with a curiosity for how things work. I enjoy understanding systems before building them, and turning ideas into products that solve real problems. Whether it's AI, full-stack software, or browser extensions, I'm happiest when I'm shipping something people can actually use.",
+        badge: "About"
+    },
+    {
         title: "Currently Building",
-        entity: "MicroFlow<br>🧠",
-        copy: "ML experimentation platform with AI-powered analysis, RAG, and model interpretability.",
-        badge: "Active"
+        entity: "MicroFlow",
+        copy: "Building an ML experimentation platform with experiment tracking, AI-assisted analysis, explainability, and reproducible pipelines.\n\nCurrent Focus\n• RAG\n• SHAP\n• FastAPI",
+        badge: "Building"
     },
     {
         title: "Achievements",
         entity: "3× National Hackathon Winner",
-        copy: "Also qualified for Flipkart Grid Round 2 and won a national Prompt Engineering competition.",
-        badge: "Recognized"
+        copy: "Highlights\n• Flipkart Grid Round 2\n• National Prompt Engineering Winner\n• Built production-ready solutions under tight deadlines.",
+        badge: "Recognition"
     },
     {
         title: "Impact",
-        entity: "50+ Active Users<br>🚀",
-        copy: "SHG platform adopted by five Self Help Groups across rural Maharashtra.",
-        badge: "Real Users"
+        entity: "SHG Digital Record Platform",
+        copy: "• 5 Self Help Groups\n• 50+ Active Users\n• English & Marathi\n• AI-powered workflows",
+        badge: "Impact"
     },
     {
         title: "Open Source",
-        entity: "WorthIt<br>🛍️",
-        copy: "Privacy-first Chrome extension that transforms online prices into hours of work across major Indian e-commerce sites.",
+        entity: "WorthIt",
+        copy: "Privacy-first Chrome extension that helps users see the real cost of purchases by converting prices into hours and days of work. Supports Amazon, Flipkart, Myntra, and Meesho.",
         badge: "Open Source"
-    },
-    {
-        title: "Shipped Products",
-        entity: "4 Production Projects<br>💻",
-        copy: "Built and deployed software spanning AI platforms, browser extensions, mobile apps, and real-time systems.",
-        badge: "Live"
     }
 ];
 
@@ -398,7 +410,7 @@ if (snapStack) {
     // Generate Cards
     statusCardsData.forEach((data, index) => {
         const card = document.createElement('div');
-        card.className = "snap-card absolute inset-0 glass-surface border border-border/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-between cursor-pointer";
+        card.className = "snap-card absolute inset-0 glass-surface border border-border/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-center cursor-pointer";
         card.innerHTML = `
             <div>
                 <div class="flex justify-between items-start mb-3 sm:mb-4">
@@ -407,7 +419,7 @@ if (snapStack) {
                 </div>
                 <h3 class="text-xl sm:text-2xl font-bold text-textMain leading-tight uppercase mt-2" style="font-family: 'Cinzel', serif;">${data.entity}</h3>
             </div>
-            <p class="text-[11px] sm:text-[13px] text-textMuted leading-relaxed mt-4 uppercase tracking-wider font-medium" style="font-family: 'Cinzel', serif;">${data.copy}</p>
+            <p class="whitespace-pre-line text-[11px] sm:text-[13px] text-textMuted leading-relaxed mt-4 uppercase tracking-wider font-medium" style="font-family: 'Cinzel', serif;">${data.copy}</p>
         `;
         snapStack.appendChild(card);
     });
@@ -417,22 +429,30 @@ if (snapStack) {
     const totalCards = cards.length;
     let autoPlayTimer;
 
-    function updateStack() {
+    function updateStack(direction = 1) {
         cards.forEach((card, i) => {
             let diff = (i - currentIndex + totalCards) % totalCards;
 
             if (diff === 0) {
                 // Front card: Active and fully visible
-                gsap.to(card, {
-                    x: 0,
-                    y: 0,
-                    scale: 1,
-                    opacity: 1,
-                    zIndex: 10,
-                    duration: 0.8,
-                    ease: "power3.out",
-                    pointerEvents: 'auto'
-                });
+                if (direction === -1) {
+                    // Flying in from bottom back to top
+                    gsap.fromTo(card, 
+                        { x: 0, y: 120, scale: 0.95, opacity: 0.9, zIndex: 11 },
+                        { x: 0, y: 0, scale: 1, opacity: 1, zIndex: 10, duration: 0.8, ease: "power3.out", pointerEvents: 'auto' }
+                    );
+                } else {
+                    gsap.to(card, {
+                        x: 0,
+                        y: 0,
+                        scale: 1,
+                        opacity: 1,
+                        zIndex: 10,
+                        duration: 0.8,
+                        ease: "power3.out",
+                        pointerEvents: 'auto'
+                    });
+                }
             } else if (diff === 1) {
                 // Second card: Peeking out top-right
                 gsap.to(card, {
@@ -459,31 +479,45 @@ if (snapStack) {
                 });
             } else if (diff === totalCards - 1) {
                 // Card that just left the front
-                gsap.to(card, {
-                    keyframes: [
-                        // Step 1: Drop straight down
-                        {
-                            x: 0,
-                            y: 120,       // Drops down (increase this if you want it to fall further)
-                            scale: 0.95,
-                            opacity: 0.9, // Stays mostly visible while dropping
-                            zIndex: 11,   // Keeps it ABOVE the stack while falling
-                            duration: 0.4,
-                            ease: "power2.out"
-                        },
-                        // Step 2: Loop back behind the stack
-                        {
-                            x: 42,        // Matches your hidden back card X position
-                            y: -42,       // Matches your hidden back card Y position
-                            scale: 0.85,  // Shrinks to the back card size
-                            opacity: 0,   // Fades out as it tucks away
-                            zIndex: 1,    // Drops BEHIND all other cards
-                            duration: 0.4,
-                            ease: "power2.inOut"
-                        }
-                    ],
-                    pointerEvents: 'none'
-                });
+                if (direction === 1) {
+                    gsap.to(card, {
+                        keyframes: [
+                            // Step 1: Drop straight down
+                            {
+                                x: 0,
+                                y: 120,       // Drops down (increase this if you want it to fall further)
+                                scale: 0.95,
+                                opacity: 0.9, // Stays mostly visible while dropping
+                                zIndex: 11,   // Keeps it ABOVE the stack while falling
+                                duration: 0.4,
+                                ease: "power2.out"
+                            },
+                            // Step 2: Loop back behind the stack
+                            {
+                                x: 42,        // Matches your hidden back card X position
+                                y: -42,       // Matches your hidden back card Y position
+                                scale: 0.85,  // Shrinks to the back card size
+                                opacity: 0,   // Fades out as it tucks away
+                                zIndex: 1,    // Drops BEHIND all other cards
+                                duration: 0.4,
+                                ease: "power2.inOut"
+                            }
+                        ],
+                        pointerEvents: 'none'
+                    });
+                } else {
+                    // Going backwards: just move it silently to the back
+                    gsap.to(card, {
+                        x: 42,
+                        y: -42,
+                        scale: 0.85,
+                        opacity: 0,
+                        zIndex: 1,
+                        duration: 0.8,
+                        ease: "power3.out",
+                        pointerEvents: 'none'
+                    });
+                }
             } else {
                 // Hidden back cards: Move them to the back of the stack invisibly
                 gsap.to(card, {
@@ -502,19 +536,21 @@ if (snapStack) {
 
     function nextCard() {
         currentIndex = (currentIndex + 1) % totalCards;
-        updateStack();
+        updateStack(1);
         resetAutoPlay();
     }
 
     function prevCard() {
         currentIndex = (currentIndex - 1 + totalCards) % totalCards;
-        updateStack();
+        updateStack(-1);
         resetAutoPlay();
     }
 
     function resetAutoPlay() {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = setInterval(nextCard, 3500); // Auto-advance every 3.5s
+        clearTimeout(autoPlayTimer);
+        // Give the "About Me" card (index 0) more time to read
+        const delay = currentIndex === 0 ? 4000 : 3500; 
+        autoPlayTimer = setTimeout(nextCard, delay);
     }
 
     // Event Listeners
@@ -529,6 +565,25 @@ if (snapStack) {
     setTimeout(() => {
         resetAutoPlay();
     }, 4000);
+}
+
+// --- Tech Stack Animations ---
+const techCards = document.querySelectorAll('.tech-card');
+if (techCards.length > 0) {
+    gsap.from(techCards, {
+        scrollTrigger: {
+            trigger: "#tech-stack-section",
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+        },
+        y: 60,
+        opacity: 0,
+        rotationX: -15,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+        transformOrigin: "center bottom"
+    });
 }
 
 // --- Flight Path Animation ---
@@ -660,4 +715,187 @@ window.addEventListener('resize', () => {
     resizeTimer = setTimeout(() => {
         initFlightPath();
     }, 200);
+});
+
+
+// --- Monte Carlo Simulation Logic ---
+(function () {
+    const TOTAL = 10000;
+    const BATCH = 40; // points drawn per animation frame
+
+    const canvas = document.getElementById('mcCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    const piValueEl = document.getElementById('piValue');
+    const nValueEl = document.getElementById('nValue');
+    const errValueEl = document.getElementById('errValue');
+    const progressFill = document.getElementById('progressFill');
+    const runBtn = document.getElementById('runBtn');
+    const card = document.getElementById('mcCard');
+
+    if (!canvas) return; // Exit if not on page
+
+    const W = canvas.width, H = canvas.height;
+    const CX = W / 2, CY = H / 2;
+    const R = W / 2 - 8;
+
+    let inside = 0, total = 0, rafId = null, started = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function drawStatic() {
+        ctx.clearRect(0, 0, W, H);
+
+        // faint inner grid
+        ctx.strokeStyle = 'rgba(44,90,138,0.35)';
+        ctx.lineWidth = 1;
+        const step = W / 8;
+        for (let i = 1; i < 8; i++) {
+            ctx.beginPath();
+            ctx.moveTo(i * step, 0); ctx.lineTo(i * step, H);
+            ctx.moveTo(0, i * step); ctx.lineTo(W, i * step);
+            ctx.stroke();
+        }
+
+        // square bounds
+        ctx.strokeStyle = 'rgba(159,184,207,0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(CX - R, CY - R, R * 2, R * 2);
+
+        // dashed inscribed circle
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = '#EAF3FB';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(CX, CY, R, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // center crosshair
+        ctx.strokeStyle = 'rgba(159,184,207,0.7)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(CX - 6, CY); ctx.lineTo(CX + 6, CY);
+        ctx.moveTo(CX, CY - 6); ctx.lineTo(CX, CY + 6);
+        ctx.stroke();
+    }
+
+    function plotPoint(px, py, isInside) {
+        ctx.fillStyle = isInside ? '#F2B84B' : '#4E7AAE';
+        ctx.globalAlpha = isInside ? 0.9 : 0.55;
+        ctx.beginPath();
+        ctx.arc(px, py, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+    }
+
+    function updateReadout() {
+        const estimate = total > 0 ? (4 * inside / total) : 0;
+        const error = total > 0 ? Math.abs(estimate - Math.PI) / Math.PI * 100 : 0;
+        piValueEl.textContent = total > 0 ? estimate.toFixed(5) : 'â€”';
+        nValueEl.textContent = total.toLocaleString();
+        errValueEl.textContent = total > 0 ? error.toFixed(2) + '%' : 'â€”';
+        progressFill.style.width = (total / TOTAL * 100) + '%';
+    }
+
+    function step() {
+        const batchSize = reducedMotion ? TOTAL : BATCH;
+        for (let i = 0; i < batchSize && total < TOTAL; i++) {
+            const x = Math.random() * 2 - 1;
+            const y = Math.random() * 2 - 1;
+            const isInside = (x * x + y * y) <= 1;
+            if (isInside) inside++;
+            total++;
+
+            const px = CX + x * R;
+            const py = CY + y * R;
+            plotPoint(px, py, isInside);
+        }
+        updateReadout();
+
+        if (total < TOTAL) {
+            rafId = requestAnimationFrame(step);
+        } else {
+            runBtn.disabled = false;
+            runBtn.textContent = 'Run again';
+        }
+    }
+
+    function reset() {
+        if (rafId) cancelAnimationFrame(rafId);
+        inside = 0; total = 0;
+        drawStatic();
+        updateReadout();
+    }
+
+    function run() {
+        reset();
+        runBtn.disabled = true;
+        runBtn.textContent = 'Running...';
+        rafId = requestAnimationFrame(step);
+    }
+
+    runBtn.addEventListener('click', run);
+    drawStatic();
+    updateReadout();
+
+    // Auto-run once when the widget scrolls into view
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && !started) {
+                    started = true;
+                    run();
+                    io.disconnect();
+                }
+            });
+        }, { threshold: 0.4 });
+        io.observe(card);
+    }
+})();
+
+// --- Magnetic Button & Radial Fill Logic ---
+const magneticWrappers = document.querySelectorAll('.magnetic-btn-wrapper');
+
+magneticWrappers.forEach(wrapper => {
+    const btn = wrapper.querySelector('.magnetic-btn');
+
+    wrapper.addEventListener('mousemove', (e) => {
+        const rect = wrapper.getBoundingClientRect();
+        const x = e.clientX - rect.left; // x position within the element
+        const y = e.clientY - rect.top;  // y position within the element
+
+        // Update CSS variables for the radial fill center
+        btn.style.setProperty('--x', `${x}px`);
+        btn.style.setProperty('--y', `${y}px`);
+
+        // Calculate magnetic pull (move button slightly towards mouse)
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const moveX = (x - centerX) * 0.4; // Magnetic strength (0.4)
+        const moveY = (y - centerY) * 0.4;
+
+        gsap.to(btn, {
+            x: moveX,
+            y: moveY,
+            duration: 0.5,
+            ease: "power2.out"
+        });
+    });
+
+    wrapper.addEventListener('mouseleave', (e) => {
+        // Snap back to original position
+        gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.9,
+            ease: "elastic.out(1, 0.3)" // Bouncy spring effect
+        });
+
+        // Set the exit point for the radial fill
+        const rect = wrapper.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        btn.style.setProperty('--x', `${x}px`);
+        btn.style.setProperty('--y', `${y}px`);
+    });
 });
