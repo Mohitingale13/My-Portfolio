@@ -1,41 +1,51 @@
 <div align="center">
   
-# Mohit Ingale — 3D Interactive Portfolio
+# Mohit Ingale — Software Engineering Portfolio
 
 **[🚀 View Live Portfolio](https://mohitingale13.github.io/My-Portfolio/)**
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Three.js-black?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
-  <img src="https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
 </p>
 
-An immersive, highly interactive 3D web portfolio built from the ground up using **Three.js**, **GSAP**, and **Tailwind CSS**. It features a custom WebGL shader environment, a cinematic 3D airplane that acts as a scroll-driven camera tracker, and a premium glassmorphic UI.
+A high-performance, meticulously designed web portfolio showcasing full-stack development, AI engineering, and product design. The interface blends modern glassmorphism with elegant typography, featuring interactive widgets, seamless animations, and dynamic architectural breakdowns.
 
 ---
 </div>
 
-## 🌌 Features
+## ✨ Key Portfolio Features
 
-- **🚁 Scroll-Driven Flight Mechanics:** A 3D airplane (`airplane_1.glb`) dynamically follows a mathematically generated bezier curve based on your scroll position, acting as a cinematic guide through the portfolio.
-- **✨ Custom Shaders & Environments:** Features a bespoke, fully animated WebGL Aurora Borealis background, volumetric cloud sprites (`cloud.png`, `cloud 2.png`), and an infinite starry void.
-- **🎨 Glassmorphism UI:** Built exclusively with Tailwind CSS to utilize premium glassmorphism tokens (`backdrop-blur-xl`, `bg-surface/60`), creating a sleek, cyberpunk aesthetic.
-- **📱 100% Responsive Design:** 3D models and HTML UI elements effortlessly adapt to any screen size—from ultrawide 4K monitors to mobile devices.
-- **🗺️ HUD Journey Tracker:** A custom HUD layout that provides a mini-map tracking the airplane's journey down the page in real-time.
-- **🕹️ Interactive 3D Elements:** Features a custom spinning 3D laptop at the contact section.
+- **Dynamic Architecture Layouts:** Custom vanilla JavaScript logic dynamically swaps between visual project carousels and technical architecture flows without scrollbar jank, physically resizing the DOM based on active content.
+- **Interactive Monte Carlo Simulation:** A live, interactive widget estimating Pi (π) through random point sampling to visually demonstrate a data-driven engineering philosophy.
+- **Refined Glassmorphism:** Custom CSS implementation of frosted glass panels (`backdrop-blur`, subtle borders, gradient overlays) highly optimized for mobile GPU rendering.
+- **Lenis Smooth Scrolling:** Integrated buttery-smooth scroll physics for a premium user experience.
+- **Magnetic Interactions:** Physics-based magnetic buttons with organic hover fills and transformations.
+- **Responsive Design:** Pixel-perfect scaling from ultrawide 4K monitors to small mobile screens.
 
 ## 🗂️ Featured Projects
 
-1. **SHG Platform** 
-2. **SentinelFlow** 
-3. **Champ Streamer** 
-4. **Party Charades** 
-5. **Disease Prediction** 
+The portfolio highlights six major engineering projects:
 
-## 🛠️ Installation & Setup
+1. **MicroFlow ML Platform:** Hybrid RAG, SHAP explainability, and LLM evaluation platform.
+2. **SHG Financial System:** Immutable offline-first rural banking ledger with voice input.
+3. **SentinelFlow:** XGBoost & PostGIS-powered geospatial traffic incident prediction.
+4. **WorthIt (Browser Extension):** Privacy-first e-commerce overlay converting prices to work-time.
+5. **Championship Streamer:** Real-time multi-sport tournament management and live scorecard polling.
+6. **Party Charades:** Zustand & Gemini-powered dynamic mobile party game.
 
-Since this is a static frontend site, no heavy backend dependencies are required. 
+## 🛠️ Tech Stack (Portfolio Codebase)
+
+This portfolio avoids bloated frameworks, favoring a lean, fast, and maintainable stack:
+- **Core:** HTML5, Vanilla JavaScript (ES6+)
+- **Styling:** Tailwind CSS (via CDN) + Custom Vanilla CSS variables & animations
+- **Scroll Physics:** [Lenis](https://lenis.darkroom.engineering/)
+- **Icons:** Devicon
+
+## 🚀 Installation & Setup
+
+Since this is a static frontend site, no heavy backend dependencies or build steps are required. 
 
 1. **Clone the repository:**
    ```bash
@@ -46,13 +56,13 @@ Since this is a static frontend site, no heavy backend dependencies are required
    cd My-Portfolio
    ```
 3. **Serve the project locally:**
-   Due to browser CORS policies regarding local 3D assets (`.glb`, `.png`), you must run this project through a local development server rather than directly opening the `index.html` file. 
+   While `index.html` can be opened directly, using a local server is recommended to prevent CORS issues with assets.
    
-   If you have Python installed:
+   Using Python:
    ```bash
    python -m http.server 8000
    ```
-   Or using Node.js/NPM:
+   Using Node.js/NPM:
    ```bash
    npx serve .
    ```
@@ -63,14 +73,12 @@ Since this is a static frontend site, no heavy backend dependencies are required
 
 ```text
 📦 My-Portfolio
- ┣ 📂 assets
- ┃ ┣ 📜 Mohit_img.png
- ┃ ┣ 📜 Mohit_Resume.pdf
- ┃ ┣ 📜 airplane_1.glb
- ┃ ┣ 📜 airplane_2.glb
- ┃ ┣ 📜 cloud 2.png
- ┃ ┣ 📜 cloud.png
- ┃ ┗ 📜 laptop.glb
- ┣ 📜 index.html
+ ┣ 📂 assets/       # WebP mockups, images, and resume PDF
+ ┣ 📂 src/
+ ┃ ┣ 📂 css/
+ ┃ ┃ ┗ 📜 style.css # Custom properties, glassmorphism, animations
+ ┃ ┗ 📂 js/
+ ┃   ┗ 📜 main.js   # Magnetic buttons, scroll handlers, layout toggles, Monte Carlo logic
+ ┣ 📜 index.html    # Main layout and content
  ┗ 📜 README.md
 ```
