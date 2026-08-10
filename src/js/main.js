@@ -925,9 +925,13 @@ function initProjectToggles() {
             // Crossfade content
             previewContent.style.opacity = '1';
             previewContent.style.pointerEvents = 'auto';
+            previewContent.classList.remove('absolute', 'top-0', 'left-0', 'w-full');
+            previewContent.classList.add('relative');
             
             archContent.style.opacity = '0';
             archContent.style.pointerEvents = 'none';
+            archContent.classList.remove('relative');
+            archContent.classList.add('absolute', 'top-0', 'left-0', 'w-full');
         });
         
         archBtn.addEventListener('click', () => {
@@ -943,9 +947,13 @@ function initProjectToggles() {
             // Crossfade content
             archContent.style.opacity = '1';
             archContent.style.pointerEvents = 'auto';
+            archContent.classList.remove('absolute', 'top-0', 'left-0', 'w-full');
+            archContent.classList.add('relative');
             
             previewContent.style.opacity = '0';
             previewContent.style.pointerEvents = 'none';
+            previewContent.classList.remove('relative');
+            previewContent.classList.add('absolute', 'top-0', 'left-0', 'w-full');
         });
     });
 }

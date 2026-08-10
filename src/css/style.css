@@ -41,8 +41,8 @@ body {
   background: linear-gradient(145deg, rgba(239, 232, 219, 0.9), rgba(234, 225, 208, 0.75));
   border: 1px solid rgba(207, 197, 177, 0.8);
   box-shadow: 0 12px 40px rgba(17, 17, 17, 0.05);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .premium-btn {
   position: relative;
@@ -319,4 +319,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 .magnetic-btn-wrapper:hover .magnetic-fill {
   transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* Custom Scrollbar for Architecture Content */
+.architecture-content::-webkit-scrollbar {
+  width: 4px;
+}
+.architecture-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.architecture-content::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+.architecture-content::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
