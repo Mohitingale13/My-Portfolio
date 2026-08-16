@@ -788,9 +788,9 @@ window.addEventListener('resize', () => {
     function updateReadout() {
         const estimate = total > 0 ? (4 * inside / total) : 0;
         const error = total > 0 ? Math.abs(estimate - Math.PI) / Math.PI * 100 : 0;
-        piValueEl.textContent = total > 0 ? estimate.toFixed(5) : 'â€”';
+        piValueEl.textContent = total > 0 ? estimate.toFixed(5) : '—';
         nValueEl.textContent = total.toLocaleString();
-        errValueEl.textContent = total > 0 ? error.toFixed(2) + '%' : 'â€”';
+        errValueEl.textContent = total > 0 ? error.toFixed(2) + '%' : '—';
         progressFill.style.width = (total / TOTAL * 100) + '%';
     }
 
