@@ -395,7 +395,7 @@ const statusCardsData = [
     {
         title: "Currently Building",
         entity: "MicroFlow",
-        copy: "ML experimentation and observability platform with experiment tracking, RAG-powered analysis, model interpretability, and AI-assisted workflows.",
+        copy: "Production-grade ML experimentation platform powered by Agentic AI engineering co-pilots, FastAPI, and the Google Gemini API.",
         badge: "In Progress"
     }
 ];
