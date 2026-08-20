@@ -408,7 +408,8 @@ if (snapStack) {
     // Generate Cards
     statusCardsData.forEach((data, index) => {
         const card = document.createElement('div');
-        card.className = "snap-card absolute inset-0 glass-surface border border-border/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-center cursor-pointer";
+        card.className = "snap-card absolute inset-0 bg-surface border border-border/70 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col justify-center cursor-pointer will-change-transform";
+          card.style.willChange = "transform, opacity, z-index";
         card.innerHTML = `
             <div>
                 <div class="flex justify-between items-start mb-3 sm:mb-4">
