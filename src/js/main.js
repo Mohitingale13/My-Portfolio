@@ -631,10 +631,19 @@ function initFlightPath() {
     let previousY = startY;
     let totalDistance = 0;
 
+    const isMobile = window.innerWidth < 1024;
+    const mobileLeftX = Math.max(35, window.innerWidth * 0.18);
+    const mobileRightX = Math.min(window.innerWidth - 35, window.innerWidth * 0.82);
+
     headings.forEach((heading, i) => {
         const coords = getCoords(heading);
-        const targetX = coords.x - 40;
+        let targetX = coords.x - 40;
         const targetY = coords.y;
+
+        // Force a pronounced zig-zag flight path across the screen on mobile/tablet
+        if (isMobile) {
+            targetX = (i % 2 === 0) ? mobileRightX : mobileLeftX;
+        }
 
         const distance = targetY - previousY;
         const isFlyingRight = targetX > previousX;
