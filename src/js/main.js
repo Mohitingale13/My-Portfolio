@@ -369,6 +369,39 @@ if (resumeBtn && closeResumeBtn && resumePopup) {
     });
 }
 
+// --- Hero Navigation Buttons Smooth Scroll ---
+const heroConnectBtn = document.getElementById('hero-connect-btn');
+if (heroConnectBtn) {
+    heroConnectBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.getElementById('lets-connect');
+        if (target) {
+            if (typeof lenis !== 'undefined') {
+                lenis.resize();
+                lenis.scrollTo(target, { duration: 1.4, offset: -20 });
+            } else {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+}
+
+const viewProjectsBtn = document.getElementById('view-projects-btn');
+if (viewProjectsBtn) {
+    viewProjectsBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.getElementById('p1');
+        if (target) {
+            if (typeof lenis !== 'undefined') {
+                lenis.resize();
+                lenis.scrollTo(target, { duration: 1.2, offset: -20 });
+            } else {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    });
+}
+
 // --- Engineering Snapshot Stacked Carousel ---
 const statusCardsData = [
     {
