@@ -18,7 +18,7 @@ A high-performance, meticulously designed web portfolio showcasing full-stack de
 ## Key Portfolio Features
 
 - **Dynamic Architecture Layouts:** Custom vanilla JavaScript logic dynamically swaps between visual project carousels and technical architecture flows without scrollbar jank, physically resizing the DOM based on active content.
-- **Interactive Monte Carlo Simulation:** A live, interactive widget estimating Pi (π) through random point sampling to visually demonstrate a data-driven engineering philosophy.
+- **Work Experience Showcase:** Dedicated experience section highlighting contract software development (RewardsHub) and AI/ML internship work (Future Labs).
 - **Refined Glassmorphism:** Custom CSS implementation of frosted glass panels (`backdrop-blur`, subtle borders, gradient overlays) highly optimized for mobile GPU rendering.
 - **Lenis Smooth Scrolling:** Integrated buttery-smooth scroll physics for a premium user experience.
 - **Magnetic Interactions:** Physics-based magnetic buttons with organic hover fills and transformations.
@@ -78,7 +78,7 @@ Since this is a static frontend site, no heavy backend dependencies or build ste
  ┃ ┣ 📂 css/
  ┃ ┃ ┗ 📜 style.css # Custom properties, glassmorphism, animations
  ┃ ┗ 📂 js/
- ┃   ┗ 📜 main.js   # Magnetic buttons, scroll handlers, layout toggles, Monte Carlo logic
+ ┃   ┗ 📜 main.js   # Magnetic buttons, scroll handlers, layout toggles, interactive cards
  ┣ 📜 index.html    # Main layout and content
  ┗ 📜 README.md
 ```
